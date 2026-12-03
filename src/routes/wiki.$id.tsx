@@ -11,7 +11,8 @@ export const Route = createFileRoute("/wiki/$id")({
 
     return post;
   },
-  head: ({ loaderData }) => pageHead(loaderData?.title ?? "Page not found"),
+  head: ({ loaderData }) =>
+    pageHead({ title: loaderData?.title ?? "Page not found" }),
   component: Post,
 });
 

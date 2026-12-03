@@ -2,8 +2,19 @@ import type { FileRoutesByTo } from "./routeTree.gen";
 
 export const siteTitle = "Zachary Betz";
 
-export function pageHead(title?: string) {
-  return { meta: [{ title: title ? `${title} | ${siteTitle}` : siteTitle }] };
+export function pageHead({
+  title,
+  description,
+}: {
+  title?: string;
+  description?: string;
+} = {}) {
+  return {
+    meta: [
+      { title: title ? `${title} | ${siteTitle}` : siteTitle },
+      ...(description ? [{ name: "description", content: description }] : []),
+    ],
+  };
 }
 
 export type BreadcrumbAncestor = {

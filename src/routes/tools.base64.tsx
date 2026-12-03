@@ -3,11 +3,18 @@ import { useState } from "react";
 import Page from "../components/Page";
 import { buttonClass, fieldClass, panelClass } from "../components/ui";
 import { pageHead } from "../page-metadata";
+import type { ToolMetadata } from "../tools";
 
-const title = "Base64 Tool";
+const tool = {
+  title: "Base64 Tool",
+  description: "Encode and decode text with input and output side by side.",
+} satisfies ToolMetadata;
+
+const { title, description } = tool;
 
 export const Route = createFileRoute("/tools/base64")({
-  head: () => pageHead(title),
+  staticData: { tool },
+  head: () => pageHead({ title, description }),
   component: Base64,
 });
 
@@ -19,7 +26,7 @@ function Base64() {
   return (
     <Page title={title} ancestors={[{ title: "Tools", to: "/tools" }]}>
       <h1>{title}</h1>
-      <p>Encode or decode text, with room to compare the result.</p>
+      <p>{description}</p>
       <p className="mt-2 text-sm text-muted">
         Your text stays in your browser.
       </p>

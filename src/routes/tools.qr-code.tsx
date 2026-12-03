@@ -9,19 +9,18 @@ import {
   secondaryButtonClass,
 } from "../components/ui";
 import { pageHead } from "../page-metadata";
+import type { ToolMetadata } from "../tools";
 
-const title = "QR Code Generator";
+const tool = {
+  title: "QR Code Generator",
+  description: "Turn text or a URL into a QR code and download it as a PNG.",
+} satisfies ToolMetadata;
+
+const { title, description } = tool;
 
 export const Route = createFileRoute("/tools/qr-code")({
-  head: () => ({
-    meta: [
-      ...pageHead(title).meta,
-      {
-        name: "description",
-        content: "Turn text or a URL into a QR code and download it as a PNG.",
-      },
-    ],
-  }),
+  staticData: { tool },
+  head: () => pageHead({ title, description }),
   component: QrCodeTool,
 });
 
@@ -74,7 +73,7 @@ function QrCodeTool() {
   return (
     <Page title={title} ancestors={[{ title: "Tools", to: "/tools" }]}>
       <h1>{title}</h1>
-      <p>Turn text or a URL into a QR code you can scan or save.</p>
+      <p>{description}</p>
       <p className="mt-2 text-sm text-muted">
         Your text stays in your browser and isn't saved.
       </p>

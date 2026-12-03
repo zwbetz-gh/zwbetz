@@ -7,7 +7,7 @@ import { pageHead } from "../page-metadata";
 const title = "Disclaimer";
 
 export const Route = createFileRoute("/disclaimer")({
-  head: () => pageHead(title),
+  head: () => pageHead({ title }),
   component: Disclaimer,
 });
 

@@ -25,7 +25,7 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
-      ...pageHead("Page not found").meta,
+      ...pageHead({ title: "Page not found" }).meta,
     ],
     links: [
       {

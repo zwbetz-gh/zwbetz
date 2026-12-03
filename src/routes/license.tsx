@@ -7,7 +7,7 @@ import { pageHead } from "../page-metadata";
 const title = "License";
 
 export const Route = createFileRoute("/license")({
-  head: () => pageHead(title),
+  head: () => pageHead({ title }),
   component: License,
 });
 

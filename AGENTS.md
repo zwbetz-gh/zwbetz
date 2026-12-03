@@ -8,6 +8,10 @@
 
 Make it easy to fall into the pit of success: provide sensible defaults, make the right path obvious, and help people recover when something goes wrong.
 
+## Code Style
+
+- When a function takes two or more arguments, prefer a single object parameter with named properties over positional arguments.
+
 <!-- intent-skills:start -->
 ## Skill Loading
 

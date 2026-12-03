@@ -7,7 +7,7 @@ import { pageHead } from "../page-metadata";
 const title = "Built With";
 
 export const Route = createFileRoute("/built-with")({
-  head: () => pageHead(title),
+  head: () => pageHead({ title }),
   component: BuiltWith,
 });
 

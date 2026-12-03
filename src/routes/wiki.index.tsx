@@ -6,7 +6,7 @@ import { posts } from "../wiki";
 const title = "Wiki";
 
 export const Route = createFileRoute("/wiki/")({
-  head: () => pageHead(title),
+  head: () => pageHead({ title }),
   component: Wiki,
 });
 
