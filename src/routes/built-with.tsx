@@ -1,16 +1,17 @@
 import { Markdown } from "@tanstack/markdown/react";
 import { createFileRoute } from "@tanstack/react-router";
+import Page from "../components/Page";
 import source from "../content/pages/built-with.md?raw";
 
-export const Route = createFileRoute("/built-with")({ component: Page });
+export const Route = createFileRoute("/built-with")({ component: BuiltWith });
 
-function Page() {
+function BuiltWith() {
   return (
-    <main>
+    <Page>
       <h1>{"Built With"}</h1>
-      <div className="prose">
+      <div className="prose mt-6">
         <Markdown>{source}</Markdown>
       </div>
-    </main>
+    </Page>
   );
 }

@@ -1,6 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { encode } from "uqr";
+import Page from "../components/Page";
+import {
+  buttonClass,
+  fieldClass,
+  panelClass,
+  secondaryButtonClass,
+} from "../components/ui";
 
 export const Route = createFileRoute("/tools/qr-code")({
   head: () => ({
@@ -62,66 +69,90 @@ function QrCodeTool() {
   }
 
   return (
-    <main>
+    <Page>
       <Link to="/tools">Back to Tools</Link>
-      <h1 className="qr-heading">QR Code Generator</h1>
+      <h1 className="mt-6">QR Code Generator</h1>
       <p>Turn text or a URL into a QR code you can scan or save.</p>
-      <p>Your text stays in your browser and isn't saved.</p>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          generate();
-        }}
-      >
-        <label htmlFor="qr-input">Text or URL</label>
-        <textarea
-          id="qr-input"
-          ref={inputRef}
-          value={input}
-          placeholder="https://example.com"
-          aria-describedby={error ? "qr-help qr-error" : "qr-help"}
-          aria-invalid={error ? true : undefined}
-          spellCheck={false}
-          onChange={(event) => {
-            resetOutput();
-            setInput(event.target.value);
+      <p className="mt-2 text-sm text-muted">
+        Your text stays in your browser and isn't saved.
+      </p>
+      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
+        <form
+          className={`${panelClass} grid gap-4`}
+          onSubmit={(event) => {
+            event.preventDefault();
+            generate();
           }}
-        />
-        <small id="qr-help">
-          Up to 2,000 UTF-8 bytes. Spaces and line breaks are preserved.
-        </small>
-        <div className="qr-actions">
-          <button type="submit">Generate QR code</button>
-          <button
-            type="button"
-            onClick={() => {
+        >
+          <label className="font-semibold" htmlFor="qr-input">
+            Text or URL
+          </label>
+          <textarea
+            id="qr-input"
+            className={`${fieldClass} min-h-64 resize-y font-mono text-base lg:min-h-[40dvh]`}
+            ref={inputRef}
+            value={input}
+            placeholder="https://example.com"
+            aria-describedby={error ? "qr-help qr-error" : "qr-help"}
+            aria-invalid={error ? true : undefined}
+            spellCheck={false}
+            onChange={(event) => {
               resetOutput();
-              setInput("");
-              inputRef.current?.focus();
+              setInput(event.target.value);
             }}
-          >
-            Clear
-          </button>
-        </div>
-        <p id="qr-error" role="alert">
-          {error}
-        </p>
-      </form>
-      <p role="status">{image ? "QR code ready." : ""}</p>
-      {image && (
-        <section aria-label="Generated QR code">
-          <img
-            className="qr-preview"
-            src={image}
-            alt="QR code for the text or URL entered above"
           />
-          <p>
-            <a href={image} download="qr-code.png">
-              Download PNG
-            </a>
+          <small id="qr-help" className="text-muted">
+            Up to 2,000 UTF-8 bytes. Spaces and line breaks are preserved.
+          </small>
+          <div className="flex flex-wrap gap-3">
+            <button className={buttonClass} type="submit">
+              Generate QR code
+            </button>
+            <button
+              className={secondaryButtonClass}
+              type="button"
+              onClick={() => {
+                resetOutput();
+                setInput("");
+                inputRef.current?.focus();
+              }}
+            >
+              Clear
+            </button>
+          </div>
+          <p id="qr-error" role="alert" className="text-danger empty:hidden">
+            {error}
           </p>
+        </form>
+        <section
+          aria-label="Generated QR code"
+          className={`${panelClass} flex min-h-80 flex-col items-center justify-center gap-5 text-center`}
+        >
+          <h2 className="self-start text-lg font-bold">Preview</h2>
+          <p role="status" className="text-sm text-muted">
+            {image ? "QR code ready." : "Your QR code will appear here."}
+          </p>
+          {image ? (
+            <>
+              <img
+                className="h-auto w-full max-w-80 rounded-xl bg-white [image-rendering:pixelated]"
+                src={image}
+                alt="QR code for the text or URL entered above"
+              />
+              <a className={buttonClass} href={image} download="qr-code.png">
+                Download PNG
+              </a>
+            </>
+          ) : (
+            <div
+              aria-hidden="true"
+              className="grid size-40 place-items-center rounded-2xl border-2 border-dashed border-line font-mono text-4xl text-muted"
+            >
+              QR
+            </div>
+          )}
         </section>
-      )}
-    </main>
+      </div>
+    </Page>
   );
 }

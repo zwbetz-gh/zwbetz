@@ -1,5 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import Page from "../components/Page";
+import { buttonClass, fieldClass, panelClass } from "../components/ui";
 
 export const Route = createFileRoute("/wiki/base64-tool")({ component: Tool });
 
@@ -9,9 +11,15 @@ function Tool() {
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   return (
-    <main>
-      <h1>Base64 Tool</h1>
+    <Page>
+      <Link to="/tools">Back to Tools</Link>
+      <h1 className="mt-6">Base64 Tool</h1>
+      <p>Encode or decode text, with room to compare the result.</p>
+      <p className="mt-2 text-sm text-muted">
+        Your text stays in your browser.
+      </p>
       <form
+        className="mt-8 grid gap-6 lg:grid-cols-2"
         onSubmit={(e) => {
           e.preventDefault();
           setError("");
@@ -19,30 +27,62 @@ function Tool() {
             setOutput(
               action === "decode" ? atob(input.trim()) : btoa(input.trim()),
             );
-          } catch (e) {
-            setError(String(e));
+          } catch {
+            setError(
+              action === "decode"
+                ? "Enter valid Base64 text, then try decoding again."
+                : "This encoder supports Latin-1 characters. Remove unsupported characters and try again.",
+            );
             setOutput("");
           }
         }}
       >
-        <label>
-          Input
-          <textarea value={input} onChange={(e) => setInput(e.target.value)} />
-        </label>
-        <label>
-          Action
-          <select value={action} onChange={(e) => setAction(e.target.value)}>
-            <option value="decode">Decode</option>
-            <option value="encode">Encode</option>
-          </select>
-        </label>
-        <button type="submit">Submit</button>
-        <p role="alert">{error}</p>
-        <label>
+        <div className={`${panelClass} grid content-start gap-4`}>
+          <label className="grid gap-3 font-semibold">
+            Input
+            <textarea
+              className={`${fieldClass} min-h-64 resize-y font-mono text-base font-normal lg:min-h-[40dvh]`}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? "base64-error" : undefined}
+              spellCheck={false}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+            />
+          </label>
+          <label className="grid gap-2 font-semibold">
+            Action
+            <select
+              className={fieldClass}
+              value={action}
+              onChange={(e) => setAction(e.target.value)}
+            >
+              <option value="decode">Decode</option>
+              <option value="encode">Encode</option>
+            </select>
+          </label>
+          <button className={`${buttonClass} justify-self-start`} type="submit">
+            {action === "decode" ? "Decode" : "Encode"} text
+          </button>
+          <p
+            id="base64-error"
+            role="alert"
+            className="text-danger empty:hidden"
+          >
+            {error}
+          </p>
+        </div>
+        <label
+          className={`${panelClass} grid content-start gap-3 font-semibold`}
+        >
           Output
-          <textarea readOnly value={output} />
+          <textarea
+            className={`${fieldClass} min-h-64 resize-y font-mono text-base font-normal lg:min-h-[40dvh]`}
+            readOnly
+            value={output}
+            placeholder="Your result will appear here."
+          />
         </label>
       </form>
-    </main>
+    </Page>
   );
 }

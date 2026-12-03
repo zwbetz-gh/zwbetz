@@ -95,7 +95,7 @@ export default function ThemeToggle() {
         }
       }}
       aria-label="Theme"
-      className="theme-toggle"
+      className="min-h-11 w-fit cursor-pointer rounded-lg border border-ink bg-[#faf7ef] px-3 py-2 text-sm font-semibold text-ink"
     >
       {THEME_MODES.map((themeMode) => (
         <option key={themeMode} value={themeMode}>

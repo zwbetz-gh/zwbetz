@@ -8,6 +8,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import Page from "../components/Page";
 
 import appCss from "../styles.css?url";
 
@@ -40,13 +41,13 @@ export const Route = createRootRoute({
 
 function NotFound() {
   return (
-    <main>
+    <Page>
       <h1>404 — Page not found</h1>
       <p>The page you’re looking for could not be found.</p>
       <p>
         <Link to="/">Go home</Link> or <Link to="/wiki">browse the wiki</Link>.
       </p>
-    </main>
+    </Page>
   );
 }
 
@@ -58,12 +59,15 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
-      <body className="font-sans antialiased [overflow-wrap:anywhere]">
-        <a className="skip" href="#content">
+      <body className="flex min-h-dvh flex-col font-sans antialiased [overflow-wrap:anywhere]">
+        <a
+          className="absolute -top-40 left-5 z-50 rounded-xl border-2 border-ink bg-accent p-3 text-ink focus:top-4"
+          href="#content"
+        >
           Skip to content
         </a>
         <Header />
-        <div id="content" tabIndex={-1}>
+        <div id="content" tabIndex={-1} className="flex-1">
           {children}
         </div>
         <Footer />
