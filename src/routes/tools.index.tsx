@@ -24,12 +24,14 @@ function Tools() {
           <li key={tool.to}>
             <Link
               to={tool.to}
-              className="block rounded-lg px-3 py-2 pointer-coarse:min-h-11 no-underline hover:bg-surface"
+              className="block rounded-lg px-3 py-3 pointer-coarse:min-h-11 no-underline hover:bg-surface"
             >
-              <div className="min-w-0">
-                <span className="text-lg font-bold">{tool.title}</span>
-                <p className="mt-1 text-base text-muted">{tool.description}</p>
-              </div>
+              <span className="block min-w-0">
+                <span className="block font-semibold">{tool.title}</span>
+                <span className="mt-1 line-clamp-2 text-sm text-muted">
+                  {tool.description}
+                </span>
+              </span>
             </Link>
           </li>
         ))}

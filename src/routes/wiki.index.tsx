@@ -20,7 +20,7 @@ function Wiki() {
             <Link
               to="/wiki/$id"
               params={{ id: post.id }}
-              className="grid items-center gap-1 rounded-lg px-3 py-2 pointer-coarse:min-h-11 no-underline hover:bg-surface sm:grid-cols-[6rem_1fr] sm:gap-3"
+              className="grid items-baseline gap-1 rounded-lg px-3 py-3 pointer-coarse:min-h-11 no-underline hover:bg-surface sm:grid-cols-[6rem_1fr] sm:gap-3"
             >
               <time
                 className="font-mono text-sm text-muted"
@@ -28,7 +28,14 @@ function Wiki() {
               >
                 {post.date}
               </time>
-              <span>{post.title}</span>
+              <span className="min-w-0">
+                <span className="block font-semibold">{post.title}</span>
+                {post.description && (
+                  <span className="mt-1 line-clamp-2 text-sm text-muted">
+                    {post.description}
+                  </span>
+                )}
+              </span>
             </Link>
           </li>
         ))}
