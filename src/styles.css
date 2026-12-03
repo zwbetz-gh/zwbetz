@@ -78,7 +78,7 @@
   --tw-prose-pre-bg: var(--surface);
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
-  max-width: none;
+  max-width: 72ch;
   font-size: inherit;
   line-height: 1.75;
 
@@ -152,4 +152,30 @@
   .header-menu:not([open]) > div {
     display: flex;
   }
+}
+
+.prose :where(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 1.5rem;
+}
+
+.heading-anchor {
+  margin-left: 0.5em;
+  font-weight: normal;
+  opacity: 0.5;
+  text-decoration: none;
+}
+
+.heading-anchor:hover,
+.heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.code-block {
+  margin-block: 1em;
+}
+
+.code-block pre {
+  margin-top: 0.5rem;
+  font-size: 0.9em;
+  line-height: 1.6;
 }

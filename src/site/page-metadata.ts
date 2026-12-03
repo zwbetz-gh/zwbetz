@@ -1,4 +1,4 @@
-import type { FileRoutesByTo } from "./routeTree.gen";
+import type { FileRoutesByTo } from "#/routeTree.gen";
 
 export const siteTitle = "Zachary Betz";
 

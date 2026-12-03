@@ -1,20 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import Page from "../components/Page";
+import CopyButton from "#/components/CopyButton";
+import Page from "#/components/Page";
 import {
   buttonClass,
   fieldClass,
   panelClass,
   secondaryButtonClass,
-} from "../components/ui";
+} from "#/components/ui";
 import {
   type ConfigFormat,
   convertConfig,
   examples,
   formats,
-} from "../config-converter";
-import { pageHead } from "../page-metadata";
-import type { ToolMetadata } from "../tools";
+} from "#/features/tools/config-converter/config-converter";
+import { downloadText } from "#/features/tools/config-converter/download";
+import type { ToolMetadata } from "#/features/tools/metadata";
+import { pageHead } from "#/site/page-metadata";
 
 const tool = {
   title: "Config Converter",
@@ -35,23 +37,23 @@ function ConfigConverter() {
   const [to, setTo] = useState<ConfigFormat>("json");
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
-  const [copyStatus, setCopyStatus] = useState("");
 
   function resetResult() {
     setOutput("");
     setError("");
-    setCopyStatus("");
   }
 
   return (
     <Page title={title} ancestors={[{ title: "Tools", to: "/tools" }]}>
       <h1>{title}</h1>
+
       <p>{description}</p>
 
       <p className="mt-2 text-sm text-muted">
         Your config stays in your browser. Comments and original formatting
         aren’t preserved.
       </p>
+
       <p id="config-help" className="mt-2 text-sm text-muted">
         Use one document with plain data. Quote dates and large integers. YAML
         aliases, merge keys, and custom tags aren’t supported.
@@ -147,6 +149,17 @@ function ConfigConverter() {
             </button>
           </div>
 
+          <button
+            className={`${secondaryButtonClass} justify-self-start`}
+            type="button"
+            onClick={() => {
+              setInput("");
+              resetResult();
+            }}
+          >
+            Clear
+          </button>
+
           <p
             id="config-error"
             role="alert"
@@ -192,26 +205,29 @@ function ConfigConverter() {
             />
           </label>
 
-          <button
-            className={`${secondaryButtonClass} justify-self-start`}
-            type="button"
-            disabled={!output}
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(output);
-                setCopyStatus("Copied!");
-              } catch {
-                setCopyStatus(
-                  "Couldn’t copy. Select the output and copy it manually.",
-                );
+          <div className="flex flex-wrap items-start gap-3">
+            <CopyButton key={output} text={output} />
+            <button
+              className={secondaryButtonClass}
+              type="button"
+              disabled={!output}
+              onClick={() =>
+                downloadText({
+                  text: output,
+                  filename: `config.${to}`,
+                  type:
+                    to === "json"
+                      ? "application/json"
+                      : "text/plain;charset=utf-8",
+                })
               }
-            }}
-          >
-            Copy output
-          </button>
+            >
+              Download .{to}
+            </button>
+          </div>
 
           <p role="status" className="text-sm text-muted">
-            {copyStatus || (output ? "Conversion complete." : "")}
+            {output ? "Conversion complete." : ""}
           </p>
         </div>
       </form>

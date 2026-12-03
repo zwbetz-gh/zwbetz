@@ -23,22 +23,25 @@ function validate({
   path?: string;
   depth?: number;
 }): void {
-  if (depth > 100)
+  if (depth > 100) {
     throw new Error("Config is too deeply nested (maximum 100 levels).");
+  }
 
   if (value === null) {
-    if (to === "toml")
+    if (to === "toml") {
       throw new Error(
         `${path}: TOML cannot represent null. Remove this value or choose another output format.`,
       );
+    }
 
     return;
   }
 
-  if (value instanceof Date)
+  if (value instanceof Date) {
     throw new Error(
       `${path}: Quote dates and times in the input to preserve them as strings.`,
     );
+  }
 
   if (typeof value === "number") {
     if (
@@ -53,18 +56,22 @@ function validate({
     return;
   }
 
-  if (typeof value === "string" || typeof value === "boolean") return;
+  if (typeof value === "string" || typeof value === "boolean") {
+    return;
+  }
 
-  if (typeof value !== "object")
+  if (typeof value !== "object") {
     throw new Error(
       `${path}: Unsupported value. Use strings, booleans, finite numbers, arrays, or objects.`,
     );
+  }
 
   for (const [key, child] of Object.entries(value)) {
-    if (key === "<<")
+    if (key === "<<") {
       throw new Error(
         `${path}: YAML merge keys are unsupported. Expand the merged values first.`,
       );
+    }
 
     validate({
       value: child,
@@ -84,8 +91,9 @@ export function convertConfig({
   from: ConfigFormat;
   to: ConfigFormat;
 }): string {
-  if (!input.trim())
+  if (!input.trim()) {
     throw new Error("Enter a config or load an example, then convert again.");
+  }
 
   const value: unknown =
     from === "json"

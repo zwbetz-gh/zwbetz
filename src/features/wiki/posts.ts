@@ -1,7 +1,7 @@
 import { parseMarkdown } from "@tanstack/markdown/parser";
 import { parseYAML } from "confbox";
 
-const files = import.meta.glob("./content/wiki/*.md", {
+const files = import.meta.glob("../../content/wiki/*.md", {
   eager: true,
   query: "?raw",
   import: "default",
@@ -16,8 +16,9 @@ export const posts = Object.entries(files)
       aliases?: string[];
     };
 
-    if (!fields.title || !/^\d{4}-\d{2}-\d{2}$/.test(fields.date ?? ""))
+    if (!fields.title || !/^\d{4}-\d{2}-\d{2}$/.test(fields.date ?? "")) {
       throw new Error(`Invalid wiki frontmatter: ${path}`);
+    }
 
     return {
       id: path.slice(path.lastIndexOf("/") + 1).replace(/\.md$/, ""),

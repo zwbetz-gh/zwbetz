@@ -1,8 +1,8 @@
-import { Markdown } from "@tanstack/markdown/react";
 import { createFileRoute } from "@tanstack/react-router";
-import Page from "../components/Page";
-import source from "../content/pages/home.md?raw";
-import { pageHead } from "../page-metadata";
+import Markdown from "#/components/ArticleMarkdown";
+import Page from "#/components/Page";
+import source from "#/content/pages/home.md?raw";
+import { pageHead } from "#/site/page-metadata";
 
 const title = "Home";
 

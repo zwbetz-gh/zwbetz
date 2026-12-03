@@ -1,13 +1,17 @@
-import { Markdown } from "@tanstack/markdown/react";
+import { collectMarkdownHeadings } from "@tanstack/markdown/extensions/headings";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import Page from "../components/Page";
-import { pageHead } from "../page-metadata";
-import { posts } from "../wiki";
+import Markdown from "#/components/ArticleMarkdown";
+import Page from "#/components/Page";
+import { posts } from "#/features/wiki/posts";
+import { pageHead } from "#/site/page-metadata";
 
 export const Route = createFileRoute("/wiki/$id")({
   loader: ({ params }) => {
     const post = posts.find((p) => p.id === params.id);
-    if (!post) throw notFound();
+
+    if (!post) {
+      throw notFound();
+    }
 
     return post;
   },
@@ -18,17 +22,46 @@ export const Route = createFileRoute("/wiki/$id")({
 
 function Post() {
   const post = Route.useLoaderData();
+  const headings = collectMarkdownHeadings(post.document).filter(
+    (heading) => heading.level <= 3,
+  );
 
   return (
     <Page title={post.title} ancestors={[{ title: "Wiki", to: "/wiki" }]}>
-      <article>
+      <article className="max-w-[72ch]">
         <h1>{post.title}</h1>
+
         <time
           className="block border-b border-dashed border-line pb-6 font-mono text-sm text-muted"
           dateTime={post.date}
         >
           {post.date}
         </time>
+
+        {headings.length >= 4 && (
+          <nav
+            aria-label="Table of contents"
+            className="mt-6 rounded-xl border border-line bg-surface/40 p-5"
+          >
+            <details open>
+              <summary className="cursor-pointer font-semibold">
+                On this page
+              </summary>
+
+              <ul className="mt-3 grid gap-2 text-base">
+                {headings.map((heading) => (
+                  <li
+                    key={heading.id}
+                    className={heading.level === 3 ? "ml-5" : undefined}
+                  >
+                    <a href={`#${heading.id}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </nav>
+        )}
+
         <div className="prose mt-6">
           <Markdown>{post.document}</Markdown>
         </div>

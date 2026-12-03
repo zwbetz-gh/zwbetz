@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import Page from "../components/Page";
-import { pageHead } from "../page-metadata";
-import { posts } from "../wiki";
+import Page from "#/components/Page";
+import { posts } from "#/features/wiki/posts";
+import { pageHead } from "#/site/page-metadata";
 
 const title = "Wiki";
 
@@ -14,6 +14,9 @@ function Wiki() {
   return (
     <Page title={title}>
       <h1>{title}</h1>
+      <p className="mt-3 text-muted">
+        Follow new posts with <a href="/rss.xml">RSS</a>.
+      </p>
       <ul className="mt-6 divide-y divide-dashed divide-line">
         {posts.map((post) => (
           <li key={post.id}>

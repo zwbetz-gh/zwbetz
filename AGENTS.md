@@ -11,6 +11,7 @@ Make it easy to fall into the pit of success: provide sensible defaults, make th
 ## Code Style
 
 - When a function takes two or more arguments, prefer a single object parameter with named properties over positional arguments.
+- Use blank lines to separate logical blocks.
 
 <!-- intent-skills:start -->
 ## Skill Loading

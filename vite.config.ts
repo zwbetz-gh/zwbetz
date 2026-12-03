@@ -9,7 +9,9 @@ const nitroConfig = {
   hooks: {
     "build:config"(_nitro, { rolldown }) {
       const codeSplitting = rolldown?.output?.codeSplitting;
-      if (!codeSplitting || typeof codeSplitting !== "object") return;
+      if (!codeSplitting || typeof codeSplitting !== "object") {
+        return;
+      }
 
       for (const [index, group] of (codeSplitting.groups ?? []).entries()) {
         if (typeof group.name === "function" && !group.debugName) {

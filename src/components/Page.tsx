@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import type { BreadcrumbAncestor } from "../page-metadata";
+import type { BreadcrumbAncestor } from "#/site/page-metadata";
 
 export default function Page({
   children,

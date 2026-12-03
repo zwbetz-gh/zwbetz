@@ -1,5 +1,5 @@
 import { createMiddleware, createStart } from "@tanstack/react-start";
-import redirects from "./legacy-redirects.json";
+import redirects from "#/site/legacy-redirects.json";
 
 const destinations: Record<string, string> = redirects;
 const legacyRedirects = createMiddleware().server(({ request, next }) => {

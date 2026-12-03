@@ -18,6 +18,7 @@ import { Route as LicenseRouteImport } from './routes/license'
 import { Route as LinksRouteImport } from './routes/links'
 import { Route as PhotoRouteImport } from './routes/photo'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsBase64RouteImport } from './routes/tools.base64'
 import { Route as ToolsConfigConverterRouteImport } from './routes/tools.config-converter'
@@ -70,6 +71,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsIndexRoute = ToolsIndexRouteImport.update({
   id: '/tools/',
   path: '/tools/',
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/links': typeof LinksRoute
   '/photo': typeof PhotoRoute
   '/projects': typeof ProjectsRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/tools/base64': typeof ToolsBase64Route
   '/tools/config-converter': typeof ToolsConfigConverterRoute
   '/tools/qr-code': typeof ToolsQrCodeRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/links': typeof LinksRoute
   '/photo': typeof PhotoRoute
   '/projects': typeof ProjectsRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/tools/base64': typeof ToolsBase64Route
   '/tools/config-converter': typeof ToolsConfigConverterRoute
   '/tools/qr-code': typeof ToolsQrCodeRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/links': typeof LinksRoute
   '/photo': typeof PhotoRoute
   '/projects': typeof ProjectsRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/tools/base64': typeof ToolsBase64Route
   '/tools/config-converter': typeof ToolsConfigConverterRoute
   '/tools/qr-code': typeof ToolsQrCodeRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/links'
     | '/photo'
     | '/projects'
+    | '/rss.xml'
     | '/tools/base64'
     | '/tools/config-converter'
     | '/tools/qr-code'
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/links'
     | '/photo'
     | '/projects'
+    | '/rss.xml'
     | '/tools/base64'
     | '/tools/config-converter'
     | '/tools/qr-code'
@@ -199,6 +210,7 @@ export interface FileRouteTypes {
     | '/links'
     | '/photo'
     | '/projects'
+    | '/rss.xml'
     | '/tools/base64'
     | '/tools/config-converter'
     | '/tools/qr-code'
@@ -217,6 +229,7 @@ export interface RootRouteChildren {
   LinksRoute: typeof LinksRoute
   PhotoRoute: typeof PhotoRoute
   ProjectsRoute: typeof ProjectsRoute
+  RssDotxmlRoute: typeof RssDotxmlRoute
   ToolsBase64Route: typeof ToolsBase64Route
   ToolsConfigConverterRoute: typeof ToolsConfigConverterRoute
   ToolsQrCodeRoute: typeof ToolsQrCodeRoute
@@ -290,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/': {
       id: '/tools/'
       path: '/tools'
@@ -345,6 +365,7 @@ const rootRouteChildren: RootRouteChildren = {
   LinksRoute: LinksRoute,
   PhotoRoute: PhotoRoute,
   ProjectsRoute: ProjectsRoute,
+  RssDotxmlRoute: RssDotxmlRoute,
   ToolsBase64Route: ToolsBase64Route,
   ToolsConfigConverterRoute: ToolsConfigConverterRoute,
   ToolsQrCodeRoute: ToolsQrCodeRoute,

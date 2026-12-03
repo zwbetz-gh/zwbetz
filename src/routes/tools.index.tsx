@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import Page from "../components/Page";
-import { pageHead } from "../page-metadata";
+import Page from "#/components/Page";
+import { pageHead } from "#/site/page-metadata";
 
 const title = "Tools";
 const description = "Small, useful tools. Pick one and get something done.";

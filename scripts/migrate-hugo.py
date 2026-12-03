@@ -28,5 +28,5 @@ for p in sorted((root/'blog').glob('*/index.md')):
    rel=a.relative_to(p.parent); target=Path('public/wiki')/slug/rel; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(a,target); redirects[f'/{slug}/{rel}']=f'/wiki/{slug}/{rel}'
  inventory.append({'source':str(p),'id':slug,'aliases':aliases})
 redirects.update({x:'/wiki' for x in ['/blog','/post','/archive','/archives']});redirects['/about']='/'
-Path('src/legacy-redirects.json').write_text(json.dumps(redirects,indent=2)+'\n');Path('scripts/hugo-inventory.json').write_text(json.dumps(inventory,indent=2)+'\n')
+Path('src/site/legacy-redirects.json').write_text(json.dumps(redirects,indent=2)+'\n');Path('scripts/hugo-inventory.json').write_text(json.dumps(inventory,indent=2)+'\n')
 print(f'Migrated {len(inventory)} posts')
