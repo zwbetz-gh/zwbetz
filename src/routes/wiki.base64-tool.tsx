@@ -41,7 +41,7 @@ function Tool() {
           <label className="grid gap-3 font-semibold">
             Input
             <textarea
-              className={`${fieldClass} min-h-64 resize-y font-mono text-base font-normal lg:min-h-[40dvh]`}
+              className={`${fieldClass} min-h-40 resize-y font-mono text-base font-normal`}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "base64-error" : undefined}
               spellCheck={false}
@@ -76,7 +76,7 @@ function Tool() {
         >
           Output
           <textarea
-            className={`${fieldClass} min-h-64 resize-y font-mono text-base font-normal lg:min-h-[40dvh]`}
+            className={`${fieldClass} min-h-40 resize-y font-mono text-base font-normal`}
             readOnly
             value={output}
             placeholder="Your result will appear here."

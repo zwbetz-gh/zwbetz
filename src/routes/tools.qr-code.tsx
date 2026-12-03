@@ -89,7 +89,7 @@ function QrCodeTool() {
           </label>
           <textarea
             id="qr-input"
-            className={`${fieldClass} min-h-64 resize-y font-mono text-base lg:min-h-[40dvh]`}
+            className={`${fieldClass} min-h-28 resize-y font-mono text-base`}
             ref={inputRef}
             value={input}
             placeholder="https://example.com"
