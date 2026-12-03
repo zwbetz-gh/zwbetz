@@ -1,5 +1,6 @@
-import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import Page from "#/components/Page";
+import { tools as toolCatalog } from "#/features/tools/catalog";
 import { pageHead } from "#/site/page-metadata";
 
 const title = "Tools";
@@ -11,13 +12,9 @@ export const Route = createFileRoute("/tools/")({
 });
 
 function Tools() {
-  const router = useRouter();
-  const tools = Object.values(router.routesById)
-    .flatMap((route) => {
-      const tool = route.options.staticData?.tool;
-      return tool ? [{ ...tool, to: route.to }] : [];
-    })
-    .sort((a, b) => a.title.localeCompare(b.title));
+  const tools = Object.values(toolCatalog).sort((a, b) =>
+    a.title.localeCompare(b.title),
+  );
 
   return (
     <Page title={title}>

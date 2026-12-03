@@ -4,6 +4,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { type NitroPluginConfig, nitro } from "nitro/vite";
 import { defineConfig } from "vite";
+import { searchIndexPlugin } from "./scripts/search-index.ts";
 
 const nitroConfig = {
   hooks: {
@@ -53,6 +54,7 @@ const config = defineConfig({
   },
   plugins: [
     devtools(),
+    searchIndexPlugin(),
     nitro(nitroConfig),
     tailwindcss(),
     tanstackStart(),

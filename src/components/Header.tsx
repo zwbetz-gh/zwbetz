@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { type MouseEvent, useRef } from "react";
+import SiteSearch from "./SiteSearch";
 import ThemeToggle from "./ThemeToggle";
 
 const navClass =
@@ -29,8 +30,11 @@ export default function Header() {
   }
 
   return (
-    <header className="border-b-2 border-ink bg-[#594334] px-5 py-4 sm:px-8 lg:px-12">
-      <details ref={menuRef} className="header-menu group mx-auto max-w-none">
+    <header className="flex items-start gap-3 border-b-2 border-ink bg-[#594334] px-5 py-4 sm:px-8 lg:px-12">
+      <details
+        ref={menuRef}
+        className="header-menu group mx-auto min-w-0 max-w-none flex-1"
+      >
         <summary
           ref={toggleRef}
           className="ml-auto min-h-11 w-fit cursor-pointer rounded-lg border border-accent px-3 py-2 text-[#faf7ef] group-open:bg-accent group-open:text-ink active:bg-accent active:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:hidden"
@@ -60,6 +64,7 @@ export default function Header() {
           <ThemeToggle />
         </div>
       </details>
+      <SiteSearch />
     </header>
   );
 }

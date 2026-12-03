@@ -1,0 +1,282 @@
+import { Link, useRouter } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import {
+  type SearchDocument,
+  searchDocuments,
+  searchExcerpt,
+} from "#/features/search/search";
+import { fieldClass, secondaryButtonClass } from "./ui";
+
+let indexRequest: Promise<SearchDocument[]> | undefined;
+
+function loadIndex() {
+  indexRequest ??= fetch("/search-index.json")
+    .then(async (response) => {
+      if (!response.ok) {
+        throw new Error("Search index unavailable");
+      }
+      return (await response.json()) as SearchDocument[];
+    })
+    .catch((error) => {
+      indexRequest = undefined;
+      throw error;
+    });
+  return indexRequest;
+}
+
+export default function SiteSearch() {
+  const router = useRouter();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [documents, setDocuments] = useState<SearchDocument[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
+  const [attempt, setAttempt] = useState(0);
+
+  function showSearch() {
+    returnFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : triggerRef.current;
+    setOpen(true);
+  }
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        !event.altKey &&
+        event.key.toLowerCase() === "k"
+      ) {
+        event.preventDefault();
+        if (!dialogRef.current?.open) {
+          returnFocusRef.current =
+            document.activeElement instanceof HTMLElement
+              ? document.activeElement
+              : triggerRef.current;
+          setOpen(true);
+        } else {
+          inputRef.current?.focus();
+        }
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(
+    () => router.subscribe("onResolved", () => setOpen(false)),
+    [router],
+  );
+
+  useEffect(() => {
+    if (!open) {
+      dialogRef.current?.close();
+      return;
+    }
+
+    dialogRef.current?.showModal();
+    inputRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      dialogRef.current?.close();
+      if (returnFocusRef.current?.isConnected) {
+        returnFocusRef.current.focus();
+      } else {
+        triggerRef.current?.focus();
+      }
+    };
+  }, [open]);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Retrying starts a fresh request after a failed download.
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    let active = true;
+    setStatus("loading");
+    loadIndex().then(
+      (index) => {
+        if (active) {
+          setDocuments(index);
+          setStatus("ready");
+        }
+      },
+      () => {
+        if (active) {
+          setStatus("error");
+        }
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [open, attempt]);
+
+  const results = searchDocuments({ documents, query });
+  const searching = Boolean(query.trim());
+  const suggestions = ["/wiki", "/tools", "/projects", "/contact"];
+  const visible = searching
+    ? results.slice(0, 20)
+    : suggestions.flatMap((url) =>
+        documents.filter((document) => document.url === url),
+      );
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="site-search"
+        aria-expanded={open}
+        aria-keyshortcuts="Meta+K Control+K"
+        onClick={showSearch}
+        className="inline-flex min-h-11 shrink-0 items-center gap-3 rounded-lg border border-accent px-3 py-2 font-semibold text-[#faf7ef] hover:bg-accent hover:text-ink focus-visible:outline-accent"
+      >
+        Search{" "}
+        <kbd className="hidden text-xs font-normal lg:inline">⌘ / Ctrl K</kbd>
+      </button>
+      <dialog
+        ref={dialogRef}
+        id="site-search"
+        aria-labelledby="site-search-title"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            setOpen(false);
+          }
+          if (event.key === "Tab") {
+            const controls = event.currentTarget.querySelectorAll<HTMLElement>(
+              "button:not([disabled]), input:not([disabled]), a[href]",
+            );
+            const first = controls[0];
+            const last = controls[controls.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first?.focus();
+            }
+          }
+        }}
+        onCancel={() => setOpen(false)}
+        onClose={() => {
+          if (!dialogRef.current?.open) {
+            setOpen(false);
+          }
+        }}
+        className="fixed inset-x-0 top-[5dvh] mx-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-2xl overflow-y-auto rounded-xl border-2 border-line bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/60 sm:top-[12dvh] sm:max-h-[76dvh]"
+      >
+        <div className="sticky top-0 border-b border-line bg-background p-5">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h2 id="site-search-title" className="text-xl font-bold">
+              Search the site
+            </h2>
+            <button
+              type="button"
+              className={secondaryButtonClass}
+              onClick={() => setOpen(false)}
+            >
+              Close
+            </button>
+          </div>
+          <label htmlFor="site-search-query" className="sr-only">
+            Search wikis, tools, and pages
+          </label>
+          <input
+            ref={inputRef}
+            id="site-search-query"
+            type="search"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Search wikis, tools, and pages…"
+            className={`form-input ${fieldClass} w-full`}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            aria-describedby="site-search-status"
+          />
+        </div>
+        <div className="p-5">
+          <p
+            id="site-search-status"
+            role="status"
+            className="mb-3 text-sm text-muted"
+          >
+            {status === "loading"
+              ? "Loading search…"
+              : status === "error"
+                ? "Search couldn’t load. Please try again."
+                : searching
+                  ? `${results.length} ${results.length === 1 ? "result" : "results"}${results.length > 20 ? "; showing the first 20" : ""}.`
+                  : "A few places to start. Type to search everything."}
+          </p>
+          {status === "error" && (
+            <button
+              type="button"
+              className={secondaryButtonClass}
+              onClick={() => setAttempt((value) => value + 1)}
+            >
+              Try again
+            </button>
+          )}
+          {status === "ready" && searching && !results.length && (
+            <p>
+              Try fewer words or a different spelling. You can also browse{" "}
+              <Link to="/wiki" onClick={() => setOpen(false)}>
+                the wiki
+              </Link>{" "}
+              or{" "}
+              <Link to="/tools" onClick={() => setOpen(false)}>
+                tools
+              </Link>
+              .
+            </p>
+          )}
+          {status === "ready" && (
+            <ul className="divide-y divide-dashed divide-line">
+              {visible.map((document) => (
+                <li key={document.id}>
+                  <Link
+                    to={document.url}
+                    onClick={(event) => {
+                      if (
+                        !event.defaultPrevented &&
+                        event.button === 0 &&
+                        !event.metaKey &&
+                        !event.ctrlKey &&
+                        !event.shiftKey &&
+                        !event.altKey
+                      ) {
+                        setOpen(false);
+                      }
+                    }}
+                    className="block rounded-lg px-3 py-4 no-underline hover:bg-surface focus-visible:bg-surface"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="font-bold">{document.title}</span>
+                      <span className="shrink-0 rounded border border-line px-2 py-0.5 text-xs capitalize text-muted">
+                        {document.kind}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-muted">
+                      {searchExcerpt({ document, query })}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </dialog>
+    </>
+  );
+}

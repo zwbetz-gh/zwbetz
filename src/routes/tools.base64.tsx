@@ -12,14 +12,11 @@ import {
   type Base64Action,
   convertBase64,
 } from "#/features/tools/base64/base64";
-import type { ToolMetadata } from "#/features/tools/metadata";
+import { tools } from "#/features/tools/catalog";
 import type { ToolResult } from "#/features/tools/result";
 import { pageHead } from "#/site/page-metadata";
 
-const tool = {
-  title: "Base64 Tool",
-  description: "Encode and decode text with input and output side by side.",
-} satisfies ToolMetadata;
+const tool = tools.base64;
 
 const { title, description } = tool;
 

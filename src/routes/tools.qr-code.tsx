@@ -8,16 +8,12 @@ import {
   panelClass,
   secondaryButtonClass,
 } from "#/components/ui";
-import type { ToolMetadata } from "#/features/tools/metadata";
+import { tools } from "#/features/tools/catalog";
 import { type WifiSecurity, wifiPayload } from "#/features/tools/qr-code/wifi";
 import type { ToolResult } from "#/features/tools/result";
 import { pageHead } from "#/site/page-metadata";
 
-const tool = {
-  title: "QR Code Generator",
-  description:
-    "Turn text, a URL, or Wi-Fi details into a QR code and download it as a PNG.",
-} satisfies ToolMetadata;
+const tool = tools["qr-code"];
 
 const { title, description } = tool;
 

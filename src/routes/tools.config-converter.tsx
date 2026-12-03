@@ -8,6 +8,7 @@ import {
   panelClass,
   secondaryButtonClass,
 } from "#/components/ui";
+import { tools } from "#/features/tools/catalog";
 import {
   type ConfigFormat,
   convertConfig,
@@ -15,14 +16,10 @@ import {
   formats,
 } from "#/features/tools/config-converter/config-converter";
 import { downloadText } from "#/features/tools/config-converter/download";
-import type { ToolMetadata } from "#/features/tools/metadata";
 import type { ToolResult } from "#/features/tools/result";
 import { pageHead } from "#/site/page-metadata";
 
-const tool = {
-  title: "Config Converter",
-  description: "Convert config between YAML, TOML, and JSON.",
-} satisfies ToolMetadata;
+const tool = tools["config-converter"];
 
 const { title, description } = tool;
 
