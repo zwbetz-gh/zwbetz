@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { describe, test } from "node:test";
 import {
   type SearchDocument,
   searchDocuments,
@@ -141,55 +141,62 @@ test("breaks equal scores by title before URL without mutating input", () => {
   assert.equal(results[0], alpha);
 });
 
-for (const { name, text, description, query, expected } of [
-  {
-    name: "short body with normalized whitespace",
-    text: "  Hello\n\tworld.  ",
-    description: "Ignored description",
-    query: "world",
-    expected: "Hello world.",
-  },
-  {
-    name: "description fallback",
-    text: "",
-    description: "  Tool\n description. ",
-    query: "tool",
-    expected: "Tool description.",
-  },
-  { name: "no body or description", text: "", query: "anything", expected: "" },
-  {
-    name: "exactly 180 characters",
-    text: "a".repeat(180),
-    query: "",
-    expected: "a".repeat(180),
-  },
-  {
-    name: "long body with an empty query",
-    text: "a".repeat(181),
-    query: "",
-    expected: `${"a".repeat(180)}…`,
-  },
-  {
-    name: "long body without a match",
-    text: "a".repeat(181),
-    query: "missing",
-    expected: `${"a".repeat(180)}…`,
-  },
-  {
-    name: "late match with only a leading ellipsis",
-    text: `${"a".repeat(100)}NEEDLE end`,
-    query: "needle",
-    expected: `…${"a".repeat(45)}NEEDLE end`,
-  },
-  {
-    name: "earliest matching term regardless of query order",
-    text: `first ${"a".repeat(200)} last`,
-    query: "last FIRST missing",
-    expected: `first ${"a".repeat(174)}…`,
-  },
-]) {
-  test(`excerpt handles ${name}`, () => {
-    const document = { ...documents[0], text, description };
-    assert.equal(searchExcerpt({ document, query }), expected);
-  });
-}
+describe("excerpt handles body and description cases", () => {
+  for (const { name, text, description, query, expected } of [
+    {
+      name: "short body with normalized whitespace",
+      text: "  Hello\n\tworld.  ",
+      description: "Ignored description",
+      query: "world",
+      expected: "Hello world.",
+    },
+    {
+      name: "description fallback",
+      text: "",
+      description: "  Tool\n description. ",
+      query: "tool",
+      expected: "Tool description.",
+    },
+    {
+      name: "no body or description",
+      text: "",
+      query: "anything",
+      expected: "",
+    },
+    {
+      name: "exactly 180 characters",
+      text: "a".repeat(180),
+      query: "",
+      expected: "a".repeat(180),
+    },
+    {
+      name: "long body with an empty query",
+      text: "a".repeat(181),
+      query: "",
+      expected: `${"a".repeat(180)}…`,
+    },
+    {
+      name: "long body without a match",
+      text: "a".repeat(181),
+      query: "missing",
+      expected: `${"a".repeat(180)}…`,
+    },
+    {
+      name: "late match with only a leading ellipsis",
+      text: `${"a".repeat(100)}NEEDLE end`,
+      query: "needle",
+      expected: `…${"a".repeat(45)}NEEDLE end`,
+    },
+    {
+      name: "earliest matching term regardless of query order",
+      text: `first ${"a".repeat(200)} last`,
+      query: "last FIRST missing",
+      expected: `first ${"a".repeat(174)}…`,
+    },
+  ]) {
+    test(`excerpt handles ${name}`, () => {
+      const document = { ...documents[0], text, description };
+      assert.equal(searchExcerpt({ document, query }), expected);
+    });
+  }
+});
