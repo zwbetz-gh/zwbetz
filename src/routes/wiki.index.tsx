@@ -14,9 +14,6 @@ function Wiki() {
   return (
     <Page title={title}>
       <h1>{title}</h1>
-      <p className="mt-3 text-muted">
-        Follow new posts with <a href="/rss.xml">RSS</a>.
-      </p>
       <ul className="mt-4 divide-y divide-dashed divide-line">
         {posts.map((post) => (
           <li key={post.id}>
