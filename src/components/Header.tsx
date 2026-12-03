@@ -22,9 +22,6 @@ export default function Header() {
             <Link to="/tools" className={navClass}>
               Tools
             </Link>
-            <Link to="/links" className={navClass}>
-              Links
-            </Link>
           </nav>
           <ThemeToggle />
         </div>
