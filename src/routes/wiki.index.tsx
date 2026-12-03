@@ -14,13 +14,13 @@ function Wiki() {
   return (
     <Page title={title}>
       <h1>{title}</h1>
-      <ul className="mt-8 divide-y divide-dashed divide-line">
+      <ul className="mt-6 divide-y divide-dashed divide-line">
         {posts.map((post) => (
           <li key={post.id}>
             <Link
               to="/wiki/$id"
               params={{ id: post.id }}
-              className="grid gap-1 rounded-lg px-3 py-4 no-underline hover:bg-surface sm:grid-cols-[8rem_1fr] sm:gap-6"
+              className="grid gap-1 rounded-lg px-3 py-3 no-underline hover:bg-surface sm:grid-cols-[8rem_1fr] sm:gap-6"
             >
               <time
                 className="font-mono text-sm text-muted"

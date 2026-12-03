@@ -16,7 +16,7 @@ function Tools() {
       <p className="max-w-2xl text-muted">
         Small, useful tools. Pick one and get something done.
       </p>
-      <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+      <ul className="mt-6 grid gap-5 sm:grid-cols-2">
         <li>
           <Link
             to="/tools/qr-code"

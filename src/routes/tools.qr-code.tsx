@@ -78,7 +78,7 @@ function QrCodeTool() {
       <p className="mt-2 text-sm text-muted">
         Your text stays in your browser and isn't saved.
       </p>
-      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
         <form
           className={`${panelClass} grid gap-4`}
           onSubmit={(event) => {

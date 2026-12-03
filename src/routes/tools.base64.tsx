@@ -24,7 +24,7 @@ function Base64() {
         Your text stays in your browser.
       </p>
       <form
-        className="mt-8 grid gap-6 lg:grid-cols-2"
+        className="mt-6 grid gap-6 lg:grid-cols-2"
         onSubmit={(e) => {
           e.preventDefault();
           setError("");
