@@ -22,18 +22,20 @@ function Tools() {
   return (
     <Page title={title}>
       <h1>{title}</h1>
-      <p className="max-w-2xl text-muted">{description}</p>
-      <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+      <ul className="mt-6 divide-y divide-dashed divide-line">
         {tools.map((tool) => (
           <li key={tool.to}>
             <Link
               to={tool.to}
-              className="group block h-full rounded-2xl border border-line bg-surface/40 p-6 no-underline hover:border-link"
+              className="flex items-center justify-between gap-4 rounded-lg px-3 py-3 no-underline hover:bg-surface"
             >
-              <span className="text-2xl font-bold">
-                {tool.title} <span className="text-link">↗</span>
+              <div className="min-w-0">
+                <span className="text-xl font-bold">{tool.title}</span>
+                <p className="mt-1 text-base text-muted">{tool.description}</p>
+              </div>
+              <span aria-hidden="true" className="shrink-0 text-link">
+                ↗
               </span>
-              <p className="mt-3 text-base text-muted">{tool.description}</p>
             </Link>
           </li>
         ))}
