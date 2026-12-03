@@ -122,12 +122,7 @@ export default function SiteSearch() {
 
   const results = searchDocuments({ documents, query });
   const searching = Boolean(query.trim());
-  const suggestions = ["/wiki", "/tools", "/projects", "/contact"];
-  const visible = searching
-    ? results.slice(0, 20)
-    : suggestions.flatMap((url) =>
-        documents.filter((document) => document.url === url),
-      );
+  const visible = results.slice(0, 20);
 
   return (
     <>
@@ -205,11 +200,11 @@ export default function SiteSearch() {
             aria-describedby="site-search-status"
           />
         </div>
-        <div className="p-5">
+        <div className={status === "ready" && !searching ? "" : "p-5"}>
           <p
             id="site-search-status"
             role="status"
-            className="mb-3 text-sm text-muted"
+            className="mb-3 text-sm text-muted empty:hidden"
           >
             {status === "loading"
               ? "Loading search…"
@@ -217,7 +212,7 @@ export default function SiteSearch() {
                 ? "Search couldn’t load. Please try again."
                 : searching
                   ? `${results.length} ${results.length === 1 ? "result" : "results"}${results.length > 20 ? "; showing the first 20" : ""}.`
-                  : "A few places to start. Type to search everything."}
+                  : ""}
           </p>
           {status === "error" && (
             <button
@@ -241,7 +236,7 @@ export default function SiteSearch() {
               .
             </p>
           )}
-          {status === "ready" && (
+          {status === "ready" && visible.length > 0 && (
             <ul className="divide-y divide-dashed divide-line">
               {visible.map((document) => (
                 <li key={document.id}>
