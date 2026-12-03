@@ -14,6 +14,9 @@ export const secondaryButtonClass = `
   rounded-xl border border-line bg-surface px-5 py-2
   font-semibold text-foreground no-underline
   hover:border-link
+  motion-safe:transition-transform
+  motion-safe:hover:-translate-y-0.5
+  motion-safe:active:translate-y-0.5
 `;
 
 export const fieldClass = `
