@@ -198,7 +198,7 @@ export default function SiteSearch() {
             type="search"
             autoComplete="off"
             spellCheck={false}
-            placeholder="Search wikis, tools, and pages…"
+            placeholder="Search the site…"
             className={`form-input ${fieldClass} w-full`}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
