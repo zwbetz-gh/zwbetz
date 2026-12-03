@@ -1,3 +1,13 @@
+## Values
+
+- **Practical:** Build tools that help people get things done.
+- **Simple:** Choose the simplest approach that meets the need.
+- **Playful:** Make room for personality and small moments of delight.
+
+## Design Constraint
+
+Make it easy to fall into the pit of success: provide sensible defaults, make the right path obvious, and help people recover when something goes wrong.
+
 <!-- intent-skills:start -->
 ## Skill Loading
 
