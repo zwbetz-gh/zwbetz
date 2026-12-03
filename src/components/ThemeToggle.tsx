@@ -5,7 +5,7 @@ type ThemeMode = (typeof THEME_MODES)[number];
 type ResolvedTheme = Exclude<ThemeMode, "auto">;
 
 const THEME_LABELS: Record<ThemeMode, string> = {
-  auto: "Auto",
+  auto: "System",
   light: "Light",
   dark: "Dark",
 };
@@ -87,6 +87,7 @@ export default function ThemeToggle() {
 
   return (
     <select
+      aria-label="Theme"
       value={mode}
       onChange={(event) => {
         const nextMode = event.currentTarget.value;
@@ -94,7 +95,6 @@ export default function ThemeToggle() {
           changeMode(nextMode);
         }
       }}
-      aria-label="Theme"
       className="form-select min-h-11 w-fit cursor-pointer rounded-lg border border-ink bg-[#faf7ef] py-2 pl-3 pr-10 text-sm font-semibold text-ink focus:border-ink focus:ring-ink"
     >
       {THEME_MODES.map((themeMode) => (

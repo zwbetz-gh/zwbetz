@@ -37,6 +37,12 @@ export default function SiteSearch() {
     "loading",
   );
   const [attempt, setAttempt] = useState(0);
+  const [shortcut, setShortcut] = useState<string | null>(null);
+
+  useEffect(() => {
+    const applePlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
+    setShortcut(applePlatform ? "⌘ K" : "Ctrl K");
+  }, []);
 
   function showSearch() {
     returnFocusRef.current =
@@ -136,8 +142,10 @@ export default function SiteSearch() {
         onClick={showSearch}
         className="inline-flex min-h-11 shrink-0 items-center gap-3 rounded-lg border border-accent px-3 py-2 font-semibold text-[#faf7ef] hover:bg-accent hover:text-ink focus-visible:outline-accent"
       >
-        Search{" "}
-        <kbd className="hidden text-xs font-normal lg:inline">⌘ / Ctrl K</kbd>
+        Search
+        {shortcut && (
+          <kbd className="hidden text-xs font-normal lg:inline">{shortcut}</kbd>
+        )}
       </button>
       <dialog
         ref={dialogRef}
