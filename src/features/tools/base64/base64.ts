@@ -1,9 +1,11 @@
+export type Base64Action = "encode" | "decode";
+
 export function convertBase64({
   input,
   action,
 }: {
   input: string;
-  action: string;
+  action: Base64Action;
 }): string {
   if (action === "encode") {
     const bytes = new TextEncoder().encode(input);

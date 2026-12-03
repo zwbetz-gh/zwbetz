@@ -8,8 +8,12 @@ import {
   panelClass,
   secondaryButtonClass,
 } from "#/components/ui";
-import { convertBase64 } from "#/features/tools/base64/base64";
+import {
+  type Base64Action,
+  convertBase64,
+} from "#/features/tools/base64/base64";
 import type { ToolMetadata } from "#/features/tools/metadata";
+import type { ToolResult } from "#/features/tools/result";
 import { pageHead } from "#/site/page-metadata";
 
 const tool = {
@@ -27,13 +31,13 @@ export const Route = createFileRoute("/tools/base64")({
 
 function Base64() {
   const [input, setInput] = useState("");
-  const [action, setAction] = useState("decode");
-  const [output, setOutput] = useState("");
-  const [error, setError] = useState("");
+  const [action, setAction] = useState<Base64Action>("decode");
+  const [result, setResult] = useState<ToolResult>({ status: "idle" });
+  const output = result.status === "success" ? result.output : "";
+  const error = result.status === "error" ? result.message : "";
 
   function resetResult() {
-    setOutput("");
-    setError("");
+    setResult({ status: "idle" });
   }
 
   return (
@@ -49,17 +53,20 @@ function Base64() {
         className="mt-6 grid gap-6 lg:grid-cols-2"
         onSubmit={(e) => {
           e.preventDefault();
-          setError("");
 
           try {
-            setOutput(convertBase64({ input, action }));
+            setResult({
+              status: "success",
+              output: convertBase64({ input, action }),
+            });
           } catch {
-            setError(
-              action === "decode"
-                ? "Enter valid Base64 containing UTF-8 text, then try decoding again."
-                : "Couldn’t encode this text. Please try again.",
-            );
-            setOutput("");
+            setResult({
+              status: "error",
+              message:
+                action === "decode"
+                  ? "Enter valid Base64 containing UTF-8 text, then try decoding again."
+                  : "Couldn’t encode this text. Please try again.",
+            });
           }
         }}
       >
@@ -85,8 +92,12 @@ function Base64() {
               className={`form-select ${fieldClass} pr-10`}
               value={action}
               onChange={(e) => {
-                setAction(e.target.value);
-                resetResult();
+                const nextAction = e.target.value;
+
+                if (nextAction === "encode" || nextAction === "decode") {
+                  setAction(nextAction);
+                  resetResult();
+                }
               }}
             >
               <option value="decode">Decode</option>

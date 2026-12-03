@@ -6,6 +6,18 @@ const conversionCases = formats.flatMap((from) =>
   formats.map((to) => ({ from, to })),
 );
 
+for (const to of formats) {
+  test(`empty object survives conversion to ${to} and back`, () => {
+    const output = convertConfig({ input: "{}", from: "json", to });
+
+    assert.ok(output.trim());
+    assert.deepEqual(
+      JSON.parse(convertConfig({ input: output, from: to, to: "json" })),
+      {},
+    );
+  });
+}
+
 for (const { from, to } of conversionCases) {
   test(`${from} to ${to} preserves nested config`, () => {
     const output = convertConfig({ input: examples[from], from, to });

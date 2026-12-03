@@ -10,6 +10,7 @@ import {
 } from "#/components/ui";
 import type { ToolMetadata } from "#/features/tools/metadata";
 import { type WifiSecurity, wifiPayload } from "#/features/tools/qr-code/wifi";
+import type { ToolResult } from "#/features/tools/result";
 import { pageHead } from "#/site/page-metadata";
 
 const tool = {
@@ -26,25 +27,25 @@ export const Route = createFileRoute("/tools/qr-code")({
   component: QrCodeTool,
 });
 
+type QrMode = "text" | "wifi";
+
 function QrCodeTool() {
-  const [mode, setMode] = useState("text");
+  const [mode, setMode] = useState<QrMode>("text");
   const [ssid, setSsid] = useState("");
   const [password, setPassword] = useState("");
   const [security, setSecurity] = useState<WifiSecurity>("WPA");
   const [hidden, setHidden] = useState(false);
   const [input, setInput] = useState("");
-  const [image, setImage] = useState("");
-  const [error, setError] = useState("");
+  const [result, setResult] = useState<ToolResult>({ status: "idle" });
+  const image = result.status === "success" ? result.output : "";
+  const error = result.status === "error" ? result.message : "";
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   function resetOutput() {
-    setImage("");
-    setError("");
+    setResult({ status: "idle" });
   }
 
   function generate() {
-    resetOutput();
-
     const payload =
       mode === "wifi"
         ? wifiPayload({ ssid, password, security, hidden })
@@ -54,20 +55,29 @@ function QrCodeTool() {
       mode === "wifi" &&
       (!ssid.trim() || (security !== "nopass" && !password))
     ) {
-      setError("Enter a network name and password, or choose an open network.");
+      setResult({
+        status: "error",
+        message:
+          "Enter a network name and password, or choose an open network.",
+      });
       return;
     }
 
     if (mode === "text" && !input.trim()) {
-      setError("Enter some text or a URL to generate a QR code.");
+      setResult({
+        status: "error",
+        message: "Enter some text or a URL to generate a QR code.",
+      });
       inputRef.current?.focus();
       return;
     }
 
     if (new TextEncoder().encode(payload).length > 2000) {
-      setError(
-        "This text is too long. Use 2,000 UTF-8 bytes or fewer; emoji and some characters use more than one byte.",
-      );
+      setResult({
+        status: "error",
+        message:
+          "This text is too long. Use 2,000 UTF-8 bytes or fewer; emoji and some characters use more than one byte.",
+      });
       return;
     }
 
@@ -96,9 +106,12 @@ function QrCodeTool() {
         }
       }
 
-      setImage(canvas.toDataURL("image/png"));
+      setResult({ status: "success", output: canvas.toDataURL("image/png") });
     } catch {
-      setError("Couldn't generate the QR code. Please try again.");
+      setResult({
+        status: "error",
+        message: "Couldn't generate the QR code. Please try again.",
+      });
     }
   }
 
@@ -125,8 +138,12 @@ function QrCodeTool() {
               className={`form-select ${fieldClass}`}
               value={mode}
               onChange={(event) => {
-                setMode(event.target.value);
-                resetOutput();
+                const nextMode = event.target.value;
+
+                if (nextMode === "text" || nextMode === "wifi") {
+                  setMode(nextMode);
+                  resetOutput();
+                }
               }}
             >
               <option value="text">Text or URL</option>
@@ -155,8 +172,16 @@ function QrCodeTool() {
                   className={`form-select ${fieldClass}`}
                   value={security}
                   onChange={(event) => {
-                    setSecurity(event.target.value as WifiSecurity);
-                    resetOutput();
+                    const nextSecurity = event.target.value;
+
+                    if (
+                      nextSecurity === "WPA" ||
+                      nextSecurity === "WEP" ||
+                      nextSecurity === "nopass"
+                    ) {
+                      setSecurity(nextSecurity);
+                      resetOutput();
+                    }
                   }}
                 >
                   <option value="WPA">WPA / WPA2 personal</option>

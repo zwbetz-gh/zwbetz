@@ -16,6 +16,7 @@ import {
 } from "#/features/tools/config-converter/config-converter";
 import { downloadText } from "#/features/tools/config-converter/download";
 import type { ToolMetadata } from "#/features/tools/metadata";
+import type { ToolResult } from "#/features/tools/result";
 import { pageHead } from "#/site/page-metadata";
 
 const tool = {
@@ -35,12 +36,12 @@ function ConfigConverter() {
   const [input, setInput] = useState("");
   const [from, setFrom] = useState<ConfigFormat>("yaml");
   const [to, setTo] = useState<ConfigFormat>("json");
-  const [output, setOutput] = useState("");
-  const [error, setError] = useState("");
+  const [result, setResult] = useState<ToolResult>({ status: "idle" });
+  const output = result.status === "success" ? result.output : "";
+  const error = result.status === "error" ? result.message : "";
 
   function resetResult() {
-    setOutput("");
-    setError("");
+    setResult({ status: "idle" });
   }
 
   return (
@@ -63,16 +64,20 @@ function ConfigConverter() {
         className="mt-6 grid gap-6 lg:grid-cols-2"
         onSubmit={(event) => {
           event.preventDefault();
-          resetResult();
 
           try {
-            setOutput(convertConfig({ input, from, to }));
+            setResult({
+              status: "success",
+              output: convertConfig({ input, from, to }),
+            });
           } catch (cause) {
-            setError(
-              cause instanceof Error
-                ? cause.message
-                : "Could not convert this config. Check the input and try again.",
-            );
+            setResult({
+              status: "error",
+              message:
+                cause instanceof Error
+                  ? cause.message
+                  : "Could not convert this config. Check the input and try again.",
+            });
           }
         }}
       >
@@ -227,7 +232,7 @@ function ConfigConverter() {
           </div>
 
           <p role="status" className="text-sm text-muted">
-            {output ? "Conversion complete." : ""}
+            {result.status === "success" ? "Conversion complete." : ""}
           </p>
         </div>
       </form>

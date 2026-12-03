@@ -120,5 +120,8 @@ export function convertConfig({
         ? stringifyYAML(value, { indent: 2 })
         : stringifyTOML(value);
 
-  return `${output.trim()}\n`;
+  // An empty TOML table has no assignments. Keep it reusable as converter input.
+  return to === "toml" && !output.trim()
+    ? "# Empty config\n"
+    : `${output.trim()}\n`;
 }
