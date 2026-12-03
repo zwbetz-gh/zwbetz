@@ -3,9 +3,9 @@ import { useState } from "react";
 import Page from "../components/Page";
 import { buttonClass, fieldClass, panelClass } from "../components/ui";
 
-export const Route = createFileRoute("/wiki/base64-tool")({ component: Tool });
+export const Route = createFileRoute("/tools/base64")({ component: Base64 });
 
-function Tool() {
+function Base64() {
   const [input, setInput] = useState("");
   const [action, setAction] = useState("decode");
   const [output, setOutput] = useState("");

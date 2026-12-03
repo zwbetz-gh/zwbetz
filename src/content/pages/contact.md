@@ -10,4 +10,4 @@ Email me at:
 endiZXR6QGdtYWlsLmNvbQ==
 ```
 
-Decode that Base64 string [here](/wiki/base64-tool).
+Decode that Base64 string [here](/tools/base64).

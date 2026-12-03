@@ -371,5 +371,6 @@
   "/archive": "/wiki",
   "/archives": "/wiki",
   "/about": "/",
-  "/base64-tool": "/wiki/base64-tool"
+  "/wiki/base64-tool": "/tools/base64",
+  "/base64-tool": "/tools/base64"
 }

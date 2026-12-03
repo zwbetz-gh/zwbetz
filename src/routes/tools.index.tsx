@@ -29,7 +29,7 @@ function Tools() {
         </li>
         <li>
           <Link
-            to="/wiki/base64-tool"
+            to="/tools/base64"
             className="group block h-full rounded-2xl border border-line bg-surface/40 p-6 no-underline hover:border-link"
           >
             <span className="text-2xl font-bold">
