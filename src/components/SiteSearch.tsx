@@ -5,7 +5,14 @@ import {
   searchDocuments,
   searchExcerpt,
 } from "#/features/search/search";
-import { fieldClass, secondaryButtonClass } from "./ui";
+import {
+  fieldClass,
+  secondaryButtonClass,
+  listingClass,
+  listingRowClass,
+  listingTitleClass,
+  listingDescriptionClass,
+} from "./ui";
 
 let indexRequest: Promise<SearchDocument[]> | undefined;
 
@@ -247,7 +254,7 @@ export default function SiteSearch() {
             </p>
           )}
           {status === "ready" && visible.length > 0 && (
-            <ul className="divide-y divide-dashed divide-line">
+            <ul className={listingClass}>
               {visible.map((document) => (
                 <li key={document.id}>
                   <Link
@@ -264,15 +271,17 @@ export default function SiteSearch() {
                         setOpen(false);
                       }
                     }}
-                    className="block rounded-lg px-3 py-3 pointer-coarse:min-h-11 no-underline hover:bg-surface focus-visible:bg-surface"
+                    className={`block ${listingRowClass}`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <span className="font-semibold">{document.title}</span>
+                      <span className={listingTitleClass}>
+                        {document.title}
+                      </span>
                       <span className="shrink-0 rounded border border-line px-2 py-0.5 text-xs capitalize text-muted">
                         {document.kind}
                       </span>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-sm text-muted">
+                    <p className={listingDescriptionClass}>
                       {searchExcerpt({ document, query })}
                     </p>
                   </Link>

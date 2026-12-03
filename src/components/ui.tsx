@@ -39,3 +39,16 @@ export const panelClass = `
   min-w-0 rounded-xl border border-line
   bg-surface/40 p-4
 `;
+
+// Shared by wiki, tools, and search; keep layout-specific classes at the call site.
+export const listingClass = "divide-y divide-dashed divide-line";
+
+export const listingRowClass = `
+  rounded-lg px-3 py-3 pointer-coarse:min-h-11 no-underline
+  hover:bg-surface focus-visible:bg-surface
+  focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link
+`;
+
+export const listingTitleClass = "block font-semibold";
+
+export const listingDescriptionClass = "mt-1 line-clamp-2 text-sm text-muted";

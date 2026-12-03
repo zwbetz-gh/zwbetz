@@ -1,5 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Page from "#/components/Page";
+import {
+  listingClass,
+  listingRowClass,
+  listingTitleClass,
+  listingDescriptionClass,
+} from "#/components/ui";
 import { tools as toolCatalog } from "#/features/tools/catalog";
 import { pageHead } from "#/site/page-metadata";
 
@@ -19,16 +25,13 @@ function Tools() {
   return (
     <Page title={title}>
       <h1>{title}</h1>
-      <ul className="mt-4 divide-y divide-dashed divide-line">
+      <ul className={`mt-4 ${listingClass}`}>
         {tools.map((tool) => (
           <li key={tool.to}>
-            <Link
-              to={tool.to}
-              className="block rounded-lg px-3 py-3 pointer-coarse:min-h-11 no-underline hover:bg-surface"
-            >
+            <Link to={tool.to} className={`block ${listingRowClass}`}>
               <span className="block min-w-0">
-                <span className="block font-semibold">{tool.title}</span>
-                <span className="mt-1 line-clamp-2 text-sm text-muted">
+                <span className={listingTitleClass}>{tool.title}</span>
+                <span className={listingDescriptionClass}>
                   {tool.description}
                 </span>
               </span>
