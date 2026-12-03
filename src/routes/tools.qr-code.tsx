@@ -204,7 +204,7 @@ function QrCodeTool() {
 
               <label className="flex items-center gap-3">
                 <input
-                  className="form-checkbox"
+                  className="form-checkbox focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
                   type="checkbox"
                   checked={hidden}
                   onChange={(event) => {

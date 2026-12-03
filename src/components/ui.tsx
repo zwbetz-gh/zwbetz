@@ -32,6 +32,7 @@ export const fieldClass = `
   w-full min-w-0 rounded-lg border border-line
   bg-background p-3 text-foreground pointer-coarse:min-h-11
   focus:border-link focus:ring-link aria-invalid:border-danger
+  focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link
 `;
 
 export const panelClass = `
