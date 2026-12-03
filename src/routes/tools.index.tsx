@@ -27,15 +27,12 @@ function Tools() {
           <li key={tool.to}>
             <Link
               to={tool.to}
-              className="flex items-center justify-between gap-4 rounded-lg px-3 py-3 no-underline hover:bg-surface"
+              className="block rounded-lg px-3 py-3 no-underline hover:bg-surface"
             >
               <div className="min-w-0">
                 <span className="text-xl font-bold">{tool.title}</span>
                 <p className="mt-1 text-base text-muted">{tool.description}</p>
               </div>
-              <span aria-hidden="true" className="shrink-0 text-link">
-                ↗
-              </span>
             </Link>
           </li>
         ))}
