@@ -1,6 +1,7 @@
 import { Markdown } from "@tanstack/markdown/react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import Page from "../components/Page";
+import { pageHead } from "../page-metadata";
 import { posts } from "../wiki";
 
 export const Route = createFileRoute("/wiki/$id")({
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/wiki/$id")({
 
     return post;
   },
+  head: ({ loaderData }) => pageHead(loaderData?.title ?? "Page not found"),
   component: Post,
 });
 
@@ -17,7 +19,7 @@ function Post() {
   const post = Route.useLoaderData();
 
   return (
-    <Page>
+    <Page title={post.title} ancestors={[{ title: "Wiki", to: "/wiki" }]}>
       <article>
         <h1>{post.title}</h1>
         <time

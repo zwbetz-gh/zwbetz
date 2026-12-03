@@ -1,15 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Page from "../components/Page";
+import { pageHead } from "../page-metadata";
+
+const title = "Tools";
 
 export const Route = createFileRoute("/tools/")({
-  head: () => ({ meta: [{ title: "Tools | Zachary Betz" }] }),
+  head: () => pageHead(title),
   component: Tools,
 });
 
 function Tools() {
   return (
-    <Page>
-      <h1>Tools</h1>
+    <Page title={title}>
+      <h1>{title}</h1>
       <p className="max-w-2xl text-muted">
         Small, useful tools. Pick one and get something done.
       </p>

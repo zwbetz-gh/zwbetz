@@ -1,9 +1,15 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import Page from "../components/Page";
 import { buttonClass, fieldClass, panelClass } from "../components/ui";
+import { pageHead } from "../page-metadata";
 
-export const Route = createFileRoute("/tools/base64")({ component: Base64 });
+const title = "Base64 Tool";
+
+export const Route = createFileRoute("/tools/base64")({
+  head: () => pageHead(title),
+  component: Base64,
+});
 
 function Base64() {
   const [input, setInput] = useState("");
@@ -11,9 +17,8 @@ function Base64() {
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   return (
-    <Page>
-      <Link to="/tools">Back to Tools</Link>
-      <h1 className="mt-6">Base64 Tool</h1>
+    <Page title={title} ancestors={[{ title: "Tools", to: "/tools" }]}>
+      <h1>{title}</h1>
       <p>Encode or decode text, with room to compare the result.</p>
       <p className="mt-2 text-sm text-muted">
         Your text stays in your browser.

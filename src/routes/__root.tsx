@@ -9,6 +9,7 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Page from "../components/Page";
+import { pageHead } from "../page-metadata";
 
 import appCss from "../styles.css?url";
 
@@ -24,9 +25,7 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
-      {
-        title: "Zachary Betz",
-      },
+      ...pageHead("Page not found").meta,
     ],
     links: [
       {
@@ -41,7 +40,7 @@ export const Route = createRootRoute({
 
 function NotFound() {
   return (
-    <Page>
+    <Page title="Page not found">
       <h1>404 — Page not found</h1>
       <p>The page you’re looking for could not be found.</p>
       <p>

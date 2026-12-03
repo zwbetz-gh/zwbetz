@@ -2,13 +2,19 @@ import { Markdown } from "@tanstack/markdown/react";
 import { createFileRoute } from "@tanstack/react-router";
 import Page from "../components/Page";
 import source from "../content/pages/links.md?raw";
+import { pageHead } from "../page-metadata";
 
-export const Route = createFileRoute("/links")({ component: Links });
+const title = "Links";
+
+export const Route = createFileRoute("/links")({
+  head: () => pageHead(title),
+  component: Links,
+});
 
 function Links() {
   return (
-    <Page>
-      <h1>{"Links"}</h1>
+    <Page title={title}>
+      <h1>{title}</h1>
       <div className="prose mt-6">
         <Markdown>{source}</Markdown>
       </div>

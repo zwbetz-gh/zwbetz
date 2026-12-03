@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { encode } from "uqr";
 import Page from "../components/Page";
@@ -8,11 +8,14 @@ import {
   panelClass,
   secondaryButtonClass,
 } from "../components/ui";
+import { pageHead } from "../page-metadata";
+
+const title = "QR Code Generator";
 
 export const Route = createFileRoute("/tools/qr-code")({
   head: () => ({
     meta: [
-      { title: "QR Code Generator | Zachary Betz" },
+      ...pageHead(title).meta,
       {
         name: "description",
         content: "Turn text or a URL into a QR code and download it as a PNG.",
@@ -69,9 +72,8 @@ function QrCodeTool() {
   }
 
   return (
-    <Page>
-      <Link to="/tools">Back to Tools</Link>
-      <h1 className="mt-6">QR Code Generator</h1>
+    <Page title={title} ancestors={[{ title: "Tools", to: "/tools" }]}>
+      <h1>{title}</h1>
       <p>Turn text or a URL into a QR code you can scan or save.</p>
       <p className="mt-2 text-sm text-muted">
         Your text stays in your browser and isn't saved.

@@ -1,13 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Page from "../components/Page";
+import { pageHead } from "../page-metadata";
 import { posts } from "../wiki";
 
-export const Route = createFileRoute("/wiki/")({ component: Wiki });
+const title = "Wiki";
+
+export const Route = createFileRoute("/wiki/")({
+  head: () => pageHead(title),
+  component: Wiki,
+});
 
 function Wiki() {
   return (
-    <Page>
-      <h1>Wiki</h1>
+    <Page title={title}>
+      <h1>{title}</h1>
       <ul className="mt-8 divide-y divide-dashed divide-line">
         {posts.map((post) => (
           <li key={post.id}>
