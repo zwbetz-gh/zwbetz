@@ -27,7 +27,7 @@ function CodeBlock(props: ComponentPropsWithoutRef<"pre">) {
   return (
     <div className="code-block not-prose">
       <div className="flex justify-end">
-        <CopyButton key={text} text={text} label="Copy code" />
+        <CopyButton key={text} text={text} label="Copy code" compact />
       </div>
       <pre {...props} />
     </div>

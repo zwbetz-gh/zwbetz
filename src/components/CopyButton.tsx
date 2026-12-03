@@ -1,19 +1,21 @@
 import { useState } from "react";
-import { secondaryButtonClass } from "./ui";
+import { compactButtonClass, secondaryButtonClass } from "./ui";
 
 export default function CopyButton({
   text,
   label = "Copy output",
+  compact = false,
 }: {
   text: string;
   label?: string;
+  compact?: boolean;
 }) {
   const [status, setStatus] = useState("");
 
   return (
-    <div className="grid justify-items-start gap-2">
+    <div className="grid justify-items-start gap-1">
       <button
-        className={secondaryButtonClass}
+        className={compact ? compactButtonClass : secondaryButtonClass}
         type="button"
         disabled={!text}
         onClick={async () => {
@@ -27,7 +29,7 @@ export default function CopyButton({
       >
         {label}
       </button>
-      <span role="status" className="text-sm text-muted">
+      <span role="status" className="text-sm text-muted empty:hidden">
         {status}
       </span>
     </div>
