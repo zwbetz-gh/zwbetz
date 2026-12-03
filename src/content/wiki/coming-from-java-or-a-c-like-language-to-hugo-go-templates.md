@@ -244,7 +244,7 @@ See the [Introduction to Hugo Templating](https://gohugo.io/templates/introducti
 
 ```
 if ("go" == "go" && 2 > 1) {
-  System.out.println("Logical and"); 
+  System.out.println("Logical and");
 }
 ```
 
@@ -268,7 +268,7 @@ Logical and
 
 ```
 if ("java" == "go" || 2 > 1) {
-  System.out.println("Logical or"); 
+  System.out.println("Logical or");
 }
 ```
 
@@ -342,7 +342,7 @@ for (int i = 1; i < 10; i++) {
 **Output:**
 
 ```
-1 2 3 4 5 6 7 8 9 
+1 2 3 4 5 6 7 8 9
 ```
 
 ## Strings

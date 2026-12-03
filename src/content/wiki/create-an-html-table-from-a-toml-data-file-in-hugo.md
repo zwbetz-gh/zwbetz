@@ -26,17 +26,17 @@ A shortcode would be created at `layouts/shortcodes/tomlTable.html`, then define
 {{ $.Scratch.Set "count" 0 }}
 
 <table>
-{{ range $table := $dataFile }}  
+{{ range $table := $dataFile }}
   {{ range $row := $table }}
     <tr>
     {{ range $datas := $row }}
       {{ range $data := $datas }}
         {{ if eq 0 ($.Scratch.Get "count") }}
-        <th> 
+        <th>
           {{ . }}
         </th>
         {{ else }}
-        <td> 
+        <td>
           {{ . }}
         </td>
         {{ end }}

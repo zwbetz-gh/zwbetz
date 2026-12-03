@@ -59,6 +59,7 @@ private String getAnimalNameById(List<Animal> animals, Integer id) {
   return animal.map(Animal::getName).orElse("unknown");
 }
 ```
+
 ## Attempt 4
 
 Nice, I like the way this reads. Now all of our work is done via method chaining.

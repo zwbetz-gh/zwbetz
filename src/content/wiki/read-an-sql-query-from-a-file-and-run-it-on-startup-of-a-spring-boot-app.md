@@ -71,7 +71,7 @@ public class SqlQueryApplicationRunner implements ApplicationRunner {
 
   @Autowired
   private ApplicationContext applicationContext;
-  
+
   @Autowired
   JdbcTemplate jdbcTemplate;
 

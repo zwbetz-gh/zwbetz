@@ -9,7 +9,7 @@ Ever wanted to search an entire database for a column by name? Well, put your de
 ## Oracle
 
 ```sql
-SELECT * 
+SELECT *
 FROM all_tab_cols
 WHERE column_name LIKE '%<FOO>%';
 ```
@@ -17,7 +17,7 @@ WHERE column_name LIKE '%<FOO>%';
 ## Postgres
 
 ```sql
-SELECT * 
+SELECT *
 FROM information_schema.columns
 WHERE column_name LIKE '%<foo>%';
 ```

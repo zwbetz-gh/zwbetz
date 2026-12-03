@@ -39,7 +39,7 @@ ls -al
 dir
 ```
 
-## Change dir 	
+## Change dir
 
 **Both:**
 
@@ -47,7 +47,7 @@ dir
 cd <dir>
 ```
 
-## Rename file 	
+## Rename file
 
 **Mac:**
 
@@ -61,7 +61,7 @@ mv <file> <file>
 ren <file> <file>
 ```
 
-## Copy file 	
+## Copy file
 
 **Mac:**
 
@@ -89,7 +89,7 @@ cp -R <dir> <dir>
 xcopy /s <dir> <dir>
 ```
 
-## Delete file 	
+## Delete file
 
 **Mac:**
 
@@ -103,7 +103,7 @@ rm <file>
 del <file>
 ```
 
-## Delete dir 	
+## Delete dir
 
 **Mac:**
 
@@ -117,7 +117,7 @@ rm -rf <dir>
 rmdir /s/q <dir>
 ```
 
-## Display file contents 	
+## Display file contents
 
 **Mac:**
 
@@ -131,7 +131,7 @@ cat <file>
 type <file>
 ```
 
-## Print current working dir 	
+## Print current working dir
 
 **Mac:**
 
@@ -145,7 +145,7 @@ pwd
 cd
 ```
 
-## Change file timestamp 	
+## Change file timestamp
 
 **Mac:**
 
@@ -159,7 +159,7 @@ touch <file>
 type nul > <file>
 ```
 
-## Display current user 	
+## Display current user
 
 **Mac:**
 
@@ -173,7 +173,7 @@ whoami
 echo %USERNAME%
 ```
 
-## Display all env vars 	
+## Display all env vars
 
 **Mac:**
 
@@ -187,7 +187,7 @@ env
 set
 ```
 
-## Print PATH 	
+## Print PATH
 
 **Mac:**
 
@@ -201,7 +201,7 @@ echo $PATH
 echo %PATH%
 ```
 
-## Print each PATH entry on new line 	
+## Print each PATH entry on new line
 
 **Mac:**
 
@@ -215,7 +215,7 @@ echo $PATH | tr ':' '\n'
 echo %PATH:;=&echo.%
 ```
 
-## Show location of a command 	
+## Show location of a command
 
 **Mac:**
 
@@ -229,7 +229,7 @@ which <command>
 where <command>
 ```
 
-## Search file for pattern, ignore case 	
+## Search file for pattern, ignore case
 
 **Mac:**
 
@@ -243,7 +243,7 @@ grep -i "<pattern>" <file>
 findstr /i "<pattern>" <file>
 ```
 
-## Search for file recursively 	
+## Search for file recursively
 
 **Mac:**
 
@@ -257,7 +257,7 @@ find . -name *<file>*
 dir *<file>* /b/s
 ```
 
-## Display networking info 	
+## Display networking info
 
 **Mac:**
 
@@ -271,7 +271,7 @@ ifconfig
 ipconfig /all
 ```
 
-## Display aliases 	
+## Display aliases
 
 **Mac:**
 
@@ -285,7 +285,7 @@ alias
 doskey /macros
 ```
 
-## Create alias 	
+## Create alias
 
 **Mac:**
 
@@ -299,7 +299,7 @@ alias <alias>="<command>"
 doskey <alias>=<command> $*
 ```
 
-## Copy command output to clipboard 	
+## Copy command output to clipboard
 
 **Mac:**
 
@@ -313,7 +313,7 @@ doskey <alias>=<command> $*
 <command> | clip
 ```
 
-## Display a line of text 	
+## Display a line of text
 
 **Both:**
 

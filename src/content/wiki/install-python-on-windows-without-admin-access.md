@@ -13,15 +13,16 @@ Sometimes you need to install developer tools on a Windows machine, but you don'
 1. Get familiar with [Windows Environment Variables in Command Prompt](/wiki/windows-environment-variables-in-command-prompt)
 1. Download a zip of the 64-bit Windows binary [Python 3.9.9 for Windows (64-bit embeddable ZIP)](https://www.python.org/ftp/python/3.9.9/python-3.9.9-embed-amd64.zip)
 1. Create folder `%USERPROFILE%\bin\python`, then extract the zip contents into this folder
-1.  Open Command Prompt and run
+1. Open Command Prompt and run
 
-        setx PYTHON_HOME "%USERPROFILE%\bin\python\python-3.9.9-embed-amd64"
-        setx PATH "%PYTHON_HOME%;%PATH%"
+       setx PYTHON_HOME "%USERPROFILE%\bin\python\python-3.9.9-embed-amd64"
+       setx PATH "%PYTHON_HOME%;%PATH%"
 
 1. **Restart** Command Prompt
-1.  Confirm installation
+1. Confirm installation
 
-        python --version
+       python --version
+
 ## Related
 
 - [How to Add a Binary (or Executable, or Program) to Your PATH on macOS, Linux, or Windows](/wiki/how-to-add-a-binary-to-your-path-on-macos-linux-windows)

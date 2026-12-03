@@ -30,15 +30,15 @@ _General_ > _Accessibility_ > _Increase Contrast_ > _Reduce Transparency_ (on)
 
 _General_ > _Accessibility_ > _Display Accommodations_ > _Auto-Brightness_ (off)
 
-## Turn off bluetooth 
+## Turn off bluetooth
 
 Disabling it from Control Center will only disable it temporarily. Disable it from Settings to make it stick.
 
-## Free up storage 
+## Free up storage
 
 Delete unused apps. Then install Google Photos, and once your photos are done backing up, delete them locally.
 
-## Turn off background app refresh 
+## Turn off background app refresh
 
 _General_ > _Background App Refresh_ (off)
 

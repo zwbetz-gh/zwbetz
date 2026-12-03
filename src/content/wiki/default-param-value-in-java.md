@@ -11,7 +11,7 @@ aliases:
 I'm used to C#, so if I want a parameter to have a default value, it can be done like this.
 
 ```
-private static void sayHi(string message = "Hi") 
+private static void sayHi(string message = "Hi")
 {
     Console.WriteLine(message);
 }

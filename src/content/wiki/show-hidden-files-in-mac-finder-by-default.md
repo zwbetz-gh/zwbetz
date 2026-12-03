@@ -20,7 +20,7 @@ Show Finder the light.
 
         defaults read com.apple.finder AppleShowAllFiles
 
-1. Hold `Option` key, right-click Finder, then click **Relaunch** to pick up the new default
+1.  Hold `Option` key, right-click Finder, then click **Relaunch** to pick up the new default
 
 ## Revert it
 

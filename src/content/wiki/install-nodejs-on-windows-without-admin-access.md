@@ -13,16 +13,17 @@ This will install node version `14.16.0`
 1. Get familiar with [Windows Environment Variables in Command Prompt](/wiki/windows-environment-variables-in-command-prompt)
 1. Download a zip of the 64-bit Windows binary [Node.js 14.16.0 for Windows (64-bit ZIP)](https://nodejs.org/dist/v14.16.0/node-v14.16.0-win-x64.zip)
 1. Create folder `%USERPROFILE%\bin\nodejs`, then extract the zip contents into this folder
-1.  Open Command Prompt and set environment variables for your account
+1. Open Command Prompt and set environment variables for your account
 
-        setx NODEJS_HOME "%USERPROFILE%\bin\nodejs\node-v14.16.0-win-x64"
-        setx PATH "%NODEJS_HOME%;%PATH%"
+       setx NODEJS_HOME "%USERPROFILE%\bin\nodejs\node-v14.16.0-win-x64"
+       setx PATH "%NODEJS_HOME%;%PATH%"
 
 1. **Restart** Command Prompt
-1.  Confirm installation
+1. Confirm installation
 
-        node --version
-        npm --version
+       node --version
+       npm --version
+
 ## Known Issues
 
 [@cgronseth](https://github.com/cgronseth) opened an [issue](https://github.com/zwbetz-gh/zwbetz/issues/12) where he hit the character limit max. Turns out the [setx docs](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/setx#remarks) mention this too.

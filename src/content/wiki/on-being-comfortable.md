@@ -10,4 +10,4 @@ I've noticed a pattern in my life over the last few years. It goes something lik
 
 I get joy from being an effective person. Especially in my job, as a husband, and a dad. But when I'm comfortable, I'm less effective in these areas. So what to do about this? How to appreciate when things are good, while still keeping my nose to the grindstone?
 
-> When you're happy, you get comfortable. When you get comfortable, you're less effective. So even when you're happy, be as if you're not. 
+> When you're happy, you get comfortable. When you get comfortable, you're less effective. So even when you're happy, be as if you're not.

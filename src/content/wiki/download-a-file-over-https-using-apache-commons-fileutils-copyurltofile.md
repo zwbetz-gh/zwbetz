@@ -34,7 +34,7 @@ HttpsURLConnection.setDefaultSSLSocketFactory(sc.getSocketFactory());
 URL url = new URL("https://example.com");
 URLConnection connection = url.openConnection();
 
-// Download the file 
+// Download the file
 FileUtils.copyURLToFile(connection.getURL(), new File("/path/to/file"));
 ```
 

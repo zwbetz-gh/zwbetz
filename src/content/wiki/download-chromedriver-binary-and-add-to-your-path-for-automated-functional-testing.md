@@ -26,12 +26,14 @@ This article is basically a more specific version of [How to Add a Binary (or Ex
    ```
    chmod 755 ${HOME}/bin/chromedriver
    ```
+
 1. Open your [shell config file](/wiki/shell-config-file-on-mac) in a text editor
 1. Add the below line then save the file
 
    ```
    export PATH="${HOME}/bin:${PATH}"
    ```
+
 1. **Restart** your Terminal
 1. Verify setup with
 
@@ -49,6 +51,7 @@ This article is basically a more specific version of [How to Add a Binary (or Ex
    ```
    setx PATH "C:\bin;%PATH%"
    ```
+
 1. **Restart** Command Prompt
 1. Verify setup with
 

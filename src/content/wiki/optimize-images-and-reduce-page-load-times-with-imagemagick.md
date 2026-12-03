@@ -56,8 +56,8 @@ set quality=85
 
 if "%1" == "" (
     echo Please specify an absolute path
-    exit /b 
-) 
+    exit /b
+)
 
 pushd %1
 magick mogrify -format jpg *.png

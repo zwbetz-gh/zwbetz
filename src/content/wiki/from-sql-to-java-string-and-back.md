@@ -17,8 +17,8 @@ current_line=0
 
 if [ ! -f "$file" ]; then
   echo "The specified file does not exist"
-  exit 1 
-fi 
+  exit 1
+fi
 
 while read -r line; do
   if [[ "$line" == "" ]]; then
@@ -27,13 +27,13 @@ while read -r line; do
   current_line=$(($current_line + 1))
   # replace all occurrences of " with \"
   line="$(echo "$line" | sed 's#\"#\\\"#g')"
-  if [[ $current_line -ne $last_line ]]; then 
+  if [[ $current_line -ne $last_line ]]; then
     # if not last line, add open/close ", then +
     echo "\"$line\" +"
   else
     # if last line, only add open/close "
     echo "\"$line\""
-  fi 
+  fi
 done < "$file"
 ```
 
@@ -58,8 +58,8 @@ file="$1"
 
 if [ ! -f "$file" ]; then
   echo "The specified file does not exist"
-  exit 1 
-fi 
+  exit 1
+fi
 
 while read -r line; do
   if [[ "$line" == "" ]]; then
@@ -73,8 +73,8 @@ while read -r line; do
   line="$(echo "$line" | rev | sed 's#\"##' | rev)"
   # replace all occurrences of \" with "
   line="$(echo "$line" | sed 's#\\\"#\"#g')"
-  echo "$line" 
-done < "$file" 
+  echo "$line"
+done < "$file"
 ```
 
 ```

@@ -14,7 +14,7 @@ Add the below function to your [shell config file](/wiki/shell-config-file-on-ma
 caffe() {
   if [[ ${#} -lt 1 ]]; then
     echo -e "Usage:\n  ${FUNCNAME[0]} HOURS"
-    echo -e "Sample:\n  ${FUNCNAME[0]} 1"    
+    echo -e "Sample:\n  ${FUNCNAME[0]} 1"
     return 1
   fi
   local hr=${1}

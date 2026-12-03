@@ -12,27 +12,27 @@ Our app has a React front-end, so local development/testing is done on `http://l
 
 1. Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads). If you get a permission error when installing VirtualBox, see [this fix](https://stackoverflow.com/a/46549654)
 1. Download [IE11 on Win7](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/) VM for VirtualBox
-1.  Unzip the VM then import it into VirtualBox:
+1. Unzip the VM then import it into VirtualBox:
 
-        unzip IE11.Win7.VirtualBox.zip
-        VBoxManage import "IE11 - Win7.ova"
+       unzip IE11.Win7.VirtualBox.zip
+       VBoxManage import "IE11 - Win7.ova"
 
-1.  Increase CPUs to 2:
+1. Increase CPUs to 2:
 
-        VBoxManage modifyvm "IE11 - Win7" --cpus 2
+       VBoxManage modifyvm "IE11 - Win7" --cpus 2
 
-1.  Increase video memory to 128MB:
+1. Increase video memory to 128MB:
 
-        VBoxManage modifyvm "IE11 - Win7" --vram 128
+       VBoxManage modifyvm "IE11 - Win7" --vram 128
 
-1.  Attach an empty optical drive, which is required in order to install Guest Additions:
+1. Attach an empty optical drive, which is required in order to install Guest Additions:
 
-        VBoxManage storageattach "IE11 - Win7" \
-        --storagectl "IDE Controller" \
-        --port 0 \
-        --device 1 \
-        --type dvddrive \
-        --medium emptydrive
+       VBoxManage storageattach "IE11 - Win7" \
+       --storagectl "IDE Controller" \
+       --port 0 \
+       --device 1 \
+       --type dvddrive \
+       --medium emptydrive
 
 1. Install VirtualBox Guest Additions:
    1. Start Win7 VM
@@ -55,6 +55,7 @@ You can confirm the default gateway of your VM by doing the following:
 - Look for the line that says **Default Gateway**
 
       Default Gateway . . . . . . . . . : 10.0.2.2
+
 ## Network Adapter
 
 To hit internal (vpn-only) sites, keep your network adapter as **NAT**.

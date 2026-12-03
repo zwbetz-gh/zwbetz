@@ -81,7 +81,7 @@ The responses I got were absolutely heartwarming:
 
 > Zach is a natural leader and his leadership abilities have been demonstrated since transitioning into his role as a Team Lead.
 >
-> His strong knowledge of the application/tools and his approachable nature makes it easy for any team members to consult him about any issues.  Zach almost always has solutions to any problems and in few cases when he does not, he will find time to work closely with the team member to solve the problem by bringing in practical approach of breaking down large concepts into smaller, more manageable tasks and continuously research and experiment to find solutions.
+> His strong knowledge of the application/tools and his approachable nature makes it easy for any team members to consult him about any issues. Zach almost always has solutions to any problems and in few cases when he does not, he will find time to work closely with the team member to solve the problem by bringing in practical approach of breaking down large concepts into smaller, more manageable tasks and continuously research and experiment to find solutions.
 >
 > One of his greatest strengths is also his ability to manage multiple responsibilities as a lead. His contribution to not only development work but also testing and DevOps speaks for itself. Of all the qualities I mentioned the one I admire most is his willingness to share knowledge and encourage the team to think creatively about solutions by offering feedback, guidance and sharing ideas/techniques for improvement. For example, a test team member could approach him with a bug and later leave with a detailed knowledge of finding patterns, analyzing data and reviewing issues in logs for future reference.
 >
@@ -351,7 +351,7 @@ From my LSU ResLife HelpDesk days, a client sent this email to my manager:
 
 Another one from my LSU ResLife HelpDesk days, a client sent this email to my manager:
 
-> I'm telling you right now, if you send Zach back over here I'm going to ADOPT him. He was sooooo professional and helpful. I left before he finished, but please tell him Thank You VERY MUCH!!!  And thank you too for your prompt attention to my email troubles.
+> I'm telling you right now, if you send Zach back over here I'm going to ADOPT him. He was sooooo professional and helpful. I left before he finished, but please tell him Thank You VERY MUCH!!! And thank you too for your prompt attention to my email troubles.
 
 ---
 

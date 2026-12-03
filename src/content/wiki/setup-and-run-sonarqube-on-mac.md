@@ -176,13 +176,15 @@ sonar_scan() {
 1.  Check server status
 
         sonar_status
+
 ### Run a scan with sonar-scanner
 
 1. Navigate to the repo that you want to run a scan on
 1. Run all unit tests so that sonar will report test coverage
-1.  Run a scan
+1. Run a scan
 
-        sonar_scan
+       sonar_scan
+
 ### View scan results
 
 1. Navigate to [local SonarQube instance](http://localhost:9000)

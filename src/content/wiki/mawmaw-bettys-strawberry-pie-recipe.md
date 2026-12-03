@@ -16,7 +16,7 @@ Surprise yourself.
 - 2 cups freshly chopped strawberries
 - 1 large graham cracker crust (pre-made)
 
-## Directions 
+## Directions
 
 1. Blend softened cream cheese and condensed milk, until there are no more cream cheese chunks
 1. Add lemon juice, blend more

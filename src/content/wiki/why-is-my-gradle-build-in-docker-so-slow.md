@@ -19,7 +19,7 @@ Now the dependencies are only downloaded if dependency-related files are changed
 ```
 FROM gradle:6.2.1-jdk11
 
-RUN gradle --version && java -version 
+RUN gradle --version && java -version
 
 WORKDIR /app
 
@@ -35,7 +35,7 @@ CMD java -jar build/libs/*.jar
 ```
 FROM gradle:6.2.1-jdk11
 
-RUN gradle --version && java -version 
+RUN gradle --version && java -version
 
 WORKDIR /app
 

@@ -86,22 +86,23 @@ export default function SiteSearch() {
       return;
     }
 
-    dialogRef.current?.showModal();
+    const dialog = dialogRef.current;
+    const trigger = triggerRef.current;
+    dialog?.showModal();
     inputRef.current?.focus();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
-      dialogRef.current?.close();
+      dialog?.close();
       if (returnFocusRef.current?.isConnected) {
         returnFocusRef.current.focus();
       } else {
-        triggerRef.current?.focus();
+        trigger?.focus();
       }
     };
   }, [open]);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Retrying starts a fresh request after a failed download.
   useEffect(() => {
     if (!open) {
       return;
@@ -124,6 +125,7 @@ export default function SiteSearch() {
     return () => {
       active = false;
     };
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Retrying starts a fresh request after a failed download.
   }, [open, attempt]);
 
   const results = searchDocuments({ documents, query });

@@ -48,7 +48,7 @@ $ find . -type f
 ./script.bash
 ./some-dir/page-2.md
 
-$ ./script.bash md mmark 
+$ ./script.bash md mmark
 mv ./page-1.md ./page-1.mmark
 mv ./some-dir/page-2.md ./some-dir/page-2.mmark
 

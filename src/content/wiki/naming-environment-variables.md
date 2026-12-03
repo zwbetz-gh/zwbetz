@@ -15,6 +15,7 @@ Anddd, I quote:
 > Spring Boot's relaxed binding rules are, as much as possible, designed to be compatible with these naming restrictions.
 >
 > To convert a property name in the canonical-form to an environment variable name you can follow these rules:
+>
 > - Replace dots (`.`) with underscores (`_`).
 > - Remove any dashes (`-`).
 > - Convert to uppercase.

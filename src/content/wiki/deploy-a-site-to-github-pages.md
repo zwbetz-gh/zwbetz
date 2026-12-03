@@ -17,14 +17,15 @@ The following is a stripped-down version of necessary steps. For a more fleshed-
 ## Steps
 
 1. Install Python version 3.8 or higher
-1.  Install the GitHub Pages Import package
+1. Install the GitHub Pages Import package
 
-        pip install ghp-import
+       pip install ghp-import
 
 1. Build your site. This assumes the built site is under `<DIR>`
-1.  Deploy your site
+1. Deploy your site
 
-        ghp-import -n -p -f -m <COMMIT_MSG> <DIR>
+       ghp-import -n -p -f -m <COMMIT_MSG> <DIR>
+
 ## ghp-import arguments
 
 ```

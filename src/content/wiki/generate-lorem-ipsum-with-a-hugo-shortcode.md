@@ -20,7 +20,7 @@ Let's say you wanted to generate 20 paragraphs of dummy text. You could create a
 
 The `seq` function ([see the docs](https://gohugo.io/functions/seq/)) works well here since it generates a sequence of integers -- and we define how many integers to generate based on the argument we pass to the shortcode.
 
-## Usage 
+## Usage
 
 An example usage:
 
@@ -28,7 +28,7 @@ An example usage:
 {{</* loremGen 20 */>}}
 ```
 
-## Output 
+## Output
 
 For fun, here's the output:
 

@@ -29,7 +29,7 @@ pre {
 pre code {
   padding: 0;
   font-size: inherit;
-  color: inherit; 
+  color: inherit;
   white-space: pre-wrap;
   background-color: transparent;
   border-radius: 0;
