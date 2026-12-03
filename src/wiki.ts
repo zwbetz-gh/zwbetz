@@ -1,5 +1,5 @@
 import { parseMarkdown } from "@tanstack/markdown/parser";
-import { parse } from "yaml";
+import { parseYAML } from "confbox";
 
 const files = import.meta.glob("./content/wiki/*.md", {
   eager: true,
@@ -10,7 +10,7 @@ const files = import.meta.glob("./content/wiki/*.md", {
 export const posts = Object.entries(files)
   .map(([path, source]) => {
     const document = parseMarkdown(source as string);
-    const fields = parse(document.frontmatter ?? "") as {
+    const fields = parseYAML(document.frontmatter ?? "") as {
       title: string;
       date: string;
       aliases?: string[];
