@@ -269,6 +269,23 @@ select {
   padding: 0.65rem;
 }
 
+.qr-heading {
+  margin-top: 1.5rem;
+}
+
+.qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.qr-preview {
+  display: block;
+  width: min(100%, 24rem);
+  height: auto;
+  image-rendering: pixelated;
+}
+
 [role="alert"] {
   color: var(--error);
   margin: 0;

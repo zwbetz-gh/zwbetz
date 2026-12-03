@@ -19,6 +19,7 @@ import { Route as LinksRouteImport } from './routes/links'
 import { Route as PhotoRouteImport } from './routes/photo'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
+import { Route as ToolsQrCodeRouteImport } from './routes/tools.qr-code'
 import { Route as WikiIndexRouteImport } from './routes/wiki.index'
 import { Route as WikiIdRouteImport } from './routes/wiki.$id'
 import { Route as WikiBase64ToolRouteImport } from './routes/wiki.base64-tool'
@@ -73,6 +74,11 @@ const ToolsIndexRoute = ToolsIndexRouteImport.update({
   path: '/tools/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsQrCodeRoute = ToolsQrCodeRouteImport.update({
+  id: '/tools/qr-code',
+  path: '/tools/qr-code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WikiIndexRoute = WikiIndexRouteImport.update({
   id: '/wiki/',
   path: '/wiki/',
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/links': typeof LinksRoute
   '/photo': typeof PhotoRoute
   '/projects': typeof ProjectsRoute
+  '/tools/qr-code': typeof ToolsQrCodeRoute
   '/wiki/$id': typeof WikiIdRoute
   '/wiki/base64-tool': typeof WikiBase64ToolRoute
   '/tools/': typeof ToolsIndexRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/links': typeof LinksRoute
   '/photo': typeof PhotoRoute
   '/projects': typeof ProjectsRoute
+  '/tools/qr-code': typeof ToolsQrCodeRoute
   '/wiki/$id': typeof WikiIdRoute
   '/wiki/base64-tool': typeof WikiBase64ToolRoute
   '/tools': typeof ToolsIndexRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/links': typeof LinksRoute
   '/photo': typeof PhotoRoute
   '/projects': typeof ProjectsRoute
+  '/tools/qr-code': typeof ToolsQrCodeRoute
   '/wiki/$id': typeof WikiIdRoute
   '/wiki/base64-tool': typeof WikiBase64ToolRoute
   '/tools/': typeof ToolsIndexRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
     | '/links'
     | '/photo'
     | '/projects'
+    | '/tools/qr-code'
     | '/wiki/$id'
     | '/wiki/base64-tool'
     | '/tools/'
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/links'
     | '/photo'
     | '/projects'
+    | '/tools/qr-code'
     | '/wiki/$id'
     | '/wiki/base64-tool'
     | '/tools'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/links'
     | '/photo'
     | '/projects'
+    | '/tools/qr-code'
     | '/wiki/$id'
     | '/wiki/base64-tool'
     | '/tools/'
@@ -193,6 +205,7 @@ export interface RootRouteChildren {
   LinksRoute: typeof LinksRoute
   PhotoRoute: typeof PhotoRoute
   ProjectsRoute: typeof ProjectsRoute
+  ToolsQrCodeRoute: typeof ToolsQrCodeRoute
   WikiIdRoute: typeof WikiIdRoute
   WikiBase64ToolRoute: typeof WikiBase64ToolRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/qr-code': {
+      id: '/tools/qr-code'
+      path: '/tools/qr-code'
+      fullPath: '/tools/qr-code'
+      preLoaderRoute: typeof ToolsQrCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wiki/': {
       id: '/wiki/'
       path: '/wiki'
@@ -305,6 +325,7 @@ const rootRouteChildren: RootRouteChildren = {
   LinksRoute: LinksRoute,
   PhotoRoute: PhotoRoute,
   ProjectsRoute: ProjectsRoute,
+  ToolsQrCodeRoute: ToolsQrCodeRoute,
   WikiIdRoute: WikiIdRoute,
   WikiBase64ToolRoute: WikiBase64ToolRoute,
   ToolsIndexRoute: ToolsIndexRoute,
