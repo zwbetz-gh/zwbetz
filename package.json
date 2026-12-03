@@ -6,10 +6,11 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "ok": "biome check --write && tsr generate && tsc && vite build --logLevel warn",
+    "ok": "biome check --write && tsr generate && tsc && vite build --logLevel warn && node --test",
     "check": "biome check --write",
     "generate-routes": "tsr generate",
     "typecheck": "tsc",
+    "test": "node --test",
     "dev": "vite dev --port 3000",
     "build": "vite build",
     "preview": "vite preview"
