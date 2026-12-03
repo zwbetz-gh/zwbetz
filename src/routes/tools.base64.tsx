@@ -53,7 +53,7 @@ function Base64() {
           <label className="grid gap-3 font-semibold">
             Input
             <textarea
-              className={`${fieldClass} min-h-40 resize-y font-mono text-base font-normal`}
+              className={`form-textarea ${fieldClass} min-h-40 resize-y font-mono text-base font-normal`}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "base64-error" : undefined}
               spellCheck={false}
@@ -64,7 +64,7 @@ function Base64() {
           <label className="grid gap-2 font-semibold">
             Action
             <select
-              className={fieldClass}
+              className={`form-select ${fieldClass} pr-10`}
               value={action}
               onChange={(e) => setAction(e.target.value)}
             >
@@ -88,7 +88,7 @@ function Base64() {
         >
           Output
           <textarea
-            className={`${fieldClass} min-h-40 resize-y font-mono text-base font-normal`}
+            className={`form-textarea ${fieldClass} min-h-40 resize-y font-mono text-base font-normal`}
             readOnly
             value={output}
             placeholder="Your result will appear here."

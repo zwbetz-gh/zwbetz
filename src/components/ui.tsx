@@ -22,7 +22,7 @@ export const secondaryButtonClass = `
 export const fieldClass = `
   w-full min-w-0 rounded-xl border border-line
   bg-background p-4 text-foreground
-  focus:border-link aria-invalid:border-danger
+  focus:border-link focus:ring-link aria-invalid:border-danger
 `;
 
 export const panelClass = `
