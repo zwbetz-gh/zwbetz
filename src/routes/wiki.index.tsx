@@ -20,7 +20,7 @@ function Wiki() {
             <Link
               to="/wiki/$id"
               params={{ id: post.id }}
-              className="grid items-center gap-1 rounded-lg px-3 py-2 pointer-coarse:min-h-11 no-underline hover:bg-surface sm:grid-cols-[8rem_1fr] sm:gap-4"
+              className="grid items-center gap-1 rounded-lg px-3 py-2 pointer-coarse:min-h-11 no-underline hover:bg-surface sm:grid-cols-[6rem_1fr] sm:gap-3"
             >
               <time
                 className="font-mono text-sm text-muted"
