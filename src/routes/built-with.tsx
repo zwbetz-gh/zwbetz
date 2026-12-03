@@ -15,7 +15,7 @@ function BuiltWith() {
   return (
     <Page title={title}>
       <h1>{title}</h1>
-      <div className="prose mt-6">
+      <div className="prose mt-4">
         <Markdown>{source}</Markdown>
       </div>
     </Page>

@@ -19,15 +19,15 @@ function Tools() {
   return (
     <Page title={title}>
       <h1>{title}</h1>
-      <ul className="mt-6 divide-y divide-dashed divide-line">
+      <ul className="mt-4 divide-y divide-dashed divide-line">
         {tools.map((tool) => (
           <li key={tool.to}>
             <Link
               to={tool.to}
-              className="block rounded-lg px-3 py-3 no-underline hover:bg-surface"
+              className="block rounded-lg px-3 py-2 pointer-coarse:min-h-11 no-underline hover:bg-surface"
             >
               <div className="min-w-0">
-                <span className="text-xl font-bold">{tool.title}</span>
+                <span className="text-lg font-bold">{tool.title}</span>
                 <p className="mt-1 text-base text-muted">{tool.description}</p>
               </div>
             </Link>

@@ -1,7 +1,7 @@
 export const buttonClass = `
-  inline-flex min-h-10 cursor-pointer items-center justify-center
-  rounded-lg border border-ink bg-accent px-4 py-2
-  text-base font-semibold leading-5 text-ink no-underline
+  inline-flex min-h-9 cursor-pointer items-center justify-center
+  rounded-lg border border-ink bg-accent px-3 py-1.5
+  text-sm font-semibold leading-5 text-ink no-underline
   shadow-[1px_1px_0_var(--color-ink)]
   pointer-coarse:min-h-11
   motion-safe:transition-transform
@@ -29,12 +29,12 @@ export const compactButtonClass = `
 `;
 
 export const fieldClass = `
-  w-full min-w-0 rounded-xl border border-line
-  bg-background p-4 text-foreground
+  w-full min-w-0 rounded-lg border border-line
+  bg-background p-3 text-foreground pointer-coarse:min-h-11
   focus:border-link focus:ring-link aria-invalid:border-danger
 `;
 
 export const panelClass = `
-  min-w-0 rounded-2xl border border-line
-  bg-surface/40 p-5 sm:p-6
+  min-w-0 rounded-xl border border-line
+  bg-surface/40 p-4
 `;

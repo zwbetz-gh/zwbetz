@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 
 export default function Footer() {
   return (
-    <footer className="mx-5 flex flex-wrap items-center justify-between gap-5 border-t border-dashed border-line py-8 text-sm text-muted sm:mx-8 sm:py-10 lg:mx-12">
+    <footer className="mx-4 flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-line py-5 text-sm text-muted sm:mx-6 sm:py-6 lg:mx-8">
       <p>Glad you stopped by. Make yourself at home.</p>
-      <div className="flex gap-5">
+      <div className="flex gap-4">
         <a href="/rss.xml">RSS</a>
         <Link to="/links">Links</Link>
       </div>

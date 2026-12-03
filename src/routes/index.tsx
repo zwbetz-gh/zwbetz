@@ -15,7 +15,7 @@ function Home() {
   return (
     <Page>
       <h1>{title}</h1>
-      <div className="prose mt-6">
+      <div className="prose mt-4">
         <Markdown>{source}</Markdown>
       </div>
     </Page>

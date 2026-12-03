@@ -32,7 +32,7 @@ function Post() {
         <h1>{post.title}</h1>
 
         <time
-          className="block border-b border-dashed border-line pb-6 font-mono text-sm text-muted"
+          className="block border-b border-dashed border-line pb-4 font-mono text-sm text-muted"
           dateTime={post.date}
         >
           {post.date}
@@ -41,7 +41,7 @@ function Post() {
         {headings.length >= 4 && (
           <nav
             aria-label="Table of contents"
-            className="mt-6 rounded-xl border border-line bg-surface/40 p-5"
+            className="mt-4 rounded-xl border border-line bg-surface/40 p-4"
           >
             <details open>
               <summary className="cursor-pointer font-semibold">
@@ -62,7 +62,7 @@ function Post() {
           </nav>
         )}
 
-        <div className="prose mt-6">
+        <div className="prose mt-4">
           <Markdown>{post.document}</Markdown>
         </div>
       </article>

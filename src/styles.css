@@ -43,7 +43,7 @@
     --selection: #604b25;
   }
   body {
-    @apply bg-background text-foreground text-[1.0625rem] leading-relaxed;
+    @apply bg-background text-foreground text-base leading-relaxed;
   }
   ::selection {
     background: var(--selection);
@@ -56,7 +56,7 @@
     @apply outline-2 outline-offset-4 outline-link;
   }
   h1 {
-    @apply mb-2 text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight text-balance;
+    @apply mb-2 text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-balance;
   }
 }
 
@@ -80,7 +80,7 @@
   --tw-prose-td-borders: var(--border);
   max-width: 72ch;
   font-size: inherit;
-  line-height: 1.75;
+  line-height: 1.65;
 
   overflow-wrap: anywhere;
 }

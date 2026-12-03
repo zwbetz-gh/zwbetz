@@ -4,7 +4,7 @@ import SiteSearch from "./SiteSearch";
 import ThemeToggle from "./ThemeToggle";
 
 const navClass =
-  "inline-flex min-h-11 w-full items-center rounded-lg border border-transparent px-3 py-2 font-semibold text-[#faf7ef] no-underline hover:bg-accent hover:text-ink active:bg-accent active:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-auto [&[aria-current=page]]:border-ink [&[aria-current=page]]:bg-accent [&[aria-current=page]]:text-ink";
+  "inline-flex min-h-9 pointer-coarse:min-h-11 w-full items-center rounded-lg border border-transparent px-3 py-1.5 text-sm font-semibold text-[#faf7ef] no-underline hover:bg-accent hover:text-ink active:bg-accent active:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-auto [&[aria-current=page]]:border-ink [&[aria-current=page]]:bg-accent [&[aria-current=page]]:text-ink";
 
 export default function Header() {
   const menuRef = useRef<HTMLDetailsElement>(null);
@@ -30,21 +30,21 @@ export default function Header() {
   }
 
   return (
-    <header className="flex items-start gap-3 border-b-2 border-ink bg-[#594334] px-5 py-4 sm:px-8 lg:px-12">
+    <header className="flex items-start gap-2 border-b-2 border-ink bg-[#594334] px-4 py-3 sm:px-6 lg:px-8">
       <details
         ref={menuRef}
         className="header-menu group mx-auto min-w-0 max-w-none flex-1"
       >
         <summary
           ref={toggleRef}
-          className="ml-auto min-h-11 w-fit cursor-pointer rounded-lg border border-accent px-3 py-2 text-[#faf7ef] group-open:bg-accent group-open:text-ink active:bg-accent active:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:hidden"
+          className="ml-auto min-h-9 pointer-coarse:min-h-11 w-fit cursor-pointer rounded-lg border border-accent px-3 py-1.5 text-sm font-semibold text-[#faf7ef] group-open:bg-accent group-open:text-ink active:bg-accent active:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:hidden"
         >
           Menu
         </summary>
-        <div className="flex flex-col gap-4 pt-4 md:flex-row md:items-center md:justify-between md:gap-8 md:pt-0">
+        <div className="flex flex-col gap-2 pt-2 md:flex-row md:items-center md:justify-between md:gap-4 md:pt-0">
           <nav
             aria-label="Main navigation"
-            className="flex flex-col gap-2 md:flex-row md:gap-1"
+            className="flex flex-col gap-1 md:flex-row md:gap-1"
           >
             <Link
               to="/"
@@ -61,7 +61,7 @@ export default function Header() {
               Tools
             </Link>
           </nav>
-          <div className="md:border-l md:border-accent/30 md:pl-4">
+          <div className="md:border-l md:border-accent/30 md:pl-3">
             <ThemeToggle />
           </div>
         </div>

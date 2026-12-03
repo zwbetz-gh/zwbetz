@@ -95,7 +95,7 @@ export default function ThemeToggle() {
           changeMode(nextMode);
         }
       }}
-      className="form-select min-h-11 w-fit cursor-pointer rounded-lg border border-ink bg-[#faf7ef] py-2 pl-3 pr-10 text-sm font-semibold text-ink focus:border-ink focus:ring-ink"
+      className="form-select min-h-9 pointer-coarse:min-h-11 w-fit cursor-pointer rounded-lg border border-ink bg-[#faf7ef] py-1.5 pl-3 pr-10 text-sm font-semibold text-ink focus:border-ink focus:ring-ink"
     >
       {THEME_MODES.map((themeMode) => (
         <option key={themeMode} value={themeMode}>
