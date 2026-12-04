@@ -8,6 +8,7 @@ import {
 } from "#/features/search/search";
 import {
   fieldClass,
+  readingColumnClass,
   secondaryButtonClass,
   listingClass,
   listingRowClass,
@@ -187,109 +188,113 @@ export default function SiteSearch() {
                 setOpen(false);
               }
             }}
-            className="fixed inset-x-0 top-[5dvh] mx-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-2xl overflow-y-auto rounded-xl border-2 border-line bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/60 sm:top-[12dvh] sm:max-h-[76dvh]"
+            className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-background p-0 text-foreground"
           >
-            <div className="sticky top-0 border-b border-line bg-background p-5">
-              <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 id="site-search-title" className="text-xl font-bold">
-                  Search the site
-                </h2>
-                <button
-                  type="button"
-                  className={secondaryButtonClass}
-                  onClick={() => setOpen(false)}
-                >
-                  Close
-                </button>
+            <div className="sticky top-0 z-10 border-b border-line bg-background p-5">
+              <div className={readingColumnClass}>
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <h2 id="site-search-title" className="text-xl font-bold">
+                    Search the site
+                  </h2>
+                  <button
+                    type="button"
+                    className={secondaryButtonClass}
+                    onClick={() => setOpen(false)}
+                  >
+                    Close
+                  </button>
+                </div>
+                <label htmlFor="site-search-query" className="sr-only">
+                  Search wikis, tools, and pages
+                </label>
+                <input
+                  ref={inputRef}
+                  id="site-search-query"
+                  type="search"
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder="Search the site…"
+                  className={`form-input ${fieldClass} w-full`}
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  aria-describedby="site-search-status"
+                />
               </div>
-              <label htmlFor="site-search-query" className="sr-only">
-                Search wikis, tools, and pages
-              </label>
-              <input
-                ref={inputRef}
-                id="site-search-query"
-                type="search"
-                autoComplete="off"
-                spellCheck={false}
-                placeholder="Search the site…"
-                className={`form-input ${fieldClass} w-full`}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                aria-describedby="site-search-status"
-              />
             </div>
-            <div className={status === "ready" && !searching ? "" : "p-5"}>
-              <p
-                id="site-search-status"
-                role="status"
-                className="mb-3 text-sm text-muted empty:hidden"
-              >
-                {status === "loading"
-                  ? "Loading search…"
-                  : status === "error"
-                    ? "Search couldn’t load. Please try again."
-                    : searching
-                      ? `${results.length} ${results.length === 1 ? "result" : "results"}${results.length > 20 ? "; showing the first 20" : ""}.`
-                      : ""}
-              </p>
-              {status === "error" && (
-                <button
-                  type="button"
-                  className={secondaryButtonClass}
-                  onClick={() => setAttempt((value) => value + 1)}
+            <div className="p-5">
+              <div className={readingColumnClass}>
+                <p
+                  id="site-search-status"
+                  role="status"
+                  className="mb-3 text-sm text-muted empty:hidden"
                 >
-                  Try again
-                </button>
-              )}
-              {status === "ready" && searching && !results.length && (
-                <p>
-                  Try fewer words or a different spelling. You can also browse{" "}
-                  <Link to="/wiki" onClick={() => setOpen(false)}>
-                    the wiki
-                  </Link>{" "}
-                  or{" "}
-                  <Link to="/tools" onClick={() => setOpen(false)}>
-                    tools
-                  </Link>
-                  .
+                  {status === "loading"
+                    ? "Loading search…"
+                    : status === "error"
+                      ? "Search couldn’t load. Please try again."
+                      : searching
+                        ? `${results.length} ${results.length === 1 ? "result" : "results"}${results.length > 20 ? "; showing the first 20" : ""}.`
+                        : ""}
                 </p>
-              )}
-              {status === "ready" && visible.length > 0 && (
-                <ul className={listingClass}>
-                  {visible.map((document) => (
-                    <li key={document.id}>
-                      <Link
-                        to={document.url}
-                        onClick={(event) => {
-                          if (
-                            !event.defaultPrevented &&
-                            event.button === 0 &&
-                            !event.metaKey &&
-                            !event.ctrlKey &&
-                            !event.shiftKey &&
-                            !event.altKey
-                          ) {
-                            setOpen(false);
-                          }
-                        }}
-                        className={`block ${listingRowClass}`}
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <span className={listingTitleClass}>
-                            {document.title}
-                          </span>
-                          <span className="shrink-0 rounded border border-line px-2 py-0.5 text-xs capitalize text-muted">
-                            {document.kind}
-                          </span>
-                        </div>
-                        <p className={listingDescriptionClass}>
-                          {searchExcerpt({ document, query })}
-                        </p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
+                {status === "error" && (
+                  <button
+                    type="button"
+                    className={secondaryButtonClass}
+                    onClick={() => setAttempt((value) => value + 1)}
+                  >
+                    Try again
+                  </button>
+                )}
+                {status === "ready" && searching && !results.length && (
+                  <p>
+                    Try fewer words or a different spelling. You can also browse{" "}
+                    <Link to="/wiki" onClick={() => setOpen(false)}>
+                      the wiki
+                    </Link>{" "}
+                    or{" "}
+                    <Link to="/tools" onClick={() => setOpen(false)}>
+                      tools
+                    </Link>
+                    .
+                  </p>
+                )}
+                {status === "ready" && visible.length > 0 && (
+                  <ul className={listingClass}>
+                    {visible.map((document) => (
+                      <li key={document.id}>
+                        <Link
+                          to={document.url}
+                          onClick={(event) => {
+                            if (
+                              !event.defaultPrevented &&
+                              event.button === 0 &&
+                              !event.metaKey &&
+                              !event.ctrlKey &&
+                              !event.shiftKey &&
+                              !event.altKey
+                            ) {
+                              setOpen(false);
+                            }
+                          }}
+                          className={`block ${listingRowClass}`}
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <span className={listingTitleClass}>
+                              {document.title}
+                            </span>
+                            <span className="shrink-0 rounded border border-line px-2 py-0.5 text-xs capitalize text-muted">
+                              {document.kind}
+                            </span>
+                          </div>
+                          <p className={listingDescriptionClass}>
+                            {searchExcerpt({ document, query })}
+                          </p>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </div>
           </dialog>,
           document.body,
