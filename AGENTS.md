@@ -1,7 +1,7 @@
 ## Values
 
 - **Useful:** Solve real problems.
-- **Guardrails:** Protect core assumptions. Make success easy and recovery obvious.
+- **Guardrails:** Enforce what must always be true. Make success easy and recovery obvious.
 - **Simple:** Do enough. Skip the excess.
 - **Fast:** Keep things fast and responsive.
 - **Playful:** Add a little delight.
