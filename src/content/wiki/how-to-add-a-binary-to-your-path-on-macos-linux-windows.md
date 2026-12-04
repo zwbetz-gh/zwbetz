@@ -18,12 +18,16 @@ Enjoy.
 1. Open Terminal
 1. Create directory `${HOME}/bin` by running
 
-       mkdir -p ${HOME}/bin
+   ```
+   mkdir -p ${HOME}/bin
+   ```
 
 1. Save the `binary` to directory `${HOME}/bin`
 1. Make the `binary` executable by running
 
-       chmod 755 ${HOME}/bin/binary
+   ```
+   chmod 755 ${HOME}/bin/binary
+   ```
 
 1. **macOS** specific step
    1. Open your [shell config file](/wiki/shell-config-file-on-mac) in a text editor. If the file doesn't exist, create it
@@ -31,12 +35,16 @@ Enjoy.
    1. Open file `${HOME}/.bashrc` in a text editor. If the file doesn't exist, create it
 1. Add the below line to the shell config file, then save it
 
-       export PATH="${HOME}/bin:${PATH}"
+   ```
+   export PATH="${HOME}/bin:${PATH}"
+   ```
 
 1. **Restart** your Terminal
 1. Verify the `binary` is on your `PATH` by running
 
-       command -v binary
+   ```
+   command -v binary
+   ```
 
 ## Windows CLI
 
@@ -44,17 +52,23 @@ Enjoy.
 1. Open Command Prompt
 1. Create folder `C:\bin` by running
 
-       mkdir C:\bin
+   ```
+   mkdir C:\bin
+   ```
 
 1. Save the `binary.exe` to folder `C:\bin`
 1. Edit the `PATH` for your account
 
-       setx PATH "C:\bin;%PATH%"
+   ```
+   setx PATH "C:\bin;%PATH%"
+   ```
 
 1. **Restart** Command Prompt
 1. Verify the `binary.exe` is on your `PATH` by running
 
-       where.exe binary.exe
+   ```
+   where.exe binary.exe
+   ```
 
 ## Windows GUI
 
@@ -71,4 +85,6 @@ Enjoy.
 1. Open Command Prompt
 1. Verify the `binary.exe` is on your `PATH` by running
 
-       where.exe binary.exe
+   ```
+   where.exe binary.exe
+   ```

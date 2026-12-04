@@ -15,13 +15,17 @@ Sometimes you need to install developer tools on a Windows machine, but you don'
 1. Create folder `%USERPROFILE%\bin\python`, then extract the zip contents into this folder
 1. Open Command Prompt and run
 
-       setx PYTHON_HOME "%USERPROFILE%\bin\python\python-3.9.9-embed-amd64"
-       setx PATH "%PYTHON_HOME%;%PATH%"
+   ```
+   setx PYTHON_HOME "%USERPROFILE%\bin\python\python-3.9.9-embed-amd64"
+   setx PATH "%PYTHON_HOME%;%PATH%"
+   ```
 
 1. **Restart** Command Prompt
 1. Confirm installation
 
-       python --version
+   ```
+   python --version
+   ```
 
 ## Related
 

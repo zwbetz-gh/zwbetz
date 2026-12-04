@@ -171,11 +171,15 @@ sonar_scan() {
 
 1.  Start server
 
-        sonar_start
+    ```
+    sonar_start
+    ```
 
 1.  Check server status
 
-        sonar_status
+    ```
+    sonar_status
+    ```
 
 ### Run a scan with sonar-scanner
 
@@ -183,7 +187,9 @@ sonar_scan() {
 1. Run all unit tests so that sonar will report test coverage
 1. Run a scan
 
-       sonar_scan
+   ```
+   sonar_scan
+   ```
 
 ### View scan results
 

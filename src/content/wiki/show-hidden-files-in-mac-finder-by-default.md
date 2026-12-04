@@ -14,11 +14,15 @@ Show Finder the light.
 
 1.  Set the default
 
-        defaults write com.apple.finder AppleShowAllFiles YES
+    ```
+    defaults write com.apple.finder AppleShowAllFiles YES
+    ```
 
 1.  Confirm that the default is set
 
-        defaults read com.apple.finder AppleShowAllFiles
+    ```
+    defaults read com.apple.finder AppleShowAllFiles
+    ```
 
 1.  Hold `Option` key, right-click Finder, then click **Relaunch** to pick up the new default
 
@@ -26,4 +30,6 @@ Show Finder the light.
 
 1.  In the `write` command above, replace `YES` with `NO`
 
-        defaults write com.apple.finder AppleShowAllFiles NO
+    ```
+    defaults write com.apple.finder AppleShowAllFiles NO
+    ```

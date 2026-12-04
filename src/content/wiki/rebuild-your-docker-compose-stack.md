@@ -8,16 +8,24 @@ When using volumes with Docker Compose, especially with Node.js projects, someti
 
 1.  Down everything, which stops and removes containers, and removes volumes
 
-        docker-compose down -v
+    ```
+    docker-compose down -v
+    ```
 
 1.  List all volumes to confirm they're removed
 
-        docker volume ls
+    ```
+    docker volume ls
+    ```
 
 1.  If volumes still exist, remove them one-by-one
 
-        docker volume rm <VOLUME_NAME>
+    ```
+    docker volume rm <VOLUME_NAME>
+    ```
 
 1.  Build and up everything in detached mode
 
-        docker-compose up -d --build
+    ```
+    docker-compose up -d --build
+    ```

@@ -15,13 +15,15 @@ This post builds on [part 1](/wiki/convert-heic-images-to-jpg). In that post, I 
    1. Change **Pass input** to **as arguments**
    1. Paste in this script:
 
-          dir="$@"
-           cd "$dir"
-           shopt -s nocaseglob
-           for f in *.heic; do
-             echo "Converting $f"
-             /usr/local/bin/mogrify -format jpg $f
-           done
+      ```
+      dir="$@"
+       cd "$dir"
+       shopt -s nocaseglob
+       for f in *.heic; do
+         echo "Converting $f"
+         /usr/local/bin/mogrify -format jpg $f
+       done
+      ```
 
 1. Drag over action **Display Notification**
    1. Enter the **Title** and **Message** you want to display

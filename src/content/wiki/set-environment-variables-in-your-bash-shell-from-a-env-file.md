@@ -32,8 +32,12 @@ export $(grep -v '^#' .env | xargs)
 
 1.  Set env vars in your Bash shell
 
-        source setenv.sh
+    ```
+    source setenv.sh
+    ```
 
 1.  Confirm env vars
 
-        echo "${FIRST_NAME} ${LAST_NAME}"
+    ```
+    echo "${FIRST_NAME} ${LAST_NAME}"
+    ```
