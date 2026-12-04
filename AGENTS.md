@@ -13,10 +13,9 @@
 
 ## Shared UI Styles
 
-- Reuse the Tailwind class strings in `src/components/ui.tsx` before adding duplicate styles.
-- Update shared styles in one place to keep similar UI elements consistent across the site.
-- Keep layout-specific details at the call site.
-- Preserve visible keyboard-focus outlines when changing interactive controls.
+- Reuse Tailwind classes from `src/components/ui.tsx`.
+- Keep layout styles at the call site.
+- Keep keyboard-focus outlines visible on interactive controls.
 
 <!-- intent-skills:start -->
 
