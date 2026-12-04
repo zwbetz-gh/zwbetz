@@ -2,10 +2,33 @@ import { Markdown, type MarkdownProps } from "@tanstack/markdown/react";
 import {
   Children,
   type ComponentPropsWithoutRef,
+  createContext,
   isValidElement,
   type ReactNode,
+  useContext,
 } from "react";
 import CopyButton from "./CopyButton";
+
+const InsideLink = createContext(false);
+
+function LinkedImage({ alt = "", ...props }: ComponentPropsWithoutRef<"img">) {
+  const insideLink = useContext(InsideLink);
+  const image = <img {...props} alt={alt} />;
+
+  if (insideLink || !props.src) {
+    return image;
+  }
+
+  return (
+    <a
+      href={props.src}
+      aria-label={alt.trim() ? undefined : "Open original image"}
+      className="focus-visible:[&>img]:outline-2 focus-visible:[&>img]:outline-offset-4 focus-visible:[&>img]:outline-link"
+    >
+      {image}
+    </a>
+  );
+}
 
 function textContent(children: ReactNode): string {
   return Children.toArray(children)
@@ -39,11 +62,13 @@ function CodeBlock(props: ComponentPropsWithoutRef<"pre">) {
 
 export default function ArticleMarkdown({
   children,
-}: Pick<MarkdownProps, "children">) {
+  linkImages = false,
+}: Pick<MarkdownProps, "children"> & { linkImages?: boolean }) {
   return (
     <Markdown
       components={{
         pre: CodeBlock,
+        img: linkImages ? LinkedImage : undefined,
         a: (props) => (
           <a
             {...props}
@@ -53,7 +78,9 @@ export default function ArticleMarkdown({
                 ? "Link to this section"
                 : undefined
             }
-          />
+          >
+            <InsideLink value={true}>{props.children}</InsideLink>
+          </a>
         ),
       }}
       headingAnchors={{
