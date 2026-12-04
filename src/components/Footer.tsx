@@ -7,6 +7,7 @@ export default function Footer() {
       <div className="flex gap-4">
         <a href="/rss.xml">RSS</a>
         <Link to="/links">Links</Link>
+        <a href="#top">Back to top</a>
       </div>
     </footer>
   );
