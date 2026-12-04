@@ -149,18 +149,18 @@ function ConfigConverter() {
             >
               Swap
             </button>
-          </div>
 
-          <button
-            className={`${secondaryButtonClass} justify-self-start`}
-            type="button"
-            onClick={() => {
-              setInput("");
-              resetResult();
-            }}
-          >
-            Clear
-          </button>
+            <button
+              className={secondaryButtonClass}
+              type="button"
+              onClick={() => {
+                setInput("");
+                resetResult();
+              }}
+            >
+              Clear
+            </button>
+          </div>
 
           <p
             id="config-error"

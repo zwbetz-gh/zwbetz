@@ -89,7 +89,8 @@
   font-family: var(--font-mono);
 }
 
-.prose :where(p, ul, ol, blockquote, pre, table, figure) {
+.prose
+  :where(p, ul, ol, blockquote, pre, table, figure):not(:where(.not-prose *)) {
   margin-block: 1em;
 }
 
@@ -100,13 +101,6 @@
 
 .prose blockquote {
   border-left-color: var(--color-accent);
-}
-
-.prose pre {
-  overflow-x: auto;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.35rem;
 }
 
 .prose :not(pre) > code {
@@ -168,14 +162,4 @@
 .heading-anchor:hover,
 .heading-anchor:focus-visible {
   opacity: 1;
-}
-
-.code-block {
-  margin-block: 1em;
-}
-
-.code-block pre {
-  margin-top: 0.5rem;
-  font-size: 0.9em;
-  line-height: 1.6;
 }

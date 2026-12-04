@@ -25,11 +25,14 @@ function CodeBlock(props: ComponentPropsWithoutRef<"pre">) {
   const text = textContent(props.children);
 
   return (
-    <div className="code-block not-prose">
-      <div className="flex justify-end">
-        <CopyButton key={text} text={text} label="Copy code" compact />
+    <div className="not-prose my-4 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start rounded-md border border-line bg-surface">
+      <pre
+        {...props}
+        className={`${props.className ?? ""} overflow-x-auto py-3 pr-2 pl-4 font-mono text-sm leading-relaxed`}
+      />
+      <div className="p-1">
+        <CopyButton key={text} text={text} iconOnly />
       </div>
-      <pre {...props} />
     </div>
   );
 }
