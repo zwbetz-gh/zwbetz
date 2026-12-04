@@ -4,10 +4,8 @@ title: "Contact"
 
 Wanna get in touch?
 
-Email me at:
-
 ```
 endiZXR6QGdtYWlsLmNvbQ==
 ```
 
-Decode that Base64 string [here](/tools/base64).
+Decode that Base64 string to get my email address.
