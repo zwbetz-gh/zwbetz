@@ -18,7 +18,7 @@ export default function Header() {
       event.ctrlKey ||
       event.shiftKey ||
       event.altKey ||
-      !window.matchMedia("(width < 48rem)").matches
+      !toggleRef.current?.getClientRects().length
     ) {
       return;
     }

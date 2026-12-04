@@ -139,32 +139,39 @@
 }
 
 /* Native details stays usable without JavaScript on narrow screens. */
-@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   @supports (interpolate-size: allow-keywords) and
     selector(details::details-content) {
     .header-menu::details-content {
-      interpolate-size: allow-keywords;
-      block-size: 0;
-      overflow: clip;
-      opacity: 0;
-      transition:
-        block-size 80ms ease,
-        opacity 80ms ease,
-        content-visibility 80ms allow-discrete;
+      @variant max-md {
+        interpolate-size: allow-keywords;
+        block-size: 0;
+        overflow: clip;
+        opacity: 0;
+        transition:
+          block-size 80ms ease,
+          opacity 80ms ease,
+          content-visibility 80ms allow-discrete;
+      }
     }
 
     .header-menu[open]::details-content {
-      block-size: auto;
-      opacity: 1;
+      @variant max-md {
+        block-size: auto;
+        opacity: 1;
+      }
     }
   }
 }
 
-@media (min-width: 48rem) {
-  .header-menu::details-content {
+.header-menu::details-content {
+  @variant md {
     content-visibility: visible;
   }
-  .header-menu:not([open]) > div {
+}
+
+.header-menu:not([open]) > div {
+  @variant md {
     display: flex;
   }
 }
