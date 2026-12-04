@@ -2,6 +2,7 @@ import { collectMarkdownHeadings } from "@tanstack/markdown/extensions/headings"
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import Markdown from "#/components/ArticleMarkdown";
 import Page from "#/components/Page";
+import { readingColumnClass } from "#/components/ui";
 import { posts } from "#/features/wiki/posts";
 import { pageHead } from "#/site/page-metadata";
 
@@ -28,7 +29,7 @@ function Post() {
 
   return (
     <Page title={post.title} ancestors={[{ title: "Wiki", to: "/wiki" }]}>
-      <article className="max-w-[72ch]">
+      <article className={readingColumnClass}>
         <h1>{post.title}</h1>
 
         <time

@@ -1,3 +1,5 @@
+export const readingColumnClass = "mx-auto max-w-[72ch]";
+
 export const buttonClass = `
   inline-flex min-h-9 cursor-pointer items-center justify-center
   rounded-lg border border-ink bg-accent px-3 py-1.5
