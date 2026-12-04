@@ -89,6 +89,7 @@ export default function SiteSearch() {
 
   useEffect(() => {
     if (!open) {
+      setQuery("");
       dialogRef.current?.close();
       return;
     }
