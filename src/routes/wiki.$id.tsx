@@ -62,7 +62,7 @@ function Post() {
           </nav>
         )}
 
-        <div className="prose mt-4">
+        <div className="prose mt-4 [&_img]:mx-auto [&_img]:max-h-[60vh] sm:[&_img]:max-w-[min(80%,30rem)]">
           <Markdown>{post.document}</Markdown>
         </div>
       </article>
