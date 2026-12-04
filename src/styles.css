@@ -5,6 +5,12 @@
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 0s;
+  }
+}
+
 @theme inline {
   --font-sans: Bricolage, system-ui, sans-serif;
   --font-mono: JetBrains, ui-monospace, monospace;
