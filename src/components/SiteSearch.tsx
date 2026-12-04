@@ -147,7 +147,7 @@ export default function SiteSearch() {
         aria-expanded={open}
         aria-keyshortcuts="Meta+K Control+K"
         onClick={showSearch}
-        className="inline-flex min-h-9 pointer-coarse:min-h-11 w-full shrink-0 items-center gap-2 rounded-lg border border-accent px-3 py-1.5 text-sm font-semibold text-[#faf7ef] hover:bg-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:w-auto"
+        className="inline-flex min-h-9 pointer-coarse:min-h-11 shrink-0 items-center gap-2 rounded-lg border border-accent px-3 py-1.5 text-sm font-semibold text-[#faf7ef] hover:bg-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         Search
         {shortcut && (
