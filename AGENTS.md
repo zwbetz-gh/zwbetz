@@ -8,8 +8,8 @@
 
 ## Code Style
 
-- When a function takes two or more arguments, prefer a single object parameter with named properties over positional arguments.
-- Use blank lines to separate logical blocks.
+- Prefer a single object with named properties for two or more arguments.
+- Separate logical blocks with blank lines.
 
 ## Shared UI Styles
 
