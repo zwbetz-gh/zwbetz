@@ -6,7 +6,10 @@ import { type NitroPluginConfig, nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 import { searchIndexPlugin } from "./scripts/search-index.ts";
 
+const warnOnly = process.env.CONSOLA_LEVEL === "1";
+
 const nitroConfig = {
+  logLevel: warnOnly ? 1 : undefined,
   hooks: {
     "build:config"(_nitro, { rolldown }) {
       const codeSplitting = rolldown?.output?.codeSplitting;
@@ -56,7 +59,7 @@ const config = defineConfig({
     tsconfigPaths: true,
   },
   plugins: [
-    devtools(),
+    devtools({ logging: !warnOnly }),
     searchIndexPlugin(),
     nitro(nitroConfig),
     tailwindcss(),

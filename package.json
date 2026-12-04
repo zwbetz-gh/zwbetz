@@ -6,7 +6,7 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "ok": "pnpm generate-routes && pnpm lint && pnpm format && pnpm typecheck && pnpm build --logLevel warn && pnpm test --test-reporter=dot",
+    "ok": "pnpm generate-routes && pnpm lint && pnpm format && pnpm typecheck && CONSOLA_LEVEL=1 pnpm build --logLevel warn && pnpm test --test-reporter=dot",
     "generate-routes": "tsr generate",
     "typecheck": "tsrs",
     "test": "node --test",
