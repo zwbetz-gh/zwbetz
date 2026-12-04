@@ -1,10 +1,10 @@
 ## Values
 
-- **Practical:** Build tools that help people get things done.
-- **Simple:** Choose the simplest approach that meets the need.
-- **Playful:** Make room for personality and small moments of delight.
-- **Speed:** Keep tools fast and feedback loops short.
-- **Constrains/invariants:** Make core assumptions explicit and preserve them as the system evolves. Make it easy to fall into the pit of success: provide sensible defaults, make the right path obvious, and help people recover when something goes wrong.
+- **Useful:** Solve real problems.
+- **Simple:** Do enough. Skip the excess.
+- **Playful:** Add a little delight.
+- **Fast:** Keep things fast and responsive.
+- **Guardrails:** Protect core assumptions. Make success easy and recovery obvious.
 
 ## Code Style
 
