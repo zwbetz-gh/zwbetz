@@ -41,7 +41,7 @@ export default function Header() {
         >
           Menu
         </summary>
-        <div className="flex flex-col gap-2 pt-2 md:flex-row md:items-center md:justify-between md:gap-4 md:pt-0">
+        <div className="flex flex-col gap-2 max-md:mt-3 max-md:rounded-xl max-md:bg-black/15 max-md:p-3 md:flex-row md:items-center md:justify-between md:gap-4">
           <nav
             aria-label="Main navigation"
             className="flex flex-col gap-1 md:flex-1 md:flex-row"
@@ -61,12 +61,10 @@ export default function Header() {
               Tools
             </Link>
           </nav>
-          <div className="border-accent/30 max-md:border-t max-md:border-dashed max-md:pt-2 md:border-l md:pl-3">
+          <div className="border-accent/30 max-md:border-t max-md:border-dashed max-md:pt-3 max-md:[&>select]:w-full md:border-l md:pl-3">
             <ThemeToggle />
           </div>
-          <div className="border-accent/30 max-md:border-t max-md:border-dashed max-md:pt-2">
-            <SiteSearch />
-          </div>
+          <SiteSearch />
         </div>
       </details>
     </header>
