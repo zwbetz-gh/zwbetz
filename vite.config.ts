@@ -49,6 +49,9 @@ const nitroConfig = {
 } satisfies NitroPluginConfig;
 
 const config = defineConfig({
+  build: {
+    chunkSizeWarningLimit: 1100,
+  },
   resolve: {
     tsconfigPaths: true,
   },
