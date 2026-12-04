@@ -44,7 +44,7 @@ function Post() {
             aria-label="Table of contents"
             className="mt-4 rounded-xl border border-line bg-surface/40 p-4"
           >
-            <details open>
+            <details key={post.id}>
               <summary className="cursor-pointer font-semibold">
                 On this page
               </summary>
