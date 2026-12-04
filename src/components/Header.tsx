@@ -61,7 +61,7 @@ export default function Header() {
               Tools
             </Link>
           </nav>
-          <div className="flex flex-wrap items-center gap-2 border-accent/30 max-md:border-t max-md:border-dashed max-md:pt-3 md:flex-nowrap md:border-l md:pl-3">
+          <div className="flex flex-wrap items-center gap-2 max-md:border-t max-md:border-dashed max-md:border-accent/30 max-md:pt-3 md:flex-nowrap">
             <ThemeToggle />
             <SiteSearch />
           </div>
