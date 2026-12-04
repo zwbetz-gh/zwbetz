@@ -1,10 +1,10 @@
 ## Values
 
 - **Useful:** Solve real problems.
-- **Simple:** Do enough. Skip the excess.
-- **Playful:** Add a little delight.
-- **Fast:** Keep things fast and responsive.
 - **Guardrails:** Protect core assumptions. Make success easy and recovery obvious.
+- **Simple:** Do enough. Skip the excess.
+- **Fast:** Keep things fast and responsive.
+- **Playful:** Add a little delight.
 
 ## Code Style
 
