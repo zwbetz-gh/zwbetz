@@ -70,6 +70,7 @@ function QrCodeTool(): React.JSX.Element {
   const [contact, setContact] = useState(emptyContact);
   const [email, setEmail] = useState(emptyEmail);
   const [result, setResult] = useState<ToolResult>({ status: "idle" });
+  const [invalidField, setInvalidField] = useState("");
   const image = result.status === "success" ? result.output : "";
   const error = result.status === "error" ? result.message : "";
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -79,79 +80,139 @@ function QrCodeTool(): React.JSX.Element {
 
   function resetOutput(): void {
     setResult({ status: "idle" });
+    setInvalidField("");
   }
 
-  function generate(): void {
-    let payload: string | null;
+  function fieldProps({ name, help }: { name: string; help?: string }): {
+    name: string;
+    "aria-invalid"?: boolean;
+    "aria-describedby"?: string;
+  } {
+    const invalid = invalidField === name;
 
-    switch (mode) {
-      case "wifi":
-        payload = wifiPayload({ ssid, password, security, hidden });
-        break;
-      case "link":
-        payload = linkPayload(link);
-        break;
-      case "contact":
-        payload = contactPayload(contact);
-        break;
-      case "email":
-        payload = emailPayload(email);
-        break;
-      case "text":
-        payload = input;
-        break;
+    return {
+      name,
+      "aria-invalid": invalid || undefined,
+      "aria-describedby":
+        [help, invalid ? "qr-error" : undefined].filter(Boolean).join(" ") ||
+        undefined,
+    };
+  }
+
+  function generate(form: HTMLFormElement): void {
+    function fieldError({
+      name,
+      message,
+    }: {
+      name: string;
+      message: string;
+    }): void {
+      setInvalidField(name);
+      setResult({ status: "error", message });
+
+      const field = form.elements.namedItem(name);
+
+      if (field instanceof HTMLElement) {
+        field.focus();
+      }
     }
 
-    if (payload === null) {
-      setResult({
-        status: "error",
-        message: "Enter a valid website URL.",
-      });
-      linkRef.current?.focus();
-      return;
-    }
-
-    if (
-      mode === "wifi" &&
-      (!ssid.trim() || (security !== "nopass" && !password))
-    ) {
-      setResult({
-        status: "error",
-        message:
-          "Enter a network name and password, or choose an open network.",
-      });
-      return;
-    }
-
-    if (mode === "text" && !input.trim()) {
-      setResult({
-        status: "error",
-        message: "Enter some text to generate a QR code.",
-      });
-      inputRef.current?.focus();
-      return;
-    }
-
-    if (
-      mode === "contact" &&
-      !contact.firstName.trim() &&
-      !contact.lastName.trim()
-    ) {
-      setResult({ status: "error", message: "Enter a contact name." });
-      contactNameRef.current?.focus();
-      return;
-    }
-
-    if (new TextEncoder().encode(payload).length > 2000) {
-      setResult({
-        status: "error",
-        message:
-          "This content is too long. Use 2,000 UTF-8 bytes or fewer; emoji and some characters use more than one byte.",
-      });
-      return;
-    }
+    setInvalidField("");
 
     try {
+      let payload: string;
+
+      switch (mode) {
+        case "wifi":
+          if (!ssid.trim()) {
+            return fieldError({
+              name: "ssid",
+              message: "Enter a network name.",
+            });
+          }
+
+          if (security !== "nopass" && !password) {
+            return fieldError({
+              name: "password",
+              message: "Enter a network password or choose an open network.",
+            });
+          }
+
+          payload = wifiPayload({ ssid, password, security, hidden });
+          break;
+        case "link": {
+          const url = linkPayload(link);
+
+          if (url === null) {
+            return fieldError({
+              name: "link",
+              message: "Enter a valid website URL.",
+            });
+          }
+
+          payload = url;
+          break;
+        }
+        case "contact": {
+          if (!contact.firstName.trim() && !contact.lastName.trim()) {
+            return fieldError({
+              name: "contact-firstName",
+              message: "Enter a first or last name.",
+            });
+          }
+
+          const contactEmail = form.elements.namedItem("contact-email");
+
+          if (
+            contactEmail instanceof HTMLInputElement &&
+            !contactEmail.validity.valid
+          ) {
+            return fieldError({
+              name: "contact-email",
+              message: "Enter a valid email address.",
+            });
+          }
+
+          payload = contactPayload(contact);
+          break;
+        }
+        case "email": {
+          const recipient = form.elements.namedItem("recipient");
+
+          if (
+            recipient instanceof HTMLInputElement &&
+            !recipient.validity.valid
+          ) {
+            return fieldError({
+              name: "recipient",
+              message: "Enter a valid recipient email address.",
+            });
+          }
+
+          payload = emailPayload(email);
+          break;
+        }
+        case "text":
+          if (!input.trim()) {
+            return fieldError({
+              name: "text",
+              message: "Enter some text to generate a QR code.",
+            });
+          }
+
+          payload = input;
+          break;
+      }
+
+      if (new TextEncoder().encode(payload).length > 2000) {
+        setResult({
+          status: "error",
+          message:
+            "This content is too long. Use 2,000 UTF-8 bytes or fewer; emoji and some characters use more than one byte.",
+        });
+        return;
+      }
+
       const { data, size } = encode(payload, { ecc: "M", border: 4 });
       const scale = 8;
       const canvas = document.createElement("canvas");
@@ -197,9 +258,10 @@ function QrCodeTool(): React.JSX.Element {
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
         <form
           className={`${panelClass} grid gap-4`}
+          noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            generate();
+            generate(event.currentTarget);
           }}
         >
           <fieldset className="min-w-0">
@@ -232,8 +294,10 @@ function QrCodeTool(): React.JSX.Element {
               <label className="grid gap-2 font-semibold">
                 Network name (SSID)
                 <input
+                  {...fieldProps({ name: "ssid" })}
                   className={`form-input ${fieldClass}`}
                   value={ssid}
+                  required
                   placeholder="Guest Wi-Fi"
                   autoComplete="off"
                   onChange={(event) => {
@@ -271,9 +335,11 @@ function QrCodeTool(): React.JSX.Element {
                 <label className="grid gap-2 font-semibold">
                   Password
                   <input
+                    {...fieldProps({ name: "password" })}
                     type="password"
                     className={`form-input ${fieldClass}`}
                     value={password}
+                    required
                     placeholder="Enter network password"
                     autoComplete="off"
                     onChange={(event) => {
@@ -308,6 +374,7 @@ function QrCodeTool(): React.JSX.Element {
                 URL
               </label>
               <input
+                {...fieldProps({ name: "link", help: "qr-help" })}
                 id="qr-link"
                 className={`form-input ${fieldClass} font-mono text-base`}
                 ref={linkRef}
@@ -316,9 +383,8 @@ function QrCodeTool(): React.JSX.Element {
                 autoCapitalize="none"
                 spellCheck={false}
                 value={link}
+                required
                 placeholder="https://example.com"
-                aria-describedby={error ? "qr-help qr-error" : "qr-help"}
-                aria-invalid={error ? true : undefined}
                 onChange={(event) => {
                   resetOutput();
                   setLink(event.target.value);
@@ -334,6 +400,7 @@ function QrCodeTool(): React.JSX.Element {
                 <label key={name} className="grid gap-2 font-semibold">
                   {label}
                   <input
+                    {...fieldProps({ name: `contact-${name}` })}
                     className={`form-input ${fieldClass}`}
                     ref={name === "firstName" ? contactNameRef : undefined}
                     type={type}
@@ -352,6 +419,7 @@ function QrCodeTool(): React.JSX.Element {
               <label className="grid gap-2 font-semibold">
                 Recipient
                 <input
+                  {...fieldProps({ name: "recipient" })}
                   className={`form-input ${fieldClass}`}
                   ref={recipientRef}
                   type="email"
@@ -395,13 +463,13 @@ function QrCodeTool(): React.JSX.Element {
                 Text
               </label>
               <textarea
+                {...fieldProps({ name: "text", help: "qr-help" })}
                 id="qr-input"
                 className={`form-textarea ${fieldClass} min-h-28 resize-y font-mono text-base`}
                 ref={inputRef}
                 value={input}
+                required
                 placeholder="The quick brown fox jumps over the lazy dog"
-                aria-describedby={error ? "qr-help qr-error" : "qr-help"}
-                aria-invalid={error ? true : undefined}
                 spellCheck={false}
                 onChange={(event) => {
                   resetOutput();
