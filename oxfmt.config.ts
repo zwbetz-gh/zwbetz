@@ -12,6 +12,9 @@ export default defineConfig({
   arrowParens: "always",
   bracketSameLine: false,
   bracketSpacing: true,
+  sortImports: {
+    newlinesBetween: false,
+  },
   ignorePatterns: ["-old-hugo/**", "src/routeTree.gen.ts"],
   overrides: [
     {
@@ -19,7 +22,4 @@ export default defineConfig({
       options: { embeddedLanguageFormatting: "off" },
     },
   ],
-  sortImports: {
-    newlinesBetween: false,
-  },
 });
