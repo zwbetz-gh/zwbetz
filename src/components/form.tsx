@@ -3,7 +3,7 @@ import {
   createFormHookContexts,
   useSelector,
 } from "@tanstack/react-form";
-import { useId, type ComponentPropsWithoutRef } from "react";
+import { useId, useState, type ComponentPropsWithoutRef } from "react";
 import { fieldClass } from "#/components/ui";
 
 const { fieldContext, formContext, useFieldContext } = createFormHookContexts();
@@ -104,6 +104,8 @@ function TextField({
 
 function ColorField({ label, help }: FieldLabel): React.JSX.Element {
   const { field, value, error, control } = useControl<string>(help);
+  const [draft, setDraft] = useState<string | null>(null);
+  const hexPattern = /^#?([0-9a-f]{6})$/i;
 
   return (
     <div className="grid gap-2">
@@ -118,7 +120,40 @@ function ColorField({ label, help }: FieldLabel): React.JSX.Element {
           value={value}
           onChange={(event) => field.handleChange(event.target.value)}
         />
-        <span className="font-mono text-sm">{value.toUpperCase()}</span>
+        <input
+          type="text"
+          className={`form-input ${fieldClass} h-11 w-24! px-2! font-mono text-sm uppercase`}
+          aria-label={`${label} hex value`}
+          aria-invalid={
+            (draft !== null && !hexPattern.test(draft)) || undefined
+          }
+          autoComplete="off"
+          spellCheck={false}
+          value={draft ?? value.toUpperCase()}
+          onChange={(event) => {
+            const text = event.target.value;
+            const match = hexPattern.exec(text);
+
+            setDraft(text);
+
+            if (match) {
+              field.handleChange(`#${match[1].toLowerCase()}`);
+            }
+          }}
+          onBlur={() => {
+            setDraft(null);
+            field.handleBlur();
+          }}
+          onKeyDown={(event) => {
+            if (
+              event.key === "Enter" &&
+              draft !== null &&
+              !hexPattern.test(draft)
+            ) {
+              event.preventDefault();
+            }
+          }}
+        />
       </div>
       <FieldDescription id={control.id} error={error} help={help} />
     </div>
