@@ -9,6 +9,7 @@ import {
   secondaryButtonClass,
 } from "#/components/ui";
 import { tools } from "#/features/tools/catalog";
+import { linkPayload } from "#/features/tools/qr-code/link";
 import { type WifiSecurity, wifiPayload } from "#/features/tools/qr-code/wifi";
 import type { ToolResult } from "#/features/tools/result";
 import { pageHead } from "#/site/page-metadata";
@@ -23,19 +24,27 @@ export const Route = createFileRoute("/tools/qr-code")({
   component: QrCodeTool,
 });
 
-type QrMode = "text" | "wifi";
+type QrMode = "link" | "text" | "wifi";
+
+const qrModes = [
+  { value: "link", label: "Link" },
+  { value: "text", label: "Text" },
+  { value: "wifi", label: "Wi-Fi" },
+] as const satisfies readonly { value: QrMode; label: string }[];
 
 function QrCodeTool(): React.JSX.Element {
-  const [mode, setMode] = useState<QrMode>("text");
+  const [mode, setMode] = useState<QrMode>("link");
   const [ssid, setSsid] = useState("");
   const [password, setPassword] = useState("");
   const [security, setSecurity] = useState<WifiSecurity>("WPA");
   const [hidden, setHidden] = useState(false);
   const [input, setInput] = useState("");
+  const [link, setLink] = useState("");
   const [result, setResult] = useState<ToolResult>({ status: "idle" });
   const image = result.status === "success" ? result.output : "";
   const error = result.status === "error" ? result.message : "";
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const linkRef = useRef<HTMLInputElement>(null);
 
   function resetOutput(): void {
     setResult({ status: "idle" });
@@ -45,7 +54,18 @@ function QrCodeTool(): React.JSX.Element {
     const payload =
       mode === "wifi"
         ? wifiPayload({ ssid, password, security, hidden })
-        : input;
+        : mode === "link"
+          ? linkPayload(link)
+          : input;
+
+    if (payload === null) {
+      setResult({
+        status: "error",
+        message: "Enter a valid website URL.",
+      });
+      linkRef.current?.focus();
+      return;
+    }
 
     if (
       mode === "wifi" &&
@@ -62,7 +82,7 @@ function QrCodeTool(): React.JSX.Element {
     if (mode === "text" && !input.trim()) {
       setResult({
         status: "error",
-        message: "Enter some text or a URL to generate a QR code.",
+        message: "Enter some text to generate a QR code.",
       });
       inputRef.current?.focus();
       return;
@@ -72,7 +92,7 @@ function QrCodeTool(): React.JSX.Element {
       setResult({
         status: "error",
         message:
-          "This text is too long. Use 2,000 UTF-8 bytes or fewer; emoji and some characters use more than one byte.",
+          "This content is too long. Use 2,000 UTF-8 bytes or fewer; emoji and some characters use more than one byte.",
       });
       return;
     }
@@ -117,7 +137,7 @@ function QrCodeTool(): React.JSX.Element {
 
       <p>{description}</p>
       <p className="mt-2 text-sm text-muted">
-        Your text stays in your browser and isn't saved.
+        Your input stays in your browser and isn't saved.
       </p>
 
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
@@ -128,24 +148,30 @@ function QrCodeTool(): React.JSX.Element {
             generate();
           }}
         >
-          <label className="grid gap-2 font-semibold">
-            QR code type
-            <select
-              className={`form-select ${fieldClass}`}
-              value={mode}
-              onChange={(event) => {
-                const nextMode = event.target.value;
-
-                if (nextMode === "text" || nextMode === "wifi") {
-                  setMode(nextMode);
-                  resetOutput();
-                }
-              }}
-            >
-              <option value="text">Text or URL</option>
-              <option value="wifi">Wi-Fi network</option>
-            </select>
-          </label>
+          <fieldset className="min-w-0">
+            <legend className="mb-2 font-semibold">QR code type</legend>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              {qrModes.map(({ value, label }) => (
+                <label
+                  key={value}
+                  className="flex cursor-pointer items-center gap-2 pointer-coarse:min-h-11"
+                >
+                  <input
+                    className="form-radio focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
+                    type="radio"
+                    name="qr-type"
+                    value={value}
+                    checked={mode === value}
+                    onChange={() => {
+                      setMode(value);
+                      resetOutput();
+                    }}
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
           {mode === "wifi" ? (
             <>
@@ -220,17 +246,43 @@ function QrCodeTool(): React.JSX.Element {
                 stay in your browser.
               </p>
             </>
+          ) : mode === "link" ? (
+            <>
+              <label className="font-semibold" htmlFor="qr-link">
+                URL
+              </label>
+              <input
+                id="qr-link"
+                className={`form-input ${fieldClass} font-mono text-base`}
+                ref={linkRef}
+                inputMode="url"
+                autoComplete="url"
+                autoCapitalize="none"
+                spellCheck={false}
+                value={link}
+                placeholder="https://example.com"
+                aria-describedby={error ? "qr-help qr-error" : "qr-help"}
+                aria-invalid={error ? true : undefined}
+                onChange={(event) => {
+                  resetOutput();
+                  setLink(event.target.value);
+                }}
+              />
+              <small id="qr-help" className="text-muted">
+                HTTPS is added automatically if you omit the protocol.
+              </small>
+            </>
           ) : (
             <>
               <label className="font-semibold" htmlFor="qr-input">
-                Text or URL
+                Text
               </label>
               <textarea
                 id="qr-input"
                 className={`form-textarea ${fieldClass} min-h-28 resize-y font-mono text-base`}
                 ref={inputRef}
                 value={input}
-                placeholder="https://example.com"
+                placeholder="Hello, world!"
                 aria-describedby={error ? "qr-help qr-error" : "qr-help"}
                 aria-invalid={error ? true : undefined}
                 spellCheck={false}
@@ -256,11 +308,13 @@ function QrCodeTool(): React.JSX.Element {
               onClick={() => {
                 resetOutput();
                 setInput("");
+                setLink("");
                 setSsid("");
                 setPassword("");
                 setSecurity("WPA");
                 setHidden(false);
                 inputRef.current?.focus();
+                linkRef.current?.focus();
               }}
             >
               Clear
@@ -290,7 +344,9 @@ function QrCodeTool(): React.JSX.Element {
                 alt={
                   mode === "wifi"
                     ? "QR code to join the Wi-Fi network"
-                    : "QR code for the text or URL entered above"
+                    : mode === "link"
+                      ? "QR code for the website URL"
+                      : "QR code for the text entered above"
                 }
               />
               <a className={buttonClass} href={image} download="qr-code.png">
