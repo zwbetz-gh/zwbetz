@@ -229,6 +229,8 @@ function QrCodeTool(): React.JSX.Element {
             )}
           </form.AppField>
 
+          <hr className="border-line" />
+
           {mode === "wifi" ? (
             <>
               <form.AppField name="wifi.ssid">
@@ -345,6 +347,8 @@ function QrCodeTool(): React.JSX.Element {
             </form.AppField>
           )}
 
+          <hr className="border-line" />
+
           <fieldset className="grid min-w-0 gap-3">
             <legend className="sr-only">Colors</legend>
             <div className="flex flex-wrap gap-4">
@@ -382,6 +386,8 @@ function QrCodeTool(): React.JSX.Element {
             </p>
           </fieldset>
 
+          <hr className="border-line" />
+
           <form.AppField name="errorCorrection">
             {(field) => (
               <field.RadioGroup
@@ -391,6 +397,8 @@ function QrCodeTool(): React.JSX.Element {
               />
             )}
           </form.AppField>
+
+          <hr className="border-line" />
 
           <div className="flex flex-wrap gap-3">
             <button
