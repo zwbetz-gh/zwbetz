@@ -12,7 +12,8 @@ export function wifiPayload({
   security: WifiSecurity;
   hidden: boolean;
 }): string {
-  const escapeField = (value: string) => value.replace(/[\\;,:"]/g, "\\$&");
+  const escapeField = (value: string): string =>
+    value.replace(/[\\;,:"]/g, "\\$&");
 
   return `WIFI:T:${security};S:${escapeField(ssid)};${security === "nopass" ? "" : `P:${escapeField(password)};`}H:${hidden};;`;
 }

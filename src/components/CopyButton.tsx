@@ -10,7 +10,7 @@ export default function CopyButton({
 }: {
   text: string;
   iconOnly?: boolean;
-}) {
+}): React.JSX.Element {
   const [feedback, setFeedback] = useState<{ copied: boolean }>();
   const copied = feedback?.copied === true;
   const failed = feedback?.copied === false;

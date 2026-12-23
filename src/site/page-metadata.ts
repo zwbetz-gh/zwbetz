@@ -8,7 +8,7 @@ export function pageHead({
 }: {
   title?: string;
   description?: string;
-} = {}) {
+} = {}): { meta: ({ title: string } | { name: string; content: string })[] } {
   return {
     meta: [
       { title: title ? `${title} | ${siteTitle}` : siteTitle },

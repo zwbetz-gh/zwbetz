@@ -16,7 +16,7 @@ export const Route = createFileRoute("/wiki/")({
   component: Wiki,
 });
 
-function Wiki() {
+function Wiki(): React.JSX.Element {
   return (
     <Page title={title}>
       <h1>{title}</h1>

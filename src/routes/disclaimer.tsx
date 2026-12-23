@@ -12,7 +12,7 @@ export const Route = createFileRoute("/disclaimer")({
   component: Disclaimer,
 });
 
-function Disclaimer() {
+function Disclaimer(): React.JSX.Element {
   return (
     <Page title={title}>
       <div className={readingColumnClass}>

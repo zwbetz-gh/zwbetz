@@ -12,7 +12,7 @@ export const Route = createFileRoute("/license")({
   component: License,
 });
 
-function License() {
+function License(): React.JSX.Element {
   return (
     <Page title={title}>
       <div className={readingColumnClass}>

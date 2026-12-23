@@ -3,7 +3,7 @@ import { renderHtml } from "@tanstack/markdown/html";
 
 const siteUrl = "https://zwbetz.com";
 
-const escapeXml = (value: string) =>
+const escapeXml = (value: string): string =>
   value.replace(
     /[<>&"']/g,
     (character) =>

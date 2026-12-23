@@ -29,7 +29,7 @@ export const Route = createFileRoute("/tools/config-converter")({
   component: ConfigConverter,
 });
 
-function ConfigConverter() {
+function ConfigConverter(): React.JSX.Element {
   const [input, setInput] = useState("");
   const [from, setFrom] = useState<ConfigFormat>("yaml");
   const [to, setTo] = useState<ConfigFormat>("json");
@@ -37,7 +37,7 @@ function ConfigConverter() {
   const output = result.status === "success" ? result.output : "";
   const error = result.status === "error" ? result.message : "";
 
-  function resetResult() {
+  function resetResult(): void {
     setResult({ status: "idle" });
   }
 

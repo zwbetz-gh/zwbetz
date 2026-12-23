@@ -12,7 +12,7 @@ export const Route = createFileRoute("/photo")({
   component: Photo,
 });
 
-function Photo() {
+function Photo(): React.JSX.Element {
   return (
     <Page title={title}>
       <div className={readingColumnClass}>

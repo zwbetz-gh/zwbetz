@@ -21,7 +21,7 @@ export const Route = createFileRoute("/wiki/$id")({
   component: Post,
 });
 
-function Post() {
+function Post(): React.JSX.Element {
   const post = Route.useLoaderData();
   const headings = collectMarkdownHeadings(post.document).filter(
     (heading) => heading.level <= 3,

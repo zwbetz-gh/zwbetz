@@ -43,7 +43,7 @@ export const Route = createRootRoute({
   notFoundComponent: NotFound,
 });
 
-function NotFound() {
+function NotFound(): React.JSX.Element {
   return (
     <Page title="Page not found">
       <h1>404 — Page not found</h1>
@@ -55,7 +55,11 @@ function NotFound() {
   );
 }
 
-function RootDocument({ children }: { children: React.ReactNode }) {
+function RootDocument({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.JSX.Element {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>

@@ -6,7 +6,7 @@ export function downloadText({
   text: string;
   filename: string;
   type: string;
-}) {
+}): void {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const link = document.createElement("a");
 

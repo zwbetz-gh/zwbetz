@@ -18,7 +18,7 @@ import {
 
 let indexRequest: Promise<SearchDocument[]> | undefined;
 
-function loadIndex() {
+function loadIndex(): Promise<SearchDocument[]> {
   indexRequest ??= fetch("/search-index.json")
     .then(async (response) => {
       if (!response.ok) {
@@ -33,7 +33,7 @@ function loadIndex() {
   return indexRequest;
 }
 
-export default function SiteSearch() {
+export default function SiteSearch(): React.JSX.Element {
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -53,13 +53,13 @@ export default function SiteSearch() {
     setShortcut(applePlatform ? "⌘ K" : "Ctrl K");
   }, []);
 
-  function showSearch(event: MouseEvent<HTMLButtonElement>) {
+  function showSearch(event: MouseEvent<HTMLButtonElement>): void {
     returnFocusRef.current = event.currentTarget;
     setOpen(true);
   }
 
   useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
+    function onKeyDown(event: KeyboardEvent): void {
       if (
         (event.metaKey || event.ctrlKey) &&
         !event.altKey &&

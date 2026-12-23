@@ -8,7 +8,7 @@ export type SearchDocument = {
   keywords?: string[];
 };
 
-function normalize(value: string) {
+function normalize(value: string): string {
   return value.toLowerCase().replace(/\s+/g, " ").trim();
 }
 
@@ -18,7 +18,7 @@ export function searchDocuments({
 }: {
   documents: SearchDocument[];
   query: string;
-}) {
+}): SearchDocument[] {
   const normalized = normalize(query);
   if (!normalized) {
     return [];
@@ -69,7 +69,7 @@ export function searchExcerpt({
 }: {
   document: SearchDocument;
   query: string;
-}) {
+}): string {
   const text = (document.text || document.description || "")
     .replace(/\s+/g, " ")
     .trim();

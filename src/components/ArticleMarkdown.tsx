@@ -11,7 +11,10 @@ import CopyButton from "./CopyButton";
 
 const InsideLink = createContext(false);
 
-function LinkedImage({ alt = "", ...props }: ComponentPropsWithoutRef<"img">) {
+function LinkedImage({
+  alt = "",
+  ...props
+}: ComponentPropsWithoutRef<"img">): React.JSX.Element {
   const insideLink = useContext(InsideLink);
   const image = <img {...props} alt={alt} />;
 
@@ -44,7 +47,7 @@ function textContent(children: ReactNode): string {
     .join("");
 }
 
-function CodeBlock(props: ComponentPropsWithoutRef<"pre">) {
+function CodeBlock(props: ComponentPropsWithoutRef<"pre">): React.JSX.Element {
   const text = textContent(props.children);
 
   return (
@@ -63,7 +66,9 @@ function CodeBlock(props: ComponentPropsWithoutRef<"pre">) {
 export default function ArticleMarkdown({
   children,
   linkImages = false,
-}: Pick<MarkdownProps, "children"> & { linkImages?: boolean }) {
+}: Pick<MarkdownProps, "children"> & {
+  linkImages?: boolean;
+}): React.JSX.Element {
   return (
     <Markdown
       components={{

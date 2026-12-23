@@ -25,7 +25,7 @@ export const Route = createFileRoute("/tools/qr-code")({
 
 type QrMode = "text" | "wifi";
 
-function QrCodeTool() {
+function QrCodeTool(): React.JSX.Element {
   const [mode, setMode] = useState<QrMode>("text");
   const [ssid, setSsid] = useState("");
   const [password, setPassword] = useState("");
@@ -37,11 +37,11 @@ function QrCodeTool() {
   const error = result.status === "error" ? result.message : "";
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  function resetOutput() {
+  function resetOutput(): void {
     setResult({ status: "idle" });
   }
 
-  function generate() {
+  function generate(): void {
     const payload =
       mode === "wifi"
         ? wifiPayload({ ssid, password, security, hidden })

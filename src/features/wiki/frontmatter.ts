@@ -7,7 +7,7 @@ export function parseWikiFrontmatter({
   source: string;
   path: string;
 }): { title: string; date: string } {
-  const invalid = () => new Error(`Invalid wiki frontmatter: ${path}`);
+  const invalid = (): Error => new Error(`Invalid wiki frontmatter: ${path}`);
   let fields: unknown;
 
   try {

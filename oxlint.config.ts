@@ -7,6 +7,10 @@ export default defineConfig({
   },
   rules: {
     curly: ["error", "all"],
+    "typescript/explicit-function-return-type": [
+      "error",
+      { allowExpressions: true },
+    ],
     "react/rules-of-hooks": "error",
     "react/no-danger": "error",
     "react/react-in-jsx-scope": "off",

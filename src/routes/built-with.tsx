@@ -12,7 +12,7 @@ export const Route = createFileRoute("/built-with")({
   component: BuiltWith,
 });
 
-function BuiltWith() {
+function BuiltWith(): React.JSX.Element {
   return (
     <Page title={title}>
       <div className={readingColumnClass}>

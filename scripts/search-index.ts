@@ -9,7 +9,9 @@ import { markdownText } from "../src/features/wiki/markdown-text.ts";
 
 export { markdownText } from "../src/features/wiki/markdown-text.ts";
 
-export function validateDocuments(documents: SearchDocument[]) {
+export function validateDocuments(
+  documents: SearchDocument[],
+): SearchDocument[] {
   const urls = new Set<string>();
   for (const document of documents) {
     if (
@@ -25,7 +27,7 @@ export function validateDocuments(documents: SearchDocument[]) {
   return documents.sort((a, b) => a.url.localeCompare(b.url));
 }
 
-export async function buildSearchIndex() {
+export async function buildSearchIndex(): Promise<SearchDocument[]> {
   const documents: SearchDocument[] = Object.values(tools).map((tool) => ({
     id: tool.to,
     url: tool.to,
@@ -95,10 +97,10 @@ export function searchIndexPlugin(): Plugin {
   let building = false;
   return {
     name: "site-search-index",
-    configResolved(config) {
+    configResolved(config): void {
       building = config.command === "build";
     },
-    async buildStart() {
+    async buildStart(): Promise<void> {
       if (building) {
         this.emitFile({
           type: "asset",
@@ -107,7 +109,7 @@ export function searchIndexPlugin(): Plugin {
         });
       }
     },
-    configureServer(server) {
+    configureServer(server): void {
       server.middlewares.use(
         "/search-index.json",
         async (_request, response, next) => {

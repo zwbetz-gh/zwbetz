@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-function useCanScroll() {
+function useCanScroll(): boolean {
   const [canScroll, setCanScroll] = useState(false);
 
   useEffect(() => {
-    const update = () => {
+    const update = (): void => {
       const root = document.documentElement;
       setCanScroll(root.scrollHeight > root.clientHeight);
     };
@@ -24,7 +24,7 @@ function useCanScroll() {
   return canScroll;
 }
 
-export default function Footer() {
+export default function Footer(): React.JSX.Element {
   const canScroll = useCanScroll();
 
   return (

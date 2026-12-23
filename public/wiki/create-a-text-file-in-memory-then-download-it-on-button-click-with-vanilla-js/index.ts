@@ -9,7 +9,7 @@ const download = (
   filename: string,
   contents: string,
   mimeType = "text/plain",
-) => {
+): void => {
   const blob = new Blob([contents], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -20,7 +20,7 @@ const download = (
   URL.revokeObjectURL(url);
 };
 
-const setupDemo = () => {
+const setupDemo = (): void => {
   const form = document.createElement("form") as HTMLFormElement;
   form.style.fontSize = "1rem";
 
@@ -52,7 +52,7 @@ const setupDemo = () => {
     "Line 3.",
   ].join("\n");
 
-  const handleClick = () => {
+  const handleClick = (): void => {
     const filename = filenameInput.value;
     const contents = contentsInput.value;
     download(filename, contents);

@@ -39,7 +39,7 @@ function resolveTheme(mode: ThemeMode): ResolvedTheme {
   return prefersDark ? "dark" : "light";
 }
 
-function applyThemeMode(mode: ThemeMode) {
+function applyThemeMode(mode: ThemeMode): void {
   const resolved = resolveTheme(mode);
 
   document.documentElement.classList.remove("light", "dark");
@@ -54,7 +54,7 @@ function applyThemeMode(mode: ThemeMode) {
   document.documentElement.style.colorScheme = resolved;
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle(): React.JSX.Element {
   const [mode, setMode] = useState<ThemeMode>("auto");
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export default function ThemeToggle() {
     }
 
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => applyThemeMode("auto");
+    const onChange = (): void => applyThemeMode("auto");
 
     media.addEventListener("change", onChange);
     return () => {
@@ -77,7 +77,7 @@ export default function ThemeToggle() {
     };
   }, [mode]);
 
-  function changeMode(nextMode: ThemeMode) {
+  function changeMode(nextMode: ThemeMode): void {
     setMode(nextMode);
     applyThemeMode(nextMode);
     try {

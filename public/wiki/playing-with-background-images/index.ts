@@ -1,4 +1,4 @@
-const createDiv = (className: string) => {
+const createDiv = (className: string): HTMLDivElement => {
   const div = document.createElement("div");
   div.className = className;
   div.textContent = className;

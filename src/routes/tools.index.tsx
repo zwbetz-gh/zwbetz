@@ -17,7 +17,7 @@ export const Route = createFileRoute("/tools/")({
   component: Tools,
 });
 
-function Tools() {
+function Tools(): React.JSX.Element {
   const tools = Object.values(toolCatalog).sort((a, b) =>
     a.title.localeCompare(b.title),
   );

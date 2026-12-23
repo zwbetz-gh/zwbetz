@@ -11,7 +11,7 @@ const warnOnly = process.env.CONSOLA_LEVEL === "1";
 const nitroConfig = {
   logLevel: warnOnly ? 1 : undefined,
   hooks: {
-    "build:config"(_nitro, { rolldown }) {
+    "build:config"(_nitro, { rolldown }): void {
       const codeSplitting = rolldown?.output?.codeSplitting;
       if (!codeSplitting || typeof codeSplitting !== "object") {
         return;
@@ -25,7 +25,7 @@ const nitroConfig = {
     },
   },
   rolldownConfig: {
-    onLog(level, log, defaultHandler) {
+    onLog(level, log, defaultHandler): void {
       // Ignore warnings like these:
 
       // [MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/.pnpm/@tanstack+react-router@1.170.46_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/@tanstack/react-router/dist/esm/index.js" may not be preserved when bundling.

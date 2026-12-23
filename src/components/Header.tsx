@@ -6,11 +6,11 @@ import ThemeToggle from "./ThemeToggle";
 const navClass =
   "inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-lg border border-transparent px-3 py-1.5 text-sm font-semibold text-[#faf7ef] no-underline hover:bg-accent hover:text-ink active:bg-accent active:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent [&[aria-current=page]]:border-ink [&[aria-current=page]]:bg-accent [&[aria-current=page]]:text-ink";
 
-export default function Header() {
+export default function Header(): React.JSX.Element {
   const menuRef = useRef<HTMLDetailsElement>(null);
   const toggleRef = useRef<HTMLElement>(null);
 
-  function closeMenu(event: MouseEvent<HTMLAnchorElement>) {
+  function closeMenu(event: MouseEvent<HTMLAnchorElement>): void {
     if (
       event.defaultPrevented ||
       event.button !== 0 ||

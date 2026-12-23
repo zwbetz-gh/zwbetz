@@ -12,7 +12,7 @@ export const Route = createFileRoute("/projects")({
   component: Projects,
 });
 
-function Projects() {
+function Projects(): React.JSX.Element {
   return (
     <Page title={title}>
       <div className={readingColumnClass}>

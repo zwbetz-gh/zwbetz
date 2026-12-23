@@ -10,7 +10,7 @@ export default function Page({
   children: ReactNode;
   title?: string;
   ancestors?: BreadcrumbAncestor[];
-}) {
+}): React.JSX.Element {
   return (
     <main className="w-full px-4 pt-4 pb-6 sm:px-6 sm:pb-8 lg:px-8">
       {title && ancestors.length > 0 && (
