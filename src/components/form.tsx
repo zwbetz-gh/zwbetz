@@ -113,7 +113,7 @@ function ColorField({ label, help }: FieldLabel): React.JSX.Element {
       <div className="flex items-center gap-3">
         <input
           {...control}
-          className={`${fieldClass} h-11 cursor-pointer p-1!`}
+          className={`${fieldClass} h-11 w-14! shrink-0 cursor-pointer p-1!`}
           type="color"
           value={value}
           onChange={(event) => field.handleChange(event.target.value)}
