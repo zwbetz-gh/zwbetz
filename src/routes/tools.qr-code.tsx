@@ -1,18 +1,19 @@
+import { useSelector } from "@tanstack/react-form";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { encode } from "uqr";
+import { useAppForm } from "#/components/form";
 import Page from "#/components/Page";
-import {
-  buttonClass,
-  fieldClass,
-  panelClass,
-  secondaryButtonClass,
-} from "#/components/ui";
+import { buttonClass, panelClass, secondaryButtonClass } from "#/components/ui";
 import { tools } from "#/features/tools/catalog";
-import { contactPayload, emptyContact } from "#/features/tools/qr-code/contact";
-import { emailPayload, emptyEmail } from "#/features/tools/qr-code/email";
-import { linkPayload } from "#/features/tools/qr-code/link";
-import { type WifiSecurity, wifiPayload } from "#/features/tools/qr-code/wifi";
+import {
+  prepareQrPayload,
+  qrDefaults,
+  type QrFormValues,
+  type QrMode,
+  validateQrForm,
+} from "#/features/tools/qr-code/form";
+import type { WifiSecurity } from "#/features/tools/qr-code/wifi";
 import type { ToolResult } from "#/features/tools/result";
 import { pageHead } from "#/site/page-metadata";
 
@@ -25,8 +26,6 @@ export const Route = createFileRoute("/tools/qr-code")({
   head: () => pageHead({ title, description }),
   component: QrCodeTool,
 });
-
-type QrMode = "link" | "text" | "wifi" | "contact" | "email";
 
 const qrModes = [
   { value: "link", label: "Link" },
@@ -59,160 +58,53 @@ const contactFields = [
   },
 ] as const;
 
+const securityOptions = [
+  { value: "WPA", label: "WPA / WPA2 personal" },
+  { value: "WEP", label: "WEP" },
+  { value: "nopass", label: "Open (no password)" },
+] as const satisfies readonly { value: WifiSecurity; label: string }[];
+
 function QrCodeTool(): React.JSX.Element {
-  const [mode, setMode] = useState<QrMode>("link");
-  const [ssid, setSsid] = useState("");
-  const [password, setPassword] = useState("");
-  const [security, setSecurity] = useState<WifiSecurity>("WPA");
-  const [hidden, setHidden] = useState(false);
-  const [input, setInput] = useState("");
-  const [link, setLink] = useState("");
-  const [contact, setContact] = useState(emptyContact);
-  const [email, setEmail] = useState(emptyEmail);
   const [result, setResult] = useState<ToolResult>({ status: "idle" });
-  const [invalidField, setInvalidField] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
   const image = result.status === "success" ? result.output : "";
   const error = result.status === "error" ? result.message : "";
-  const inputRef = useRef<HTMLTextAreaElement>(null);
-  const linkRef = useRef<HTMLInputElement>(null);
-  const contactNameRef = useRef<HTMLInputElement>(null);
-  const recipientRef = useRef<HTMLInputElement>(null);
 
-  function resetOutput(): void {
-    setResult({ status: "idle" });
-    setInvalidField("");
-  }
-
-  function fieldProps({ name, help }: { name: string; help?: string }): {
-    name: string;
-    "aria-invalid"?: boolean;
-    "aria-describedby"?: string;
-  } {
-    const invalid = invalidField === name;
-
-    return {
-      name,
-      "aria-invalid": invalid || undefined,
-      "aria-describedby":
-        [help, invalid ? "qr-error" : undefined].filter(Boolean).join(" ") ||
-        undefined,
-    };
-  }
-
-  function generate(form: HTMLFormElement): void {
-    function fieldError({
-      name,
-      message,
-    }: {
-      name: string;
-      message: string;
-    }): void {
-      setInvalidField(name);
-      setResult({ status: "error", message });
-
-      const field = form.elements.namedItem(name);
+  const form = useAppForm({
+    defaultValues: qrDefaults,
+    validators: { onSubmit: validateQrForm },
+    listeners: {
+      onChange: ({ formApi }) => {
+        setResult({ status: "idle" });
+        formApi.setErrorMap({ onSubmit: { fields: {} } });
+      },
+    },
+    onSubmit: ({ value }) => generate(value),
+    onSubmitInvalid: ({ formApi }) => {
+      const [name] = Object.keys(formApi.getAllErrors().fields);
+      const field = name && formRef.current?.elements.namedItem(name);
 
       if (field instanceof HTMLElement) {
         field.focus();
       }
-    }
+    },
+  });
+  const mode = useSelector(form.store, (state) => state.values.mode);
+  const security = useSelector(
+    form.store,
+    (state) => state.values.wifi.security,
+  );
 
-    setInvalidField("");
-
+  function generate(values: QrFormValues): void {
     try {
-      let payload: string;
+      const prepared = prepareQrPayload(values);
 
-      switch (mode) {
-        case "wifi":
-          if (!ssid.trim()) {
-            return fieldError({
-              name: "ssid",
-              message: "Enter a network name.",
-            });
-          }
-
-          if (security !== "nopass" && !password) {
-            return fieldError({
-              name: "password",
-              message: "Enter a network password or choose an open network.",
-            });
-          }
-
-          payload = wifiPayload({ ssid, password, security, hidden });
-          break;
-        case "link": {
-          const url = linkPayload(link);
-
-          if (url === null) {
-            return fieldError({
-              name: "link",
-              message: "Enter a valid website URL.",
-            });
-          }
-
-          payload = url;
-          break;
-        }
-        case "contact": {
-          if (!contact.firstName.trim() && !contact.lastName.trim()) {
-            return fieldError({
-              name: "contact-firstName",
-              message: "Enter a first or last name.",
-            });
-          }
-
-          const contactEmail = form.elements.namedItem("contact-email");
-
-          if (
-            contactEmail instanceof HTMLInputElement &&
-            !contactEmail.validity.valid
-          ) {
-            return fieldError({
-              name: "contact-email",
-              message: "Enter a valid email address.",
-            });
-          }
-
-          payload = contactPayload(contact);
-          break;
-        }
-        case "email": {
-          const recipient = form.elements.namedItem("recipient");
-
-          if (
-            recipient instanceof HTMLInputElement &&
-            !recipient.validity.valid
-          ) {
-            return fieldError({
-              name: "recipient",
-              message: "Enter a valid recipient email address.",
-            });
-          }
-
-          payload = emailPayload(email);
-          break;
-        }
-        case "text":
-          if (!input.trim()) {
-            return fieldError({
-              name: "text",
-              message: "Enter some text to generate a QR code.",
-            });
-          }
-
-          payload = input;
-          break;
-      }
-
-      if (new TextEncoder().encode(payload).length > 2000) {
-        setResult({
-          status: "error",
-          message:
-            "This content is too long. Use 2,000 UTF-8 bytes or fewer; emoji and some characters use more than one byte.",
-        });
+      if (prepared.status === "error") {
+        setResult(prepared);
         return;
       }
 
+      const payload = prepared.output;
       const { data, size } = encode(payload, { ecc: "M", border: 4 });
       const scale = 8;
       const canvas = document.createElement("canvas");
@@ -257,229 +149,134 @@ function QrCodeTool(): React.JSX.Element {
 
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
         <form
+          ref={formRef}
           className={`${panelClass} grid gap-4`}
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            generate(event.currentTarget);
+            void form.handleSubmit();
           }}
         >
-          <fieldset className="min-w-0">
-            <legend className="mb-2 font-semibold">QR code type</legend>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {qrModes.map(({ value, label }) => (
-                <label
-                  key={value}
-                  className="flex cursor-pointer items-center gap-2 pointer-coarse:min-h-11"
-                >
-                  <input
-                    className="form-radio focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
-                    type="radio"
-                    name="qr-type"
-                    value={value}
-                    checked={mode === value}
-                    onChange={() => {
-                      setMode(value);
-                      resetOutput();
-                    }}
-                  />
-                  {label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <form.AppField name="mode">
+            {(field) => (
+              <field.RadioGroup label="QR code type" options={qrModes} />
+            )}
+          </form.AppField>
 
           {mode === "wifi" ? (
             <>
-              <label className="grid gap-2 font-semibold">
-                Network name (SSID)
-                <input
-                  {...fieldProps({ name: "ssid" })}
-                  className={`form-input ${fieldClass}`}
-                  value={ssid}
-                  required
-                  placeholder="Guest Wi-Fi"
-                  autoComplete="off"
-                  onChange={(event) => {
-                    setSsid(event.target.value);
-                    resetOutput();
-                  }}
-                />
-              </label>
-
-              <label className="grid gap-2 font-semibold">
-                Security
-                <select
-                  className={`form-select ${fieldClass}`}
-                  value={security}
-                  onChange={(event) => {
-                    const nextSecurity = event.target.value;
-
-                    if (
-                      nextSecurity === "WPA" ||
-                      nextSecurity === "WEP" ||
-                      nextSecurity === "nopass"
-                    ) {
-                      setSecurity(nextSecurity);
-                      resetOutput();
-                    }
-                  }}
-                >
-                  <option value="WPA">WPA / WPA2 personal</option>
-                  <option value="WEP">WEP</option>
-                  <option value="nopass">Open (no password)</option>
-                </select>
-              </label>
-
-              {security !== "nopass" && (
-                <label className="grid gap-2 font-semibold">
-                  Password
-                  <input
-                    {...fieldProps({ name: "password" })}
-                    type="password"
-                    className={`form-input ${fieldClass}`}
-                    value={password}
-                    required
-                    placeholder="Enter network password"
+              <form.AppField name="wifi.ssid">
+                {(field) => (
+                  <field.TextField
+                    label="Network name (SSID)"
+                    placeholder="Guest Wi-Fi"
                     autoComplete="off"
-                    onChange={(event) => {
-                      setPassword(event.target.value);
-                      resetOutput();
-                    }}
+                    required
                   />
-                </label>
+                )}
+              </form.AppField>
+              <form.AppField name="wifi.security">
+                {(field) => (
+                  <field.SelectField
+                    label="Security"
+                    options={securityOptions}
+                  />
+                )}
+              </form.AppField>
+              {security !== "nopass" && (
+                <form.AppField name="wifi.password">
+                  {(field) => (
+                    <field.TextField
+                      label="Password"
+                      type="password"
+                      placeholder="Enter network password"
+                      autoComplete="off"
+                      required
+                    />
+                  )}
+                </form.AppField>
               )}
-
-              <label className="flex items-center gap-3">
-                <input
-                  className="form-checkbox focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
-                  type="checkbox"
-                  checked={hidden}
-                  onChange={(event) => {
-                    setHidden(event.target.checked);
-                    resetOutput();
-                  }}
-                />
-                Hidden network
-              </label>
-
+              <form.AppField name="wifi.hidden">
+                {(field) => <field.CheckboxField label="Hidden network" />}
+              </form.AppField>
               <p className="text-sm text-muted">
                 Anyone with this QR code can join your network. Wi-Fi details
                 stay in your browser.
               </p>
             </>
           ) : mode === "link" ? (
-            <>
-              <label className="font-semibold" htmlFor="qr-link">
-                URL
-              </label>
-              <input
-                {...fieldProps({ name: "link", help: "qr-help" })}
-                id="qr-link"
-                className={`form-input ${fieldClass} font-mono text-base`}
-                ref={linkRef}
-                inputMode="url"
-                autoComplete="url"
-                autoCapitalize="none"
-                spellCheck={false}
-                value={link}
-                required
-                placeholder="https://example.com"
-                onChange={(event) => {
-                  resetOutput();
-                  setLink(event.target.value);
-                }}
-              />
-              <small id="qr-help" className="text-muted">
-                HTTPS is added automatically if you omit the protocol.
-              </small>
-            </>
+            <form.AppField name="link">
+              {(field) => (
+                <field.TextField
+                  label="URL"
+                  className="font-mono text-base"
+                  inputMode="url"
+                  autoComplete="url"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  required
+                  placeholder="https://example.com"
+                  help="HTTPS is added automatically if you omit the protocol."
+                />
+              )}
+            </form.AppField>
           ) : mode === "contact" ? (
             <>
               {contactFields.map(({ name, label, type, placeholder }) => (
-                <label key={name} className="grid gap-2 font-semibold">
-                  {label}
-                  <input
-                    {...fieldProps({ name: `contact-${name}` })}
-                    className={`form-input ${fieldClass}`}
-                    ref={name === "firstName" ? contactNameRef : undefined}
-                    type={type}
-                    placeholder={placeholder}
-                    value={contact[name]}
-                    onChange={(event) => {
-                      setContact({ ...contact, [name]: event.target.value });
-                      resetOutput();
-                    }}
-                  />
-                </label>
+                <form.AppField key={name} name={`contact.${name}`}>
+                  {(field) => (
+                    <field.TextField
+                      label={label}
+                      type={type}
+                      placeholder={placeholder}
+                    />
+                  )}
+                </form.AppField>
               ))}
             </>
           ) : mode === "email" ? (
             <>
-              <label className="grid gap-2 font-semibold">
-                Recipient
-                <input
-                  {...fieldProps({ name: "recipient" })}
-                  className={`form-input ${fieldClass}`}
-                  ref={recipientRef}
-                  type="email"
-                  required
-                  value={email.to}
-                  placeholder="name@example.com"
-                  onChange={(event) => {
-                    setEmail({ ...email, to: event.target.value });
-                    resetOutput();
-                  }}
-                />
-              </label>
-              <label className="grid gap-2 font-semibold">
-                Subject (optional)
-                <input
-                  className={`form-input ${fieldClass}`}
-                  value={email.subject}
-                  placeholder="Hello!"
-                  onChange={(event) => {
-                    setEmail({ ...email, subject: event.target.value });
-                    resetOutput();
-                  }}
-                />
-              </label>
-              <label className="grid gap-2 font-semibold">
-                Message (optional)
-                <textarea
-                  className={`form-textarea ${fieldClass} min-h-28 resize-y font-normal`}
-                  value={email.body}
-                  placeholder="I'd love to get in touch."
-                  onChange={(event) => {
-                    setEmail({ ...email, body: event.target.value });
-                    resetOutput();
-                  }}
-                />
-              </label>
+              <form.AppField name="email.to">
+                {(field) => (
+                  <field.TextField
+                    label="Recipient"
+                    type="email"
+                    required
+                    placeholder="name@example.com"
+                  />
+                )}
+              </form.AppField>
+              <form.AppField name="email.subject">
+                {(field) => (
+                  <field.TextField
+                    label="Subject (optional)"
+                    placeholder="Hello!"
+                  />
+                )}
+              </form.AppField>
+              <form.AppField name="email.body">
+                {(field) => (
+                  <field.TextareaField
+                    label="Message (optional)"
+                    className="min-h-28 resize-y font-normal"
+                    placeholder="I'd love to get in touch."
+                  />
+                )}
+              </form.AppField>
             </>
           ) : (
-            <>
-              <label className="font-semibold" htmlFor="qr-input">
-                Text
-              </label>
-              <textarea
-                {...fieldProps({ name: "text", help: "qr-help" })}
-                id="qr-input"
-                className={`form-textarea ${fieldClass} min-h-28 resize-y font-mono text-base`}
-                ref={inputRef}
-                value={input}
-                required
-                placeholder="The quick brown fox jumps over the lazy dog"
-                spellCheck={false}
-                onChange={(event) => {
-                  resetOutput();
-                  setInput(event.target.value);
-                }}
-              />
-              <small id="qr-help" className="text-muted">
-                Up to 2,000 UTF-8 bytes. Spaces and line breaks are preserved.
-              </small>
-            </>
+            <form.AppField name="text">
+              {(field) => (
+                <field.TextareaField
+                  label="Text"
+                  className="min-h-28 resize-y font-mono text-base"
+                  required
+                  placeholder="The quick brown fox jumps over the lazy dog"
+                  spellCheck={false}
+                  help="Up to 2,000 UTF-8 bytes. Spaces and line breaks are preserved."
+                />
+              )}
+            </form.AppField>
           )}
 
           <div className="flex flex-wrap gap-3">
@@ -491,28 +288,31 @@ function QrCodeTool(): React.JSX.Element {
               className={secondaryButtonClass}
               type="button"
               onClick={() => {
-                resetOutput();
-                setInput("");
-                setLink("");
-                setContact(emptyContact);
-                setEmail(emptyEmail);
-                setSsid("");
-                setPassword("");
-                setSecurity("WPA");
-                setHidden(false);
-                inputRef.current?.focus();
-                linkRef.current?.focus();
-                contactNameRef.current?.focus();
-                recipientRef.current?.focus();
+                form.reset(
+                  { ...qrDefaults, mode },
+                  { keepDefaultValues: true },
+                );
+                setResult({ status: "idle" });
+                formRef.current
+                  ?.querySelector<HTMLElement>(
+                    'input:not([type="radio"]), textarea',
+                  )
+                  ?.focus();
               }}
             >
               Clear
             </button>
           </div>
 
-          <p id="qr-error" role="alert" className="text-danger empty:hidden">
-            {error}
-          </p>
+          <form.Subscribe selector={(state) => state.errors}>
+            {(errors) => (
+              <p role="alert" className="text-danger empty:hidden">
+                {errors
+                  .filter((message) => typeof message === "string")
+                  .join(" ") || error}
+              </p>
+            )}
+          </form.Subscribe>
         </form>
 
         <section
