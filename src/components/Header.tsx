@@ -63,10 +63,10 @@ export default function Header(): React.JSX.Element {
           </nav>
           <div className="flex flex-wrap items-center gap-2 max-md:border-t max-md:border-dashed max-md:border-accent/30 max-md:pt-3 md:flex-nowrap">
             <ThemeToggle />
-            <SiteSearch />
           </div>
         </div>
       </details>
+      <SiteSearch />
     </header>
   );
 }

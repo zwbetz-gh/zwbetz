@@ -1,6 +1,5 @@
 import { Link, useRouter } from "@tanstack/react-router";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import {
   type SearchDocument,
   searchDocuments,
@@ -8,13 +7,21 @@ import {
 } from "#/features/search/search";
 import {
   fieldClass,
-  readingColumnClass,
   secondaryButtonClass,
   listingClass,
   listingRowClass,
   listingTitleClass,
   listingDescriptionClass,
 } from "./ui";
+
+const searchIds = {
+  dialog: "site-search",
+  title: "site-search-title",
+  query: "site-search-query",
+  results: "site-search-results",
+  status: "site-search-status",
+  resultPrefix: "site-search-result-",
+};
 
 let indexRequest: Promise<SearchDocument[]> | undefined;
 
@@ -33,8 +40,32 @@ function loadIndex(): Promise<SearchDocument[]> {
   return indexRequest;
 }
 
+function HighlightedText({
+  text,
+  pattern,
+}: {
+  text: string;
+  pattern: RegExp | null;
+}): React.ReactNode {
+  if (!pattern) {
+    return text;
+  }
+
+  return text.split(pattern).map((part, index) =>
+    index % 2 ? (
+      <mark key={index} className="rounded-sm bg-accent/45 text-inherit">
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
+}
+
 export default function SiteSearch(): React.JSX.Element {
   const router = useRouter();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -89,6 +120,7 @@ export default function SiteSearch(): React.JSX.Element {
   useEffect(() => {
     if (!open) {
       setQuery("");
+      setActiveIndex(0);
       return;
     }
 
@@ -136,7 +168,28 @@ export default function SiteSearch(): React.JSX.Element {
 
   const results = searchDocuments({ documents, query });
   const searching = Boolean(query.trim());
-  const visible = results.slice(0, 20);
+  const visible = status === "ready" ? results.slice(0, 20) : [];
+  const selectedIndex = Math.min(activeIndex, visible.length - 1);
+  const selectedId = visible.length
+    ? `${searchIds.resultPrefix}${selectedIndex}`
+    : undefined;
+  const terms = query
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+  const pattern = terms.length
+    ? new RegExp(
+        `(${terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+        "gi",
+      )
+    : null;
+
+  useEffect(() => {
+    if (open && selectedId) {
+      document.getElementById(selectedId)?.scrollIntoView({ block: "nearest" });
+    }
+  }, [open, selectedId]);
 
   return (
     <>
@@ -144,161 +197,218 @@ export default function SiteSearch(): React.JSX.Element {
         ref={triggerRef}
         type="button"
         aria-haspopup="dialog"
-        aria-controls="site-search"
+        aria-controls={searchIds.dialog}
         aria-expanded={open}
         aria-keyshortcuts="Meta+K Control+K"
         onClick={showSearch}
-        className="inline-flex min-h-9 pointer-coarse:min-h-11 shrink-0 items-center gap-2 rounded-lg border border-accent px-3 py-1.5 text-sm font-semibold text-[#faf7ef] hover:bg-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="inline-flex cursor-pointer min-h-9 pointer-coarse:min-h-11 shrink-0 items-center gap-2 rounded-lg border border-accent px-3 py-1.5 text-sm font-semibold text-[#faf7ef] hover:bg-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         Search
         {shortcut && (
           <kbd className="hidden text-xs font-normal lg:inline">{shortcut}</kbd>
         )}
       </button>
-      {open &&
-        createPortal(
-          <dialog
-            ref={dialogRef}
-            id="site-search"
-            aria-labelledby="site-search-title"
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
+      {open && (
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Native modal handles backdrop dismissal and keyboard focus.
+        <dialog
+          ref={dialogRef}
+          id={searchIds.dialog}
+          aria-labelledby={searchIds.title}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setOpen(false);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing) {
+              return;
+            }
+            if (event.key === "Escape") {
+              event.preventDefault();
+              setOpen(false);
+            }
+            if (event.key === "Tab") {
+              const controls =
+                event.currentTarget.querySelectorAll<HTMLElement>(
+                  "button:not([disabled]), input:not([disabled]), a[href]:not([tabindex='-1'])",
+                );
+              const first = controls[0];
+              const last = controls[controls.length - 1];
+              if (event.shiftKey && document.activeElement === first) {
                 event.preventDefault();
-                setOpen(false);
+                last?.focus();
+              } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first?.focus();
               }
-              if (event.key === "Tab") {
-                const controls =
-                  event.currentTarget.querySelectorAll<HTMLElement>(
-                    "button:not([disabled]), input:not([disabled]), a[href]",
-                  );
-                const first = controls[0];
-                const last = controls[controls.length - 1];
-                if (event.shiftKey && document.activeElement === first) {
-                  event.preventDefault();
-                  last?.focus();
-                } else if (!event.shiftKey && document.activeElement === last) {
-                  event.preventDefault();
-                  first?.focus();
+            }
+          }}
+          onCancel={() => setOpen(false)}
+          onClose={() => {
+            if (!dialogRef.current?.open) {
+              setOpen(false);
+            }
+          }}
+          className="fixed inset-x-0 top-[10dvh] bottom-auto mx-auto my-0 h-fit flex-col open:flex max-h-[min(70dvh,calc(100dvh-2rem))] w-[calc(100%_-_2rem)] max-w-[640px] overflow-hidden rounded-xl border border-line bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/55"
+        >
+          <div className="flex shrink-0 items-center gap-3 border-b border-line p-4">
+            <h2 id={searchIds.title} className="sr-only">
+              Search the site
+            </h2>
+            <label htmlFor={searchIds.query} className="sr-only">
+              Search wikis, tools, and pages
+            </label>
+            <input
+              ref={inputRef}
+              id={searchIds.query}
+              type="search"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={visible.length > 0}
+              aria-controls={searchIds.results}
+              aria-activedescendant={selectedId}
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="Search the site…"
+              className={`form-input ${fieldClass} flex-1 text-base`}
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setActiveIndex(0);
+                if (resultsRef.current) {
+                  resultsRef.current.scrollTop = 0;
                 }
-              }
-            }}
-            onCancel={() => setOpen(false)}
-            onClose={() => {
-              if (!dialogRef.current?.open) {
-                setOpen(false);
-              }
-            }}
-            className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-background p-0 text-foreground"
+              }}
+              onKeyDown={(event) => {
+                if (event.nativeEvent.isComposing || !visible.length) {
+                  return;
+                }
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                  event.preventDefault();
+                  const direction = event.key === "ArrowDown" ? 1 : -1;
+                  setActiveIndex(
+                    (selectedIndex + direction + visible.length) %
+                      visible.length,
+                  );
+                } else if (event.key === "Enter") {
+                  event.preventDefault();
+                  void router.navigate({ to: visible[selectedIndex].url });
+                  setOpen(false);
+                }
+              }}
+              aria-describedby={searchIds.status}
+            />
+            <button
+              type="button"
+              className={secondaryButtonClass}
+              onClick={() => setOpen(false)}
+            >
+              Close
+            </button>
+          </div>
+          <div
+            ref={resultsRef}
+            className="min-h-0 overflow-y-auto overscroll-contain p-4"
           >
-            <div className="sticky top-0 z-10 border-b border-line bg-background p-5">
-              <div className={readingColumnClass}>
-                <div className="mb-4 flex items-center justify-between gap-3">
-                  <h2 id="site-search-title" className="text-xl font-bold">
-                    Search the site
-                  </h2>
-                  <button
-                    type="button"
-                    className={secondaryButtonClass}
-                    onClick={() => setOpen(false)}
-                  >
-                    Close
-                  </button>
-                </div>
-                <label htmlFor="site-search-query" className="sr-only">
-                  Search wikis, tools, and pages
-                </label>
-                <input
-                  ref={inputRef}
-                  id="site-search-query"
-                  type="search"
-                  autoComplete="off"
-                  spellCheck={false}
-                  placeholder="Search the site…"
-                  className={`form-input ${fieldClass} w-full`}
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  aria-describedby="site-search-status"
-                />
-              </div>
-            </div>
-            <div className="p-5">
-              <div className={readingColumnClass}>
-                <p
-                  id="site-search-status"
-                  role="status"
-                  className="mb-3 text-sm text-muted empty:hidden"
+            <p
+              id={searchIds.status}
+              role="status"
+              className="mb-3 text-sm text-muted empty:hidden"
+            >
+              {status === "loading"
+                ? "Loading search…"
+                : status === "error"
+                  ? "Search couldn’t load. Please try again."
+                  : searching
+                    ? `${results.length} ${results.length === 1 ? "result" : "results"}${results.length > 20 ? ", showing the first 20" : ""}.`
+                    : "Search wikis, tools, and pages."}
+            </p>
+            {status === "error" && (
+              <button
+                type="button"
+                className={secondaryButtonClass}
+                onClick={() => setAttempt((value) => value + 1)}
+              >
+                Try again
+              </button>
+            )}
+            {status === "ready" && searching && !results.length && (
+              <p>
+                Try fewer words or a different spelling. You can also browse{" "}
+                <Link to="/wiki" onClick={() => setOpen(false)}>
+                  the wiki
+                </Link>{" "}
+                or{" "}
+                <Link to="/tools" onClick={() => setOpen(false)}>
+                  tools
+                </Link>
+                .
+              </p>
+            )}
+            <div
+              id={searchIds.results}
+              role="listbox"
+              aria-label="Search results"
+              className={listingClass}
+              hidden={!visible.length}
+            >
+              {visible.map((document, index) => (
+                <Link
+                  key={document.id}
+                  to={document.url}
+                  id={`${searchIds.resultPrefix}${index}`}
+                  role="option"
+                  aria-selected={index === selectedIndex}
+                  tabIndex={-1}
+                  onMouseMove={() => setActiveIndex(index)}
+                  onClick={(event) => {
+                    if (
+                      !event.defaultPrevented &&
+                      event.button === 0 &&
+                      !event.metaKey &&
+                      !event.ctrlKey &&
+                      !event.shiftKey &&
+                      !event.altKey
+                    ) {
+                      setOpen(false);
+                    }
+                  }}
+                  className={`block ${listingRowClass} aria-selected:bg-surface aria-selected:ring-1 aria-selected:ring-inset aria-selected:ring-link`}
                 >
-                  {status === "loading"
-                    ? "Loading search…"
-                    : status === "error"
-                      ? "Search couldn’t load. Please try again."
-                      : searching
-                        ? `${results.length} ${results.length === 1 ? "result" : "results"}${results.length > 20 ? "; showing the first 20" : ""}.`
-                        : ""}
-                </p>
-                {status === "error" && (
-                  <button
-                    type="button"
-                    className={secondaryButtonClass}
-                    onClick={() => setAttempt((value) => value + 1)}
-                  >
-                    Try again
-                  </button>
-                )}
-                {status === "ready" && searching && !results.length && (
-                  <p>
-                    Try fewer words or a different spelling. You can also browse{" "}
-                    <Link to="/wiki" onClick={() => setOpen(false)}>
-                      the wiki
-                    </Link>{" "}
-                    or{" "}
-                    <Link to="/tools" onClick={() => setOpen(false)}>
-                      tools
-                    </Link>
-                    .
+                  <div className="flex items-start justify-between gap-3">
+                    <span className={listingTitleClass}>
+                      <HighlightedText
+                        text={document.title}
+                        pattern={pattern}
+                      />
+                    </span>
+                    <span className="shrink-0 rounded border border-line px-2 py-0.5 text-xs capitalize text-muted">
+                      {document.kind}
+                    </span>
+                  </div>
+                  <p className={listingDescriptionClass}>
+                    <HighlightedText
+                      text={searchExcerpt({ document, query })}
+                      pattern={pattern}
+                    />
                   </p>
-                )}
-                {status === "ready" && visible.length > 0 && (
-                  <ul className={listingClass}>
-                    {visible.map((document) => (
-                      <li key={document.id}>
-                        <Link
-                          to={document.url}
-                          onClick={(event) => {
-                            if (
-                              !event.defaultPrevented &&
-                              event.button === 0 &&
-                              !event.metaKey &&
-                              !event.ctrlKey &&
-                              !event.shiftKey &&
-                              !event.altKey
-                            ) {
-                              setOpen(false);
-                            }
-                          }}
-                          className={`block ${listingRowClass}`}
-                        >
-                          <div className="flex items-start justify-between gap-3">
-                            <span className={listingTitleClass}>
-                              {document.title}
-                            </span>
-                            <span className="shrink-0 rounded border border-line px-2 py-0.5 text-xs capitalize text-muted">
-                              {document.kind}
-                            </span>
-                          </div>
-                          <p className={listingDescriptionClass}>
-                            {searchExcerpt({ document, query })}
-                          </p>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+                </Link>
+              ))}
             </div>
-          </dialog>,
-          document.body,
-        )}
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-line bg-surface/40 px-4 py-2 text-xs text-muted">
+            <span>
+              <kbd>↑</kbd> <kbd>↓</kbd> Navigate
+            </span>
+            <span>
+              <kbd>↵</kbd> Open
+            </span>
+            <span className="ml-auto">
+              <kbd>Esc</kbd> Close
+            </span>
+          </div>
+        </dialog>
+      )}
     </>
   );
 }
