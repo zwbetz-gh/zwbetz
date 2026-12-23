@@ -7,6 +7,14 @@ import { type WifiSecurity, wifiPayload } from "./wifi.ts";
 export type QrMode = "link" | "text" | "wifi" | "contact" | "email";
 export type QrErrorCorrection = "L" | "M" | "Q" | "H";
 
+export const qrModes = [
+  { value: "link", label: "Link" },
+  { value: "text", label: "Text" },
+  { value: "wifi", label: "Wi-Fi" },
+  { value: "contact", label: "Contact" },
+  { value: "email", label: "Email" },
+] as const satisfies readonly { value: QrMode; label: string }[];
+
 export const qrDefaults = {
   mode: "link" as QrMode,
   link: "",
