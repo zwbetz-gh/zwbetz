@@ -5,6 +5,7 @@ import { linkPayload } from "./link.ts";
 import { type WifiSecurity, wifiPayload } from "./wifi.ts";
 
 export type QrMode = "link" | "text" | "wifi" | "contact" | "email";
+export type QrErrorCorrection = "L" | "M" | "Q" | "H";
 
 export const qrDefaults = {
   mode: "link" as QrMode,
@@ -20,6 +21,7 @@ export const qrDefaults = {
   email: emptyEmail,
   foreground: "#000000",
   background: "#ffffff",
+  errorCorrection: "M" as QrErrorCorrection,
 };
 
 export type QrFormValues = typeof qrDefaults;

@@ -15,6 +15,7 @@ import { hasQrColorContrast } from "#/features/tools/qr-code/colors";
 import {
   prepareQrPayload,
   qrDefaults,
+  type QrErrorCorrection,
   type QrFormValues,
   type QrMode,
   validateQrForm,
@@ -70,6 +71,13 @@ const securityOptions = [
   { value: "nopass", label: "Open (no password)" },
 ] as const satisfies readonly { value: WifiSecurity; label: string }[];
 
+const errorCorrectionOptions = [
+  { value: "L", label: "Low (7%)" },
+  { value: "M", label: "Medium (15%)" },
+  { value: "Q", label: "Quartile (25%)" },
+  { value: "H", label: "High (30%)" },
+] as const satisfies readonly { value: QrErrorCorrection; label: string }[];
+
 function QrCodeTool(): React.JSX.Element {
   const [result, setResult] = useState<ToolResult>({ status: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
@@ -101,6 +109,12 @@ function QrCodeTool(): React.JSX.Element {
         qrRef.current = null;
         setResult({ status: "idle" });
         void formApi.validate("blur");
+
+        if (fieldApi.name === "errorCorrection") {
+          generate(formApi.state.values);
+          return;
+        }
+
         timerRef.current = setTimeout(
           () => generate(formApi.state.values),
           250,
@@ -133,13 +147,19 @@ function QrCodeTool(): React.JSX.Element {
         return;
       }
 
-      const qr = encode(prepared.output, { ecc: "M", border: 4 });
+      const qr = encode(prepared.output, {
+        ecc: values.errorCorrection,
+        border: 4,
+      });
       qrRef.current = qr;
       renderQr({ qr, ...values });
-    } catch {
+    } catch (error) {
       setResult({
         status: "error",
-        message: "Couldn't generate the QR code. Please try again.",
+        message:
+          error instanceof RangeError && error.message === "Data too long"
+            ? "This content is too long for the selected error correction level. Shorten it or choose a lower level."
+            : "Couldn't generate the QR code. Please try again.",
       });
     }
   }
@@ -361,6 +381,16 @@ function QrCodeTool(): React.JSX.Element {
                 "These colors may be hard to scan. Choose a darker foreground and a lighter background."}
             </p>
           </fieldset>
+
+          <form.AppField name="errorCorrection">
+            {(field) => (
+              <field.RadioGroup
+                label="Error correction"
+                options={errorCorrectionOptions}
+                help="Higher levels tolerate more damage but can produce denser QR codes."
+              />
+            )}
+          </form.AppField>
 
           <div className="flex flex-wrap gap-3">
             <button
