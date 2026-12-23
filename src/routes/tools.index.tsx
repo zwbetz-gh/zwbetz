@@ -5,6 +5,7 @@ import {
   listingRowClass,
   listingTitleClass,
   listingDescriptionClass,
+  readingColumnClass,
 } from "#/components/ui";
 import { tools as toolCatalog } from "#/features/tools/catalog";
 import { pageHead } from "#/site/page-metadata";
@@ -24,21 +25,23 @@ function Tools(): React.JSX.Element {
 
   return (
     <Page title={title}>
-      <h1>{title}</h1>
-      <ul className={`mt-4 ${listingClass}`}>
-        {tools.map((tool) => (
-          <li key={tool.to}>
-            <Link to={tool.to} className={`block ${listingRowClass}`}>
-              <span className="block min-w-0">
-                <span className={listingTitleClass}>{tool.title}</span>
-                <span className={listingDescriptionClass}>
-                  {tool.description}
+      <div className={readingColumnClass}>
+        <h1>{title}</h1>
+        <ul className={`mt-4 ${listingClass}`}>
+          {tools.map((tool) => (
+            <li key={tool.to}>
+              <Link to={tool.to} className={`block ${listingRowClass}`}>
+                <span className="block min-w-0">
+                  <span className={listingTitleClass}>{tool.title}</span>
+                  <span className={listingDescriptionClass}>
+                    {tool.description}
+                  </span>
                 </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Page>
   );
 }
