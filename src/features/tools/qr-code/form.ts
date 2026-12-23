@@ -22,6 +22,7 @@ export const qrDefaults = {
   foreground: "#000000",
   background: "#ffffff",
   errorCorrection: "M" as QrErrorCorrection,
+  pngScale: 8,
 };
 
 export type QrFormValues = typeof qrDefaults;

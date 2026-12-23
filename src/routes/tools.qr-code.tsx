@@ -86,16 +86,36 @@ const errorCorrectionOptions = [
   { value: "H", label: "High (30%)" },
 ] as const satisfies readonly { value: QrErrorCorrection; label: string }[];
 
-type QrResult = ToolResult | { status: "updating"; output: string };
+const maxPngSize = 2048;
+
+type QrImage = {
+  output: string;
+  moduleCount: number;
+  exportSize: number;
+};
+
+type QrResult =
+  | Exclude<ToolResult, { status: "success" }>
+  | ({ status: "success" } & QrImage)
+  | { status: "updating"; previous?: QrImage };
 
 function QrCodeTool(): React.JSX.Element {
   const [result, setResult] = useState<QrResult>({ status: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
+  const sizeSliderRef = useRef<HTMLInputElement>(null);
   const qrRef = useRef<ReturnType<typeof encode> | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const isUpdating = result.status === "updating";
-  const image = result.status === "success" || isUpdating ? result.output : "";
+  const preview =
+    result.status === "success"
+      ? result
+      : isUpdating
+        ? result.previous
+        : undefined;
+  const image = preview?.output ?? "";
   const error = result.status === "error" ? result.message : "";
+  const moduleCount = preview?.moduleCount ?? 1;
+  const exportSize = preview?.exportSize ?? 0;
 
   const form = useAppForm({
     defaultValues: qrDefaults,
@@ -109,7 +129,11 @@ function QrCodeTool(): React.JSX.Element {
     },
     listeners: {
       onChange: ({ formApi, fieldApi }) => {
-        if (fieldApi.name === "foreground" || fieldApi.name === "background") {
+        if (
+          fieldApi.name === "foreground" ||
+          fieldApi.name === "background" ||
+          fieldApi.name === "pngScale"
+        ) {
           if (qrRef.current) {
             renderQr({ qr: qrRef.current, ...formApi.state.values });
           }
@@ -130,12 +154,14 @@ function QrCodeTool(): React.JSX.Element {
           return;
         }
 
-        setResult((previous) => ({
+        setResult((current) => ({
           status: "updating",
-          output:
-            previous.status === "success" || previous.status === "updating"
-              ? previous.output
-              : "",
+          previous:
+            current.status === "success"
+              ? current
+              : current.status === "updating"
+                ? current.previous
+                : undefined,
         }));
         timerRef.current = setTimeout(
           () => generate(formApi.state.values),
@@ -191,12 +217,13 @@ function QrCodeTool(): React.JSX.Element {
     qr,
     foreground,
     background,
-  }: Pick<QrFormValues, "foreground" | "background"> & {
+    pngScale,
+  }: Pick<QrFormValues, "foreground" | "background" | "pngScale"> & {
     qr: ReturnType<typeof encode>;
   }): void {
     try {
       const { data, size } = qr;
-      const scale = 8;
+      const scale = Math.min(pngScale, Math.floor(maxPngSize / size));
       const canvas = document.createElement("canvas");
 
       canvas.width = canvas.height = size * scale;
@@ -219,7 +246,12 @@ function QrCodeTool(): React.JSX.Element {
         }
       }
 
-      setResult({ status: "success", output: canvas.toDataURL("image/png") });
+      setResult({
+        status: "success",
+        output: canvas.toDataURL("image/png"),
+        moduleCount: size,
+        exportSize: canvas.width,
+      });
     } catch {
       setResult({
         status: "error",
@@ -496,15 +528,87 @@ function QrCodeTool(): React.JSX.Element {
               </p>
             </div>
 
-            {result.status === "success" ? (
-              <a className={buttonClass} href={image} download="qr-code.png">
-                Download PNG
-              </a>
-            ) : (
-              <button className={buttonClass} type="button" disabled>
-                Download PNG
-              </button>
-            )}
+            <form.Field name="pngScale">
+              {(field) => {
+                const showReset =
+                  exportSize > 0 && field.state.value !== qrDefaults.pngScale;
+
+                return (
+                  <>
+                    <div className="grid w-full max-w-80 gap-2 text-left">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <label className="font-semibold" htmlFor="qr-png-size">
+                          PNG size
+                        </label>
+                        <output
+                          htmlFor="qr-png-size"
+                          className="font-mono text-sm text-muted"
+                        >
+                          {exportSize
+                            ? `${exportSize} × ${exportSize} px`
+                            : "—"}
+                        </output>
+                      </div>
+                      <input
+                        ref={sizeSliderRef}
+                        id="qr-png-size"
+                        name={field.name}
+                        className="min-h-9 w-full cursor-pointer accent-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-h-11"
+                        type="range"
+                        min={exportSize ? 2 * moduleCount : 0}
+                        max={
+                          exportSize
+                            ? Math.floor(maxPngSize / moduleCount) * moduleCount
+                            : 1
+                        }
+                        step={moduleCount}
+                        value={exportSize}
+                        aria-valuetext={
+                          exportSize
+                            ? `${exportSize} by ${exportSize} pixels`
+                            : undefined
+                        }
+                        disabled={result.status !== "success"}
+                        onBlur={field.handleBlur}
+                        onChange={(event) =>
+                          field.handleChange(
+                            event.target.valueAsNumber / moduleCount,
+                          )
+                        }
+                      />
+                    </div>
+                    <div className="flex w-full max-w-80 flex-wrap items-center gap-2">
+                      {result.status === "success" ? (
+                        <a
+                          className={buttonClass}
+                          href={image}
+                          download="qr-code.png"
+                        >
+                          Download PNG
+                        </a>
+                      ) : (
+                        <button className={buttonClass} type="button" disabled>
+                          Download PNG
+                        </button>
+                      )}
+                      {showReset && (
+                        <button
+                          className={compactButtonClass}
+                          disabled={isUpdating}
+                          type="button"
+                          onClick={() => {
+                            field.handleChange(qrDefaults.pngScale);
+                            sizeSliderRef.current?.focus();
+                          }}
+                        >
+                          Reset size
+                        </button>
+                      )}
+                    </div>
+                  </>
+                );
+              }}
+            </form.Field>
           </div>
         </section>
       </div>
