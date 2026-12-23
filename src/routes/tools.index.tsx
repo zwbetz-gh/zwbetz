@@ -32,7 +32,13 @@ function Tools(): React.JSX.Element {
                   <span
                     className={`${listingTitleClass} flex items-baseline justify-between gap-2 font-heading text-lg text-link`}
                   >
-                    {tool.title}
+                    <span className="flex items-center gap-2">
+                      <tool.Icon
+                        aria-hidden="true"
+                        className="size-5 shrink-0"
+                      />
+                      {tool.title}
+                    </span>
                     <span aria-hidden="true">→</span>
                   </span>
                   <span className={listingDescriptionClass}>
