@@ -126,14 +126,21 @@ export function prepareQrPayload(values: QrFormValues): QrPayloadResult {
 
 export function validateQrForm({
   value,
+  isFieldBlurred = () => true,
 }: {
   value: QrFormValues;
+  isFieldBlurred?: (field: QrField) => boolean;
 }): { form?: string; fields: Partial<Record<QrField, string>> } | undefined {
   const result = prepareQrPayload(value);
 
   if (result.status === "error") {
-    return result.field
-      ? { fields: { [result.field]: result.message } }
-      : { form: result.message, fields: {} };
+    if (result.field) {
+      if (isFieldBlurred(result.field)) {
+        return { fields: { [result.field]: result.message } };
+      }
+      return;
+    }
+
+    return { form: result.message, fields: {} };
   }
 }

@@ -50,6 +50,20 @@ test("QR validation reports errors for the selected type only", () => {
   );
 });
 
+test("QR validation can defer field errors until the field has blurred", () => {
+  assert.equal(
+    validateQrForm({ value: qrDefaults, isFieldBlurred: () => false }),
+    undefined,
+  );
+  assert.deepEqual(
+    validateQrForm({
+      value: qrDefaults,
+      isFieldBlurred: (field) => field === "link",
+    }),
+    { fields: { link: "Enter a valid website URL." } },
+  );
+});
+
 test("Open Wi-Fi omits the password and contact email is optional", () => {
   assert.deepEqual(
     prepareQrPayload({

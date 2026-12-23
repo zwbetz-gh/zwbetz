@@ -1,6 +1,6 @@
 import { useSelector } from "@tanstack/react-form";
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { encode } from "uqr";
 import { useAppForm } from "#/components/form";
 import Page from "#/components/Page";
@@ -74,12 +74,20 @@ function QrCodeTool(): React.JSX.Element {
   const [result, setResult] = useState<ToolResult>({ status: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
   const qrRef = useRef<ReturnType<typeof encode> | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const image = result.status === "success" ? result.output : "";
   const error = result.status === "error" ? result.message : "";
 
   const form = useAppForm({
     defaultValues: qrDefaults,
-    validators: { onSubmit: validateQrForm },
+    validators: {
+      onBlur: ({ value, formApi }) =>
+        validateQrForm({
+          value,
+          isFieldBlurred: (field) =>
+            formApi.getFieldMeta(field)?.isBlurred ?? false,
+        }),
+    },
     listeners: {
       onChange: ({ formApi, fieldApi }) => {
         if (fieldApi.name === "foreground" || fieldApi.name === "background") {
@@ -89,21 +97,18 @@ function QrCodeTool(): React.JSX.Element {
           return;
         }
 
+        clearTimeout(timerRef.current);
         qrRef.current = null;
         setResult({ status: "idle" });
-        formApi.setErrorMap({ onSubmit: { fields: {} } });
+        void formApi.validate("blur");
+        timerRef.current = setTimeout(
+          () => generate(formApi.state.values),
+          250,
+        );
       },
     },
-    onSubmit: ({ value }) => generate(value),
-    onSubmitInvalid: ({ formApi }) => {
-      const [name] = Object.keys(formApi.getAllErrors().fields);
-      const field = name && formRef.current?.elements.namedItem(name);
-
-      if (field instanceof HTMLElement) {
-        field.focus();
-      }
-    },
   });
+  useEffect(() => () => clearTimeout(timerRef.current), []);
   const mode = useSelector(form.store, (state) => state.values.mode);
   const security = useSelector(
     form.store,
@@ -125,7 +130,6 @@ function QrCodeTool(): React.JSX.Element {
       const prepared = prepareQrPayload(values);
 
       if (prepared.status === "error") {
-        setResult(prepared);
         return;
       }
 
@@ -197,7 +201,6 @@ function QrCodeTool(): React.JSX.Element {
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            void form.handleSubmit();
           }}
         >
           <form.AppField name="mode">
@@ -360,14 +363,11 @@ function QrCodeTool(): React.JSX.Element {
           </fieldset>
 
           <div className="flex flex-wrap gap-3">
-            <button className={buttonClass} type="submit">
-              Generate QR code
-            </button>
-
             <button
               className={secondaryButtonClass}
               type="button"
               onClick={() => {
+                clearTimeout(timerRef.current);
                 qrRef.current = null;
                 form.reset(
                   { ...qrDefaults, mode },
