@@ -86,10 +86,16 @@ const errorCorrectionOptions = [
   { value: "H", label: "High (30%)" },
 ] as const satisfies readonly { value: QrErrorCorrection; label: string }[];
 
+const marginOptions = [4, 6, 8, 10, 12].map((margin) => ({
+  value: String(margin),
+  label: `${margin} modules`,
+}));
+
 const maxPngSize = 2048;
 
 type QrImage = {
   output: string;
+  svg: string;
   moduleCount: number;
   exportSize: number;
 };
@@ -149,7 +155,7 @@ function QrCodeTool(): React.JSX.Element {
           return;
         }
 
-        if (fieldApi.name === "errorCorrection") {
+        if (fieldApi.name === "errorCorrection" || fieldApi.name === "margin") {
           generate(formApi.state.values);
           return;
         }
@@ -198,7 +204,7 @@ function QrCodeTool(): React.JSX.Element {
 
       const qr = encode(prepared.output, {
         ecc: values.errorCorrection,
-        border: 4,
+        border: Number(values.margin),
       });
       qrRef.current = qr;
       renderQr({ qr, ...values });
@@ -238,17 +244,23 @@ function QrCodeTool(): React.JSX.Element {
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.fillStyle = foreground;
 
+      const paths: string[] = [];
+
       for (const [y, row] of data.entries()) {
         for (const [x, dark] of row.entries()) {
           if (dark) {
             context.fillRect(x * scale, y * scale, scale, scale);
+            paths.push(`M${x} ${y}h1v1h-1z`);
           }
         }
       }
 
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="${background}"/><path fill="${foreground}" d="${paths.join("")}"/></svg>`;
+
       setResult({
         status: "success",
         output: canvas.toDataURL("image/png"),
+        svg: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
         moduleCount: size,
         exportSize: canvas.width,
       });
@@ -455,6 +467,18 @@ function QrCodeTool(): React.JSX.Element {
 
           <hr className="border-line" />
 
+          <form.AppField name="margin">
+            {(field) => (
+              <field.SelectField
+                label="Margin"
+                options={marginOptions}
+                help="Empty space around the QR code, measured in modules."
+              />
+            )}
+          </form.AppField>
+
+          <hr className="border-line" />
+
           <div className="flex flex-wrap gap-3">
             <button
               className={secondaryButtonClass}
@@ -579,17 +603,39 @@ function QrCodeTool(): React.JSX.Element {
                     </div>
                     <div className="flex w-full max-w-80 flex-wrap items-center gap-2">
                       {result.status === "success" ? (
-                        <a
-                          className={buttonClass}
-                          href={image}
-                          download="qr-code.png"
-                        >
-                          Download PNG
-                        </a>
+                        <>
+                          <a
+                            className={buttonClass}
+                            href={image}
+                            download="qr-code.png"
+                          >
+                            Download PNG
+                          </a>
+                          <a
+                            className={secondaryButtonClass}
+                            href={result.svg}
+                            download="qr-code.svg"
+                          >
+                            Download SVG
+                          </a>
+                        </>
                       ) : (
-                        <button className={buttonClass} type="button" disabled>
-                          Download PNG
-                        </button>
+                        <>
+                          <button
+                            className={buttonClass}
+                            type="button"
+                            disabled
+                          >
+                            Download PNG
+                          </button>
+                          <button
+                            className={secondaryButtonClass}
+                            type="button"
+                            disabled
+                          >
+                            Download SVG
+                          </button>
+                        </>
                       )}
                       {showReset && (
                         <button
