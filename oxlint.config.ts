@@ -8,6 +8,10 @@ export default defineConfig({
   options: {
     typeAware: true,
   },
+  env: {
+    builtin: true,
+  },
+  ignorePatterns: ["-old-hugo/**", "src/routeTree.gen.ts"],
   rules: {
     curly: ["error", "all"],
     "typescript/consistent-type-assertions": [
@@ -71,8 +75,4 @@ export default defineConfig({
       },
     },
   ],
-  env: {
-    builtin: true,
-  },
-  ignorePatterns: ["-old-hugo/**", "src/routeTree.gen.ts"],
 });
