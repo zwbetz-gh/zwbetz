@@ -4,7 +4,12 @@ import { useRef, useState } from "react";
 import { encode } from "uqr";
 import { useAppForm } from "#/components/form";
 import Page from "#/components/Page";
-import { buttonClass, panelClass, secondaryButtonClass } from "#/components/ui";
+import {
+  buttonClass,
+  compactButtonClass,
+  panelClass,
+  secondaryButtonClass,
+} from "#/components/ui";
 import { tools } from "#/features/tools/catalog";
 import { hasQrColorContrast } from "#/features/tools/qr-code/colors";
 import {
@@ -326,27 +331,32 @@ function QrCodeTool(): React.JSX.Element {
               <form.AppField name="background">
                 {(field) => <field.ColorField label="Background color" />}
               </form.AppField>
+              {(foreground !== qrDefaults.foreground ||
+                background !== qrDefaults.background) && (
+                <button
+                  className={`${compactButtonClass} mb-2 self-end pointer-coarse:mb-0`}
+                  type="button"
+                  onClick={() => {
+                    form.setFieldValue("foreground", qrDefaults.foreground, {
+                      dontRunListeners: true,
+                    });
+                    form.setFieldValue("background", qrDefaults.background);
+                    const field =
+                      formRef.current?.elements.namedItem("foreground");
+
+                    if (field instanceof HTMLElement) {
+                      field.focus();
+                    }
+                  }}
+                >
+                  Reset colors
+                </button>
+              )}
             </div>
             <p role="status" className="text-sm text-danger empty:hidden">
               {!hasQrColorContrast({ foreground, background }) &&
                 "These colors may be hard to scan. Choose a darker foreground and a lighter background."}
             </p>
-            <button
-              className={`${secondaryButtonClass} justify-self-start`}
-              type="button"
-              disabled={
-                foreground === qrDefaults.foreground &&
-                background === qrDefaults.background
-              }
-              onClick={() => {
-                form.setFieldValue("foreground", qrDefaults.foreground, {
-                  dontRunListeners: true,
-                });
-                form.setFieldValue("background", qrDefaults.background);
-              }}
-            >
-              Reset colors
-            </button>
           </fieldset>
 
           <div className="flex flex-wrap gap-3">
