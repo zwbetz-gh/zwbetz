@@ -102,6 +102,29 @@ function TextField({
   );
 }
 
+function ColorField({ label, help }: FieldLabel): React.JSX.Element {
+  const { field, value, error, control } = useControl<string>(help);
+
+  return (
+    <div className="grid gap-2">
+      <label className="font-semibold" htmlFor={control.id}>
+        {label}
+      </label>
+      <div className="flex items-center gap-3">
+        <input
+          {...control}
+          className={`${fieldClass} h-11 cursor-pointer p-1!`}
+          type="color"
+          value={value}
+          onChange={(event) => field.handleChange(event.target.value)}
+        />
+        <span className="font-mono text-sm">{value.toUpperCase()}</span>
+      </div>
+      <FieldDescription id={control.id} error={error} help={help} />
+    </div>
+  );
+}
+
 type TextareaProps = FieldLabel &
   Omit<
     ComponentPropsWithoutRef<"textarea">,
@@ -230,6 +253,7 @@ export const { useAppForm } = createFormHook({
   formContext,
   fieldComponents: {
     TextField,
+    ColorField,
     TextareaField,
     SelectField,
     CheckboxField,

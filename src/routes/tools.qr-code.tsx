@@ -6,6 +6,7 @@ import { useAppForm } from "#/components/form";
 import Page from "#/components/Page";
 import { buttonClass, panelClass, secondaryButtonClass } from "#/components/ui";
 import { tools } from "#/features/tools/catalog";
+import { hasQrColorContrast } from "#/features/tools/qr-code/colors";
 import {
   prepareQrPayload,
   qrDefaults,
@@ -67,6 +68,7 @@ const securityOptions = [
 function QrCodeTool(): React.JSX.Element {
   const [result, setResult] = useState<ToolResult>({ status: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
+  const qrRef = useRef<ReturnType<typeof encode> | null>(null);
   const image = result.status === "success" ? result.output : "";
   const error = result.status === "error" ? result.message : "";
 
@@ -74,7 +76,15 @@ function QrCodeTool(): React.JSX.Element {
     defaultValues: qrDefaults,
     validators: { onSubmit: validateQrForm },
     listeners: {
-      onChange: ({ formApi }) => {
+      onChange: ({ formApi, fieldApi }) => {
+        if (fieldApi.name === "foreground" || fieldApi.name === "background") {
+          if (qrRef.current) {
+            renderQr({ qr: qrRef.current, ...formApi.state.values });
+          }
+          return;
+        }
+
+        qrRef.current = null;
         setResult({ status: "idle" });
         formApi.setErrorMap({ onSubmit: { fields: {} } });
       },
@@ -94,8 +104,18 @@ function QrCodeTool(): React.JSX.Element {
     form.store,
     (state) => state.values.wifi.security,
   );
+  const foreground = useSelector(
+    form.store,
+    (state) => state.values.foreground,
+  );
+  const background = useSelector(
+    form.store,
+    (state) => state.values.background,
+  );
 
   function generate(values: QrFormValues): void {
+    qrRef.current = null;
+
     try {
       const prepared = prepareQrPayload(values);
 
@@ -104,8 +124,26 @@ function QrCodeTool(): React.JSX.Element {
         return;
       }
 
-      const payload = prepared.output;
-      const { data, size } = encode(payload, { ecc: "M", border: 4 });
+      const qr = encode(prepared.output, { ecc: "M", border: 4 });
+      qrRef.current = qr;
+      renderQr({ qr, ...values });
+    } catch {
+      setResult({
+        status: "error",
+        message: "Couldn't generate the QR code. Please try again.",
+      });
+    }
+  }
+
+  function renderQr({
+    qr,
+    foreground,
+    background,
+  }: Pick<QrFormValues, "foreground" | "background"> & {
+    qr: ReturnType<typeof encode>;
+  }): void {
+    try {
+      const { data, size } = qr;
       const scale = 8;
       const canvas = document.createElement("canvas");
 
@@ -117,9 +155,9 @@ function QrCodeTool(): React.JSX.Element {
         throw new Error("Canvas is unavailable");
       }
 
-      context.fillStyle = "#ffffff";
+      context.fillStyle = background;
       context.fillRect(0, 0, canvas.width, canvas.height);
-      context.fillStyle = "#000000";
+      context.fillStyle = foreground;
 
       for (const [y, row] of data.entries()) {
         for (const [x, dark] of row.entries()) {
@@ -279,6 +317,38 @@ function QrCodeTool(): React.JSX.Element {
             </form.AppField>
           )}
 
+          <fieldset className="grid min-w-0 gap-3">
+            <legend className="mb-2 font-semibold">Colors</legend>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <form.AppField name="foreground">
+                {(field) => <field.ColorField label="Foreground" />}
+              </form.AppField>
+              <form.AppField name="background">
+                {(field) => <field.ColorField label="Background" />}
+              </form.AppField>
+            </div>
+            <p role="status" className="text-sm text-danger empty:hidden">
+              {!hasQrColorContrast({ foreground, background }) &&
+                "These colors may be hard to scan. Choose a darker foreground and a lighter background."}
+            </p>
+            <button
+              className={`${secondaryButtonClass} justify-self-start`}
+              type="button"
+              disabled={
+                foreground === qrDefaults.foreground &&
+                background === qrDefaults.background
+              }
+              onClick={() => {
+                form.setFieldValue("foreground", qrDefaults.foreground, {
+                  dontRunListeners: true,
+                });
+                form.setFieldValue("background", qrDefaults.background);
+              }}
+            >
+              Reset colors
+            </button>
+          </fieldset>
+
           <div className="flex flex-wrap gap-3">
             <button className={buttonClass} type="submit">
               Generate QR code
@@ -288,6 +358,7 @@ function QrCodeTool(): React.JSX.Element {
               className={secondaryButtonClass}
               type="button"
               onClick={() => {
+                qrRef.current = null;
                 form.reset(
                   { ...qrDefaults, mode },
                   { keepDefaultValues: true },

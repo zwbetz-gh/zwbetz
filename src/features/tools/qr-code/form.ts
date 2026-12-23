@@ -18,6 +18,8 @@ export const qrDefaults = {
   },
   contact: emptyContact,
   email: emptyEmail,
+  foreground: "#000000",
+  background: "#ffffff",
 };
 
 export type QrFormValues = typeof qrDefaults;
