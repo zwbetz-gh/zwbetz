@@ -5,7 +5,6 @@ import {
   listingRowClass,
   listingTitleClass,
   listingDescriptionClass,
-  readingColumnClass,
 } from "#/components/ui";
 import { posts } from "#/features/wiki/posts";
 import { pageHead } from "#/site/page-metadata";
@@ -20,7 +19,7 @@ export const Route = createFileRoute("/wiki/")({
 function Wiki(): React.JSX.Element {
   return (
     <Page title={title}>
-      <div className={readingColumnClass}>
+      <div>
         <h1>{title}</h1>
         <ul className={`mt-4 ${listingClass}`}>
           {posts.map((post) => (

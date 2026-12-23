@@ -12,7 +12,7 @@ export default function Page({
   ancestors?: BreadcrumbAncestor[];
 }): React.JSX.Element {
   return (
-    <main className="w-full px-4 pt-4 pb-6 sm:px-6 sm:pb-8 lg:px-8">
+    <main className="w-full px-4 pt-6 pb-8 sm:px-6 sm:pt-8 sm:pb-10 lg:px-8">
       {title && ancestors.length > 0 && (
         <nav aria-label="Breadcrumb" className="mb-3 text-sm text-muted">
           <ol className="flex flex-wrap items-baseline gap-x-2 gap-y-1">

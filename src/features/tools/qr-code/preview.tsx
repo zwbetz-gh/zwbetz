@@ -50,7 +50,7 @@ export function QrPreview({
 
       <div className="flex flex-col items-center gap-5 text-center">
         <div
-          className={`relative grid aspect-square w-full max-w-80 place-items-center overflow-hidden rounded-xl ${image ? "" : "border-2 border-dashed border-line"}`}
+          className={`relative grid aspect-square w-full max-w-80 place-items-center overflow-hidden rounded-xl ${image ? "" : "dot-grid border border-dashed border-line"}`}
         >
           {image && (
             <img

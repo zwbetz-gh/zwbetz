@@ -2,13 +2,13 @@ export const readingColumnClass = "mx-auto max-w-[72ch]";
 
 export const buttonClass = `
   inline-flex min-h-9 cursor-pointer items-center justify-center
-  rounded-lg border border-ink bg-accent px-3 py-1.5
+  rounded-md border border-ink bg-accent px-3 py-1.5
   text-sm font-semibold leading-5 text-ink no-underline
-  shadow-[1px_1px_0_var(--color-ink)]
+  shadow-[2px_2px_0_var(--color-ink)]
   pointer-coarse:min-h-11
   motion-safe:transition-transform
   motion-safe:enabled:hover:-translate-y-px
-  motion-safe:enabled:active:translate-y-px
+  motion-safe:enabled:active:translate-y-px enabled:active:shadow-none
   disabled:cursor-not-allowed disabled:opacity-50
 `;
 
@@ -31,15 +31,15 @@ export const compactButtonClass = `
 `;
 
 export const fieldClass = `
-  w-full min-w-0 rounded-lg border border-line
+  w-full min-w-0 rounded-md border border-line
   bg-background p-3 text-foreground pointer-coarse:min-h-11
   focus:border-link focus:ring-link aria-invalid:border-danger
   focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link
 `;
 
 export const panelClass = `
-  min-w-0 rounded-xl border border-line
-  bg-surface/40 p-4
+  min-w-0 rounded-lg border border-line
+  bg-surface/60 p-4
 `;
 
 // Shared by wiki, tools, and search; keep layout-specific classes at the call site.
@@ -54,3 +54,17 @@ export const listingRowClass = `
 export const listingTitleClass = "block font-semibold";
 
 export const listingDescriptionClass = "mt-1 line-clamp-2 text-sm text-muted";
+
+export const toolbarControlClass = `
+  inline-flex min-h-9 cursor-pointer items-center justify-center rounded-md
+  border border-toolbar-line px-3 py-1.5 text-sm font-semibold text-toolbar-text
+  hover:border-accent hover:bg-white/10 pointer-coarse:min-h-11
+  focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent
+`;
+
+export const catalogCardClass = `
+  block min-w-0 rounded-lg border border-line bg-surface/60 p-4
+  text-foreground no-underline hover:border-link
+  hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-4
+  focus-visible:outline-link motion-safe:transition-colors
+`;

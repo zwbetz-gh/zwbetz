@@ -12,7 +12,8 @@
 }
 
 @theme inline {
-  --font-sans: Bricolage, system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-heading: Bricolage, system-ui, sans-serif;
   --font-mono: JetBrains, ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--text);
@@ -20,7 +21,10 @@
   --color-surface: var(--surface);
   --color-line: var(--border);
   --color-accent: #e5bc67;
-  --color-ink: #30271f;
+  --color-ink: #27292d;
+  --color-toolbar: #292c31;
+  --color-toolbar-text: #faf7ef;
+  --color-toolbar-line: #565a61;
   --color-link: var(--link);
   --color-danger: var(--error);
 }
@@ -28,23 +32,23 @@
 @layer base {
   :root {
     color-scheme: light;
-    --background: #faf7ef;
-    --text: #30271f;
-    --muted: #6e6256;
-    --link: #805514;
-    --border: #d2c7b5;
-    --surface: #eee9dd;
+    --background: #faf8f2;
+    --text: #292c31;
+    --muted: #635f58;
+    --link: #926016;
+    --border: #d8d3c8;
+    --surface: #f0ede5;
     --error: #b42318;
     --selection: #e5bc67;
   }
   :root.dark {
     color-scheme: dark;
-    --background: #201c18;
-    --text: #f2ecdf;
-    --muted: #c0b5a5;
+    --background: #222428;
+    --text: #f1eee6;
+    --muted: #b8b7b3;
     --link: #e5bc67;
-    --border: #5d5144;
-    --surface: #2d2821;
+    --border: #484b51;
+    --surface: #2d3035;
     --error: #ffaaa3;
     --selection: #604b25;
   }
@@ -61,9 +65,41 @@
   :focus-visible {
     @apply outline-2 outline-offset-4 outline-link;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
   h1 {
     @apply mb-2 text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-balance;
   }
+}
+
+/* Amber selections need dark indicators for contrast in dark mode. */
+.dark .form-checkbox:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2327292d'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+}
+
+.dark .form-radio:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2327292d'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3C/svg%3E");
+}
+
+/* Match the form-select chevron with a light stroke for the dark toolbar. */
+.toolbar-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23b8b7b3' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active) {
+  .toolbar-select {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
+.dot-grid {
+  background-image: radial-gradient(var(--border) 0.8px, transparent 0.8px);
+  background-size: 14px 14px;
 }
 
 .prose {
@@ -132,6 +168,12 @@
 }
 
 @font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
   font-family: Bricolage;
   src: url("/fonts/bricolage.woff2") format("woff2");
   font-weight: 300 800;
@@ -145,31 +187,6 @@
 }
 
 /* Native details stays usable without JavaScript on narrow screens. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (interpolate-size: allow-keywords) and
-    selector(details::details-content) {
-    .header-menu::details-content {
-      @variant max-md {
-        interpolate-size: allow-keywords;
-        block-size: 0;
-        overflow: clip;
-        opacity: 0;
-        transition:
-          block-size 80ms ease,
-          opacity 80ms ease,
-          content-visibility 80ms allow-discrete;
-      }
-    }
-
-    .header-menu[open]::details-content {
-      @variant max-md {
-        block-size: auto;
-        opacity: 1;
-      }
-    }
-  }
-}
-
 .header-menu::details-content {
   @variant md {
     content-visibility: visible;

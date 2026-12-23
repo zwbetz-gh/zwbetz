@@ -232,7 +232,7 @@ function CheckboxField({ label, help }: FieldLabel): React.JSX.Element {
       <label className="flex items-center gap-3">
         <input
           {...control}
-          className="form-checkbox focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
+          className="form-checkbox text-link focus:ring-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
           type="checkbox"
           checked={value}
           onChange={(event) => field.handleChange(event.target.checked)}
@@ -268,7 +268,7 @@ function RadioGroup({
               name={control.name}
               onBlur={control.onBlur}
               aria-describedby={control["aria-describedby"]}
-              className="form-radio focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
+              className="form-radio text-link focus:ring-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
               type="radio"
               value={option.value}
               checked={value === option.value}

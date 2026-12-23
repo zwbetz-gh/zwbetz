@@ -7,6 +7,7 @@ import {
 } from "#/features/search/search";
 import {
   fieldClass,
+  toolbarControlClass,
   secondaryButtonClass,
   listingClass,
   listingRowClass,
@@ -201,11 +202,13 @@ export default function SiteSearch(): React.JSX.Element {
         aria-expanded={open}
         aria-keyshortcuts="Meta+K Control+K"
         onClick={showSearch}
-        className="inline-flex cursor-pointer min-h-9 pointer-coarse:min-h-11 shrink-0 items-center gap-2 rounded-lg border border-accent px-3 py-1.5 text-sm font-semibold text-[#faf7ef] hover:bg-accent hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className={`${toolbarControlClass} shrink-0 gap-3`}
       >
         Search
         {shortcut && (
-          <kbd className="hidden text-xs font-normal lg:inline">{shortcut}</kbd>
+          <kbd className="hidden rounded border border-toolbar-line px-1.5 py-0.5 text-xs font-normal lg:inline">
+            {shortcut}
+          </kbd>
         )}
       </button>
       {open && (

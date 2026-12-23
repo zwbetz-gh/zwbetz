@@ -87,7 +87,7 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
       url: "/tools",
       kind: "page",
       title: "Tools",
-      text: "Small, useful tools. Pick one and get something done.",
+      text: "Small tools.",
     },
   );
   return validateDocuments(documents);

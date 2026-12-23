@@ -17,6 +17,16 @@
 - Keep layout styles at the call site.
 - Keep keyboard-focus outlines visible on interactive controls.
 
+## UI Design
+
+- Make it useful, simple, and playful.
+- Reuse the theme's colors and typography.
+- Use one shared accent.
+- Let listings and tools fill the available width.
+- Reuse the reading column for prose.
+- Skip decoration, redundant navigation, and filler copy.
+- Make controls and selected states clear in both themes.
+
 <!-- intent-skills:start -->
 
 ## Skill Loading

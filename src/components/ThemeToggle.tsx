@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { toolbarControlClass } from "./ui";
 
 const THEME_MODES = ["auto", "light", "dark"] as const;
 type ThemeMode = (typeof THEME_MODES)[number];
@@ -95,7 +96,7 @@ export default function ThemeToggle(): React.JSX.Element {
           changeMode(nextMode);
         }
       }}
-      className="form-select min-h-9 pointer-coarse:min-h-11 w-fit cursor-pointer rounded-lg border border-ink bg-[#faf7ef] py-1.5 pl-3 pr-10 text-sm font-semibold text-ink focus:border-ink focus:ring-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      className={`form-select toolbar-select ${toolbarControlClass} w-fit bg-toolbar pr-9 [color-scheme:dark] focus:border-accent focus:ring-accent`}
     >
       {THEME_MODES.map((themeMode) => (
         <option key={themeMode} value={themeMode}>
