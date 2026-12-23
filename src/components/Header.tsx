@@ -37,7 +37,7 @@ export default function Header(): React.JSX.Element {
 
     if (menuRef.current) {
       menuRef.current.open = false;
-      toggleRef.current?.focus();
+      toggleRef.current.focus();
     }
   }
 

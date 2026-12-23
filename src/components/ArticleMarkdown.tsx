@@ -74,7 +74,7 @@ export default function ArticleMarkdown({
       components={{
         pre: CodeBlock,
         img: linkImages ? LinkedImage : undefined,
-        a: (props) => (
+        a: (props: ComponentPropsWithoutRef<"a">) => (
           <a
             {...props}
             href={props.href}

@@ -27,6 +27,15 @@ export default function CopyButton({
     return () => clearTimeout(timeout);
   }, [feedback]);
 
+  async function copyText(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(text);
+      setFeedback({ copied: true });
+    } catch {
+      setFeedback({ copied: false });
+    }
+  }
+
   return (
     <div className="grid justify-items-start gap-1">
       <div className="group relative">
@@ -35,13 +44,8 @@ export default function CopyButton({
           type="button"
           aria-label={iconOnly ? "Copy code" : undefined}
           disabled={!text}
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(text);
-              setFeedback({ copied: true });
-            } catch {
-              setFeedback({ copied: false });
-            }
+          onClick={() => {
+            void copyText();
           }}
         >
           {iconOnly ? (

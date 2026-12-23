@@ -108,17 +108,17 @@ export function searchIndexPlugin(): Plugin {
     configureServer(server): void {
       server.middlewares.use(
         "/search-index.json",
-        async (_request, response, next) => {
-          try {
-            response.setHeader(
-              "Content-Type",
-              "application/json; charset=utf-8",
-            );
-            response.setHeader("Cache-Control", "no-store");
-            response.end(JSON.stringify(await buildSearchIndex()));
-          } catch (error) {
-            next(error);
-          }
+        (_request, response, next) => {
+          void buildSearchIndex()
+            .then((index) => {
+              response.setHeader(
+                "Content-Type",
+                "application/json; charset=utf-8",
+              );
+              response.setHeader("Cache-Control", "no-store");
+              response.end(JSON.stringify(index));
+            })
+            .catch(next);
         },
       );
     },

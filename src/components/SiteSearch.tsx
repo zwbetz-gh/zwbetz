@@ -237,14 +237,18 @@ export default function SiteSearch(): React.JSX.Element {
                 event.currentTarget.querySelectorAll<HTMLElement>(
                   "button:not([disabled]), input:not([disabled]), a[href]:not([tabindex='-1'])",
                 );
+              if (controls.length === 0) {
+                return;
+              }
+
               const first = controls[0];
               const last = controls[controls.length - 1];
               if (event.shiftKey && document.activeElement === first) {
                 event.preventDefault();
-                last?.focus();
+                last.focus();
               } else if (!event.shiftKey && document.activeElement === last) {
                 event.preventDefault();
-                first?.focus();
+                first.focus();
               }
             }
           }}
