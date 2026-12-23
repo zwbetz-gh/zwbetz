@@ -390,7 +390,7 @@ function QrCodeTool(): React.JSX.Element {
 
           <form.AppField name="errorCorrection">
             {(field) => (
-              <field.RadioGroup
+              <field.SelectField
                 label="Error correction"
                 options={errorCorrectionOptions}
                 help="Higher levels tolerate more damage but can produce denser QR codes."
