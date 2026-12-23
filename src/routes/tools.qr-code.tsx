@@ -9,6 +9,8 @@ import {
   secondaryButtonClass,
 } from "#/components/ui";
 import { tools } from "#/features/tools/catalog";
+import { contactPayload, emptyContact } from "#/features/tools/qr-code/contact";
+import { emailPayload, emptyEmail } from "#/features/tools/qr-code/email";
 import { linkPayload } from "#/features/tools/qr-code/link";
 import { type WifiSecurity, wifiPayload } from "#/features/tools/qr-code/wifi";
 import type { ToolResult } from "#/features/tools/result";
@@ -24,13 +26,38 @@ export const Route = createFileRoute("/tools/qr-code")({
   component: QrCodeTool,
 });
 
-type QrMode = "link" | "text" | "wifi";
+type QrMode = "link" | "text" | "wifi" | "contact" | "email";
 
 const qrModes = [
   { value: "link", label: "Link" },
   { value: "text", label: "Text" },
   { value: "wifi", label: "Wi-Fi" },
+  { value: "contact", label: "Contact" },
+  { value: "email", label: "Email" },
 ] as const satisfies readonly { value: QrMode; label: string }[];
+
+const contactFields = [
+  { name: "firstName", label: "First name", type: "text", placeholder: "Jane" },
+  { name: "lastName", label: "Last name", type: "text", placeholder: "Doe" },
+  {
+    name: "company",
+    label: "Company (optional)",
+    type: "text",
+    placeholder: "Example Company",
+  },
+  {
+    name: "phone",
+    label: "Phone (optional)",
+    type: "tel",
+    placeholder: "+1 202-555-0142",
+  },
+  {
+    name: "email",
+    label: "Email (optional)",
+    type: "email",
+    placeholder: "jane@example.com",
+  },
+] as const;
 
 function QrCodeTool(): React.JSX.Element {
   const [mode, setMode] = useState<QrMode>("link");
@@ -40,23 +67,40 @@ function QrCodeTool(): React.JSX.Element {
   const [hidden, setHidden] = useState(false);
   const [input, setInput] = useState("");
   const [link, setLink] = useState("");
+  const [contact, setContact] = useState(emptyContact);
+  const [email, setEmail] = useState(emptyEmail);
   const [result, setResult] = useState<ToolResult>({ status: "idle" });
   const image = result.status === "success" ? result.output : "";
   const error = result.status === "error" ? result.message : "";
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const linkRef = useRef<HTMLInputElement>(null);
+  const contactNameRef = useRef<HTMLInputElement>(null);
+  const recipientRef = useRef<HTMLInputElement>(null);
 
   function resetOutput(): void {
     setResult({ status: "idle" });
   }
 
   function generate(): void {
-    const payload =
-      mode === "wifi"
-        ? wifiPayload({ ssid, password, security, hidden })
-        : mode === "link"
-          ? linkPayload(link)
-          : input;
+    let payload: string | null;
+
+    switch (mode) {
+      case "wifi":
+        payload = wifiPayload({ ssid, password, security, hidden });
+        break;
+      case "link":
+        payload = linkPayload(link);
+        break;
+      case "contact":
+        payload = contactPayload(contact);
+        break;
+      case "email":
+        payload = emailPayload(email);
+        break;
+      case "text":
+        payload = input;
+        break;
+    }
 
     if (payload === null) {
       setResult({
@@ -85,6 +129,16 @@ function QrCodeTool(): React.JSX.Element {
         message: "Enter some text to generate a QR code.",
       });
       inputRef.current?.focus();
+      return;
+    }
+
+    if (
+      mode === "contact" &&
+      !contact.firstName.trim() &&
+      !contact.lastName.trim()
+    ) {
+      setResult({ status: "error", message: "Enter a contact name." });
+      contactNameRef.current?.focus();
       return;
     }
 
@@ -180,6 +234,7 @@ function QrCodeTool(): React.JSX.Element {
                 <input
                   className={`form-input ${fieldClass}`}
                   value={ssid}
+                  placeholder="Guest Wi-Fi"
                   autoComplete="off"
                   onChange={(event) => {
                     setSsid(event.target.value);
@@ -219,6 +274,7 @@ function QrCodeTool(): React.JSX.Element {
                     type="password"
                     className={`form-input ${fieldClass}`}
                     value={password}
+                    placeholder="Enter network password"
                     autoComplete="off"
                     onChange={(event) => {
                       setPassword(event.target.value);
@@ -272,6 +328,67 @@ function QrCodeTool(): React.JSX.Element {
                 HTTPS is added automatically if you omit the protocol.
               </small>
             </>
+          ) : mode === "contact" ? (
+            <>
+              {contactFields.map(({ name, label, type, placeholder }) => (
+                <label key={name} className="grid gap-2 font-semibold">
+                  {label}
+                  <input
+                    className={`form-input ${fieldClass}`}
+                    ref={name === "firstName" ? contactNameRef : undefined}
+                    type={type}
+                    placeholder={placeholder}
+                    value={contact[name]}
+                    onChange={(event) => {
+                      setContact({ ...contact, [name]: event.target.value });
+                      resetOutput();
+                    }}
+                  />
+                </label>
+              ))}
+            </>
+          ) : mode === "email" ? (
+            <>
+              <label className="grid gap-2 font-semibold">
+                Recipient
+                <input
+                  className={`form-input ${fieldClass}`}
+                  ref={recipientRef}
+                  type="email"
+                  required
+                  value={email.to}
+                  placeholder="name@example.com"
+                  onChange={(event) => {
+                    setEmail({ ...email, to: event.target.value });
+                    resetOutput();
+                  }}
+                />
+              </label>
+              <label className="grid gap-2 font-semibold">
+                Subject (optional)
+                <input
+                  className={`form-input ${fieldClass}`}
+                  value={email.subject}
+                  placeholder="Hello!"
+                  onChange={(event) => {
+                    setEmail({ ...email, subject: event.target.value });
+                    resetOutput();
+                  }}
+                />
+              </label>
+              <label className="grid gap-2 font-semibold">
+                Message (optional)
+                <textarea
+                  className={`form-textarea ${fieldClass} min-h-28 resize-y font-normal`}
+                  value={email.body}
+                  placeholder="I'd love to get in touch."
+                  onChange={(event) => {
+                    setEmail({ ...email, body: event.target.value });
+                    resetOutput();
+                  }}
+                />
+              </label>
+            </>
           ) : (
             <>
               <label className="font-semibold" htmlFor="qr-input">
@@ -282,7 +399,7 @@ function QrCodeTool(): React.JSX.Element {
                 className={`form-textarea ${fieldClass} min-h-28 resize-y font-mono text-base`}
                 ref={inputRef}
                 value={input}
-                placeholder="Hello, world!"
+                placeholder="The quick brown fox jumps over the lazy dog"
                 aria-describedby={error ? "qr-help qr-error" : "qr-help"}
                 aria-invalid={error ? true : undefined}
                 spellCheck={false}
@@ -309,12 +426,16 @@ function QrCodeTool(): React.JSX.Element {
                 resetOutput();
                 setInput("");
                 setLink("");
+                setContact(emptyContact);
+                setEmail(emptyEmail);
                 setSsid("");
                 setPassword("");
                 setSecurity("WPA");
                 setHidden(false);
                 inputRef.current?.focus();
                 linkRef.current?.focus();
+                contactNameRef.current?.focus();
+                recipientRef.current?.focus();
               }}
             >
               Clear
@@ -341,13 +462,7 @@ function QrCodeTool(): React.JSX.Element {
               <img
                 className="h-auto w-full max-w-80 rounded-xl bg-white [image-rendering:pixelated]"
                 src={image}
-                alt={
-                  mode === "wifi"
-                    ? "QR code to join the Wi-Fi network"
-                    : mode === "link"
-                      ? "QR code for the website URL"
-                      : "QR code for the text entered above"
-                }
+                alt={`${qrModes.find(({ value }) => value === mode)?.label} QR code`}
               />
               <a className={buttonClass} href={image} download="qr-code.png">
                 Download PNG

@@ -6,8 +6,8 @@ export const tools = {
     to: "/tools/qr-code",
     title: "QR Code Generator",
     description:
-      "Turn text, a URL, or Wi-Fi details into a QR code and download it as a PNG.",
-    keywords: ["wifi", "wireless", "barcode"],
+      "Turn a link, text, Wi-Fi details, a contact, or an email into a QR code and download it as a PNG.",
+    keywords: ["wifi", "wireless", "barcode", "vcard", "mailto"],
   },
 } satisfies Record<
   string,
