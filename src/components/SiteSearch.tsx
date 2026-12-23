@@ -9,6 +9,7 @@ import {
 import {
   fieldClass,
   toolbarControlClass,
+  compactButtonClass,
   secondaryButtonClass,
   listingClass,
   listingRowClass,
@@ -260,7 +261,7 @@ export default function SiteSearch(): React.JSX.Element {
           }}
           className="fixed inset-x-0 top-[10dvh] bottom-auto mx-auto my-0 h-fit flex-col open:flex max-h-[min(70dvh,calc(100dvh-2rem))] w-[calc(100%_-_2rem)] max-w-[640px] overflow-hidden rounded-xl border border-line bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/55"
         >
-          <div className="flex shrink-0 items-center gap-3 border-b border-line p-4">
+          <div className="shrink-0 border-b border-line p-4">
             <h2 id={searchIds.title} className="sr-only">
               Search the site
             </h2>
@@ -279,7 +280,7 @@ export default function SiteSearch(): React.JSX.Element {
               autoComplete="off"
               spellCheck={false}
               placeholder="Search the site…"
-              className={`form-input ${fieldClass} flex-1 text-base`}
+              className={`form-input ${fieldClass} text-base`}
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
@@ -307,13 +308,6 @@ export default function SiteSearch(): React.JSX.Element {
               }}
               aria-describedby={searchIds.status}
             />
-            <button
-              type="button"
-              className={secondaryButtonClass}
-              onClick={() => setOpen(false)}
-            >
-              Close
-            </button>
           </div>
           <div
             ref={resultsRef}
@@ -382,7 +376,7 @@ export default function SiteSearch(): React.JSX.Element {
                       setOpen(false);
                     }
                   }}
-                  className={`block ${listingRowClass} aria-selected:bg-surface aria-selected:ring-1 aria-selected:ring-inset aria-selected:ring-link`}
+                  className={`block ${listingRowClass} aria-selected:bg-surface aria-selected:ring-2 aria-selected:ring-inset aria-selected:ring-link`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className={listingTitleClass}>
@@ -412,9 +406,17 @@ export default function SiteSearch(): React.JSX.Element {
             <span>
               <kbd>↵</kbd> Open
             </span>
-            <span className="ml-auto">
-              <kbd>Esc</kbd> Close
-            </span>
+            <button
+              type="button"
+              aria-label="Close search"
+              className={`${compactButtonClass} ml-auto gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link`}
+              onClick={() => setOpen(false)}
+            >
+              <kbd>Esc</kbd>
+              <span aria-hidden="true" className="text-2xl leading-none">
+                ×
+              </span>
+            </button>
           </div>
         </dialog>
       )}
