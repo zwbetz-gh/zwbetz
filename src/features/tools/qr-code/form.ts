@@ -2,7 +2,7 @@ import type { DeepKeys } from "@tanstack/react-form";
 import { contactPayload, emptyContact } from "./contact.ts";
 import { emailPayload, emptyEmail } from "./email.ts";
 import { linkPayload } from "./link.ts";
-import { type WifiSecurity, wifiPayload } from "./wifi.ts";
+import { wifiPayload } from "./wifi.ts";
 
 export type QrMode = "link" | "text" | "wifi" | "contact" | "email";
 export type QrErrorCorrection = "L" | "M" | "Q" | "H";
@@ -15,26 +15,39 @@ export const qrModes = [
   { value: "email", label: "Email" },
 ] as const satisfies readonly { value: QrMode; label: string }[];
 
-export const qrDefaults = {
-  mode: "link" as QrMode,
+export type QrFormValues = {
+  mode: QrMode;
+  link: string;
+  text: string;
+  wifi: Parameters<typeof wifiPayload>[0];
+  contact: typeof emptyContact;
+  email: typeof emptyEmail;
+  foreground: string;
+  background: string;
+  errorCorrection: QrErrorCorrection;
+  margin: string;
+  pngScale: number;
+};
+
+export const qrDefaults: QrFormValues = {
+  mode: "link",
   link: "",
   text: "",
   wifi: {
     ssid: "",
     password: "",
-    security: "WPA" as WifiSecurity,
+    security: "WPA",
     hidden: false,
   },
   contact: emptyContact,
   email: emptyEmail,
   foreground: "#000000",
   background: "#ffffff",
-  errorCorrection: "M" as QrErrorCorrection,
+  errorCorrection: "M",
   margin: "4",
   pngScale: 8,
 };
 
-export type QrFormValues = typeof qrDefaults;
 type QrField = DeepKeys<QrFormValues>;
 
 type QrPayloadResult =

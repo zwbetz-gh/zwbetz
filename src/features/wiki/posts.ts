@@ -10,7 +10,7 @@ const files = import.meta.glob("../../content/wiki/*.md", {
 
 export const posts = Object.entries(files)
   .map(([path, source]) => {
-    const document = parseMarkdown(source as string);
+    const document = parseMarkdown(source);
     const fields = parseWikiFrontmatter({
       source: document.frontmatter ?? "",
       path,

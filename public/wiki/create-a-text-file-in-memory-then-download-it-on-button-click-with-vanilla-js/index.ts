@@ -21,28 +21,26 @@ const download = (
 };
 
 const setupDemo = (): void => {
-  const form = document.createElement("form") as HTMLFormElement;
+  const form = document.createElement("form");
   form.style.fontSize = "1rem";
 
-  const filenameLabel = document.createElement("label") as HTMLLabelElement;
+  const filenameLabel = document.createElement("label");
   filenameLabel.style.display = "block";
   filenameLabel.htmlFor = "demo_filename";
   filenameLabel.textContent = "Filename:";
 
-  const filenameInput = document.createElement("input") as HTMLInputElement;
+  const filenameInput = document.createElement("input");
   filenameInput.style.display = "block";
   filenameInput.id = "demo_filename";
   filenameInput.type = "text";
   filenameInput.value = "demo.txt";
 
-  const contentsLabel = document.createElement("label") as HTMLLabelElement;
+  const contentsLabel = document.createElement("label");
   contentsLabel.style.display = "block";
   contentsLabel.htmlFor = "demo_contents";
   contentsLabel.textContent = "Contents:";
 
-  const contentsInput = document.createElement(
-    "textarea",
-  ) as HTMLTextAreaElement;
+  const contentsInput = document.createElement("textarea");
   contentsInput.style.display = "block";
   contentsInput.id = "demo_contents";
   contentsInput.rows = 5;
@@ -77,7 +75,10 @@ const setupDemo = (): void => {
     form.appendChild(el);
   }
 
-  const demo = document.querySelector("#demo") as HTMLDivElement;
+  const demo = document.querySelector("#demo");
+  if (!(demo instanceof HTMLDivElement)) {
+    throw new Error("Missing demo container");
+  }
   demo.appendChild(form);
 };
 

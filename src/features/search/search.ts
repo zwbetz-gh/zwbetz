@@ -1,12 +1,40 @@
-export type SearchDocument = {
-  id: string;
-  url: string;
-  kind: "wiki" | "tool" | "page";
-  title: string;
-  description?: string;
-  text: string;
-  keywords?: string[];
-};
+import { z } from "zod/mini";
+
+const searchDocumentSchema = z.object({
+  id: z.string(),
+  url: z.string(),
+  kind: z.enum(["wiki", "tool", "page"]),
+  title: z.string(),
+  description: z.optional(z.string()),
+  text: z.string(),
+  keywords: z.optional(z.array(z.string())),
+});
+
+const searchIndexSchema = z.array(searchDocumentSchema);
+
+export type SearchDocument = z.infer<typeof searchDocumentSchema>;
+
+export function parseSearchIndex(value: unknown): SearchDocument[] {
+  const result = searchIndexSchema.safeParse(value);
+  if (!result.success) {
+    throw new Error("Invalid search index", { cause: result.error });
+  }
+
+  const urls = new Set<string>();
+  for (const document of result.data) {
+    if (
+      !document.title.trim() ||
+      !document.id ||
+      !document.url.startsWith("/") ||
+      urls.has(document.url)
+    ) {
+      throw new Error(`Invalid or duplicate search document: ${document.url}`);
+    }
+    urls.add(document.url);
+  }
+
+  return result.data;
+}
 
 function normalize(value: string): string {
   return value.toLowerCase().replace(/\s+/g, " ").trim();

@@ -7,6 +7,10 @@ export default defineConfig({
   },
   rules: {
     curly: ["error", "all"],
+    "typescript/consistent-type-assertions": [
+      "error",
+      { assertionStyle: "never" },
+    ],
     "typescript/explicit-function-return-type": [
       "error",
       { allowExpressions: true },

@@ -1,4 +1,13 @@
 import { parseYAML } from "confbox";
+import { z } from "zod/mini";
+
+export const pageFrontmatterSchema = z.object({
+  title: z.string().check(z.refine((title) => title.trim().length > 0)),
+});
+
+const wikiFrontmatterSchema = z.extend(pageFrontmatterSchema, {
+  date: z.iso.date(),
+});
 
 export function parseWikiFrontmatter({
   source,
@@ -6,39 +15,10 @@ export function parseWikiFrontmatter({
 }: {
   source: string;
   path: string;
-}): { title: string; date: string } {
-  const invalid = (): Error => new Error(`Invalid wiki frontmatter: ${path}`);
-  let fields: unknown;
-
+}): z.infer<typeof wikiFrontmatterSchema> {
   try {
-    fields = parseYAML(source);
+    return wikiFrontmatterSchema.parse(parseYAML(source));
   } catch (cause) {
     throw new Error(`Invalid wiki frontmatter: ${path}`, { cause });
   }
-
-  if (!fields || typeof fields !== "object" || Array.isArray(fields)) {
-    throw invalid();
-  }
-
-  const { title, date } = fields as Record<string, unknown>;
-
-  if (
-    typeof title !== "string" ||
-    !title.trim() ||
-    typeof date !== "string" ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(date)
-  ) {
-    throw invalid();
-  }
-
-  const parsedDate = new Date(`${date}T00:00:00Z`);
-
-  if (
-    !Number.isFinite(parsedDate.getTime()) ||
-    parsedDate.toISOString().slice(0, 10) !== date
-  ) {
-    throw invalid();
-  }
-
-  return { title, date };
 }

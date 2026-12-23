@@ -2,6 +2,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import {
   type SearchDocument,
+  parseSearchIndex,
   searchDocuments,
   searchExcerpt,
 } from "#/features/search/search";
@@ -32,7 +33,8 @@ function loadIndex(): Promise<SearchDocument[]> {
       if (!response.ok) {
         throw new Error("Search index unavailable");
       }
-      return (await response.json()) as SearchDocument[];
+      const index: unknown = await response.json();
+      return parseSearchIndex(index);
     })
     .catch((error) => {
       indexRequest = undefined;

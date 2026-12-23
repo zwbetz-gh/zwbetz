@@ -5,7 +5,10 @@ const createDiv = (className: string): HTMLDivElement => {
   return div;
 };
 
-const box = document.querySelector("#box") as HTMLDivElement;
+const box = document.querySelector("#box");
+if (!(box instanceof HTMLDivElement)) {
+  throw new Error("Missing background images demo container");
+}
 
 const base = createDiv("base");
 base.style.marginTop = "2rem";

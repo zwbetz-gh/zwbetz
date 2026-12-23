@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
   type SearchDocument,
+  parseSearchIndex,
   searchDocuments,
   searchExcerpt,
 } from "./search.ts";
@@ -27,6 +28,36 @@ const documents: SearchDocument[] = [
   { id: "title", url: "/title", kind: "tool", title: "Base64 Tool", text: "" },
   { id: "exact", url: "/exact", kind: "page", title: "Base64", text: "" },
 ];
+
+test("parses a valid search index with optional metadata", () => {
+  const index: unknown = JSON.parse(JSON.stringify(documents));
+  assert.deepEqual(parseSearchIndex(index), documents);
+  assert.deepEqual(parseSearchIndex([]), []);
+});
+
+test("rejects malformed search indexes", () => {
+  const document = documents[0];
+  for (const index of [
+    null,
+    {},
+    [null],
+    [{}],
+    [{ ...document, id: 1 }],
+    [{ ...document, url: null }],
+    [{ ...document, kind: "other" }],
+    [{ ...document, title: [] }],
+    [{ ...document, text: undefined }],
+    [{ ...document, description: 123 }],
+    [{ ...document, keywords: "wifi" }],
+    [{ ...document, keywords: ["wifi", 123] }],
+    [{ ...document, id: "" }],
+    [{ ...document, title: " " }],
+    [{ ...document, url: "wiki" }],
+    [document, document],
+  ]) {
+    assert.throws(() => parseSearchIndex(index), /Invalid/);
+  }
+});
 
 test("ranks exact titles, title words, prefixes, metadata, and body in order", () => {
   assert.deepEqual(

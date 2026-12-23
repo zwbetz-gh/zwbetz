@@ -18,23 +18,24 @@ const escapeXml = (value: string): string =>
 
 // URLs in a parsed document are already sanitized. Resolve them for feed readers,
 // which do not have the article's browser URL as their base.
+function resolveUrl({ url, base }: { url: string; base: string }): string {
+  try {
+    return new URL(url, base).href;
+  } catch {
+    return url;
+  }
+}
+
 function resolveUrls({ value, base }: { value: unknown; base: string }): void {
   if (!value || typeof value !== "object") {
     return;
   }
 
-  for (const key of ["href", "src"] as const) {
-    if (key in value) {
-      const node = value as Record<string, unknown>;
-
-      if (typeof node[key] === "string") {
-        try {
-          node[key] = new URL(node[key], base).href;
-        } catch {
-          /* Preserve unresolvable URLs. */
-        }
-      }
-    }
+  if ("href" in value && typeof value.href === "string") {
+    value.href = resolveUrl({ url: value.href, base });
+  }
+  if ("src" in value && typeof value.src === "string") {
+    value.src = resolveUrl({ url: value.src, base });
   }
 
   for (const child of Object.values(value)) {

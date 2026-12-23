@@ -2,9 +2,15 @@ import { readdir, readFile } from "node:fs/promises";
 import { parseMarkdown } from "@tanstack/markdown/parser";
 import { parseYAML } from "confbox";
 import type { Plugin } from "vite";
-import type { SearchDocument } from "../src/features/search/search.ts";
+import {
+  parseSearchIndex,
+  type SearchDocument,
+} from "../src/features/search/search.ts";
 import { tools } from "../src/features/tools/catalog.ts";
-import { parseWikiFrontmatter } from "../src/features/wiki/frontmatter.ts";
+import {
+  pageFrontmatterSchema,
+  parseWikiFrontmatter,
+} from "../src/features/wiki/frontmatter.ts";
 import { markdownText } from "../src/features/wiki/markdown-text.ts";
 
 export { markdownText } from "../src/features/wiki/markdown-text.ts";
@@ -12,19 +18,7 @@ export { markdownText } from "../src/features/wiki/markdown-text.ts";
 export function validateDocuments(
   documents: SearchDocument[],
 ): SearchDocument[] {
-  const urls = new Set<string>();
-  for (const document of documents) {
-    if (
-      !document.title.trim() ||
-      !document.id ||
-      !document.url.startsWith("/") ||
-      urls.has(document.url)
-    ) {
-      throw new Error(`Invalid or duplicate search document: ${document.url}`);
-    }
-    urls.add(document.url);
-  }
-  return documents.sort((a, b) => a.url.localeCompare(b.url));
+  return parseSearchIndex(documents).sort((a, b) => a.url.localeCompare(b.url));
 }
 
 export async function buildSearchIndex(): Promise<SearchDocument[]> {
@@ -54,13 +48,15 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
           path: filename,
         }).title;
       } else {
-        const fields = parseYAML(document.frontmatter ?? "") as {
-          title?: unknown;
-        } | null;
-        if (typeof fields?.title !== "string") {
-          throw new Error(`Missing page title: ${filename}`);
+        const result = pageFrontmatterSchema.safeParse(
+          parseYAML(document.frontmatter ?? ""),
+        );
+        if (!result.success) {
+          throw new Error(`Missing page title: ${filename}`, {
+            cause: result.error,
+          });
         }
-        title = fields.title;
+        title = result.data.title;
       }
       const url =
         kind === "wiki" ? `/wiki/${slug}` : slug === "home" ? "/" : `/${slug}`;

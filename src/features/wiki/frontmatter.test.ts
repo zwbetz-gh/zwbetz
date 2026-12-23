@@ -1,6 +1,18 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { parseWikiFrontmatter } from "./frontmatter.ts";
+import { pageFrontmatterSchema, parseWikiFrontmatter } from "./frontmatter.ts";
+
+test("page frontmatter accepts a title without a date", () => {
+  assert.deepEqual(pageFrontmatterSchema.parse({ title: "  A page  " }), {
+    title: "  A page  ",
+  });
+});
+
+test("page frontmatter rejects missing, blank, and non-string titles", () => {
+  for (const value of [{}, { title: "  " }, { title: 123 }]) {
+    assert.equal(pageFrontmatterSchema.safeParse(value).success, false);
+  }
+});
 
 describe("wiki frontmatter accepts valid calendar dates", () => {
   for (const date of ["2024-02-29", "2000-02-29", "2026-12-03"]) {
