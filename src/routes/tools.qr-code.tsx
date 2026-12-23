@@ -92,6 +92,9 @@ const marginOptions = [4, 6, 8, 10, 12].map((margin) => ({
 }));
 
 const maxPngSize = 2048;
+const contentTitleId = "qr-content-title";
+const settingsTitleId = "qr-settings-title";
+const pngSizeId = "qr-png-size";
 
 type QrImage = {
   output: string;
@@ -284,200 +287,214 @@ function QrCodeTool(): React.JSX.Element {
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
         <form
           ref={formRef}
-          className={`${panelClass} grid gap-4`}
+          className="grid min-w-0 gap-4"
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
           }}
         >
-          <form.AppField name="mode">
-            {(field) => (
-              <field.RadioGroup label="QR code type" options={qrModes} />
-            )}
-          </form.AppField>
+          <section
+            aria-labelledby={contentTitleId}
+            className={`${panelClass} grid gap-4`}
+          >
+            <h2 id={contentTitleId} className="text-lg font-bold">
+              QR content
+            </h2>
 
-          <hr className="border-line" />
+            <form.AppField name="mode">
+              {(field) => (
+                <field.RadioGroup label="QR code type" options={qrModes} />
+              )}
+            </form.AppField>
 
-          {mode === "wifi" ? (
-            <>
-              <form.AppField name="wifi.ssid">
-                {(field) => (
-                  <field.TextField
-                    label="Network name (SSID)"
-                    placeholder="Guest Wi-Fi"
-                    autoComplete="off"
-                    required
-                  />
-                )}
-              </form.AppField>
-              <form.AppField name="wifi.security">
-                {(field) => (
-                  <field.SelectField
-                    label="Security"
-                    options={securityOptions}
-                  />
-                )}
-              </form.AppField>
-              {security !== "nopass" && (
-                <form.AppField name="wifi.password">
+            <hr className="border-line" />
+
+            {mode === "wifi" ? (
+              <>
+                <form.AppField name="wifi.ssid">
                   {(field) => (
                     <field.TextField
-                      label="Password"
-                      type="password"
-                      placeholder="Enter network password"
+                      label="Network name (SSID)"
+                      placeholder="Guest Wi-Fi"
                       autoComplete="off"
                       required
                     />
                   )}
                 </form.AppField>
-              )}
-              <form.AppField name="wifi.hidden">
-                {(field) => <field.CheckboxField label="Hidden network" />}
-              </form.AppField>
-              <p className="text-sm text-muted">
-                Anyone with this QR code can join your network. Wi-Fi details
-                stay in your browser.
-              </p>
-            </>
-          ) : mode === "link" ? (
-            <form.AppField name="link">
-              {(field) => (
-                <field.TextField
-                  label="URL"
-                  className="font-mono text-base"
-                  inputMode="url"
-                  autoComplete="url"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  required
-                  placeholder="https://example.com"
-                  help="HTTPS is added automatically if you omit the protocol."
-                />
-              )}
-            </form.AppField>
-          ) : mode === "contact" ? (
-            <>
-              {contactFields.map(({ name, label, type, placeholder }) => (
-                <form.AppField key={name} name={`contact.${name}`}>
+                <form.AppField name="wifi.security">
                   {(field) => (
-                    <field.TextField
-                      label={label}
-                      type={type}
-                      placeholder={placeholder}
+                    <field.SelectField
+                      label="Security"
+                      options={securityOptions}
                     />
                   )}
                 </form.AppField>
-              ))}
-            </>
-          ) : mode === "email" ? (
-            <>
-              <form.AppField name="email.to">
+                {security !== "nopass" && (
+                  <form.AppField name="wifi.password">
+                    {(field) => (
+                      <field.TextField
+                        label="Password"
+                        type="password"
+                        placeholder="Enter network password"
+                        autoComplete="off"
+                        required
+                      />
+                    )}
+                  </form.AppField>
+                )}
+                <form.AppField name="wifi.hidden">
+                  {(field) => <field.CheckboxField label="Hidden network" />}
+                </form.AppField>
+                <p className="text-sm text-muted">
+                  Anyone with this QR code can join your network. Wi-Fi details
+                  stay in your browser.
+                </p>
+              </>
+            ) : mode === "link" ? (
+              <form.AppField name="link">
                 {(field) => (
                   <field.TextField
-                    label="Recipient"
-                    type="email"
+                    label="URL"
+                    className="font-mono text-base"
+                    inputMode="url"
+                    autoComplete="url"
+                    autoCapitalize="none"
+                    spellCheck={false}
                     required
-                    placeholder="name@example.com"
+                    placeholder="https://example.com"
+                    help="HTTPS is added automatically if you omit the protocol."
                   />
                 )}
               </form.AppField>
-              <form.AppField name="email.subject">
-                {(field) => (
-                  <field.TextField
-                    label="Subject (optional)"
-                    placeholder="Hello!"
-                  />
-                )}
-              </form.AppField>
-              <form.AppField name="email.body">
+            ) : mode === "contact" ? (
+              <>
+                {contactFields.map(({ name, label, type, placeholder }) => (
+                  <form.AppField key={name} name={`contact.${name}`}>
+                    {(field) => (
+                      <field.TextField
+                        label={label}
+                        type={type}
+                        placeholder={placeholder}
+                      />
+                    )}
+                  </form.AppField>
+                ))}
+              </>
+            ) : mode === "email" ? (
+              <>
+                <form.AppField name="email.to">
+                  {(field) => (
+                    <field.TextField
+                      label="Recipient"
+                      type="email"
+                      required
+                      placeholder="name@example.com"
+                    />
+                  )}
+                </form.AppField>
+                <form.AppField name="email.subject">
+                  {(field) => (
+                    <field.TextField
+                      label="Subject (optional)"
+                      placeholder="Hello!"
+                    />
+                  )}
+                </form.AppField>
+                <form.AppField name="email.body">
+                  {(field) => (
+                    <field.TextareaField
+                      label="Message (optional)"
+                      className="min-h-28 resize-y font-normal"
+                      placeholder="I'd love to get in touch."
+                    />
+                  )}
+                </form.AppField>
+              </>
+            ) : (
+              <form.AppField name="text">
                 {(field) => (
                   <field.TextareaField
-                    label="Message (optional)"
-                    className="min-h-28 resize-y font-normal"
-                    placeholder="I'd love to get in touch."
+                    label="Text"
+                    className="min-h-28 resize-y font-mono text-base"
+                    required
+                    placeholder="The quick brown fox jumps over the lazy dog"
+                    spellCheck={false}
+                    help="Up to 2,000 UTF-8 bytes. Spaces and line breaks are preserved."
                   />
                 )}
               </form.AppField>
-            </>
-          ) : (
-            <form.AppField name="text">
+            )}
+          </section>
+
+          <section
+            aria-labelledby={settingsTitleId}
+            className={`${panelClass} grid gap-4`}
+          >
+            <h2 id={settingsTitleId} className="text-lg font-bold">
+              QR settings
+            </h2>
+
+            <fieldset className="grid min-w-0 gap-3">
+              <legend className="sr-only">Colors</legend>
+              <div className="flex flex-wrap gap-4">
+                <form.AppField name="foreground">
+                  {(field) => <field.ColorField label="QR color" />}
+                </form.AppField>
+                <form.AppField name="background">
+                  {(field) => <field.ColorField label="Background color" />}
+                </form.AppField>
+                {(foreground !== qrDefaults.foreground ||
+                  background !== qrDefaults.background) && (
+                  <button
+                    className={`${compactButtonClass} mb-2 self-end pointer-coarse:mb-0`}
+                    type="button"
+                    onClick={() => {
+                      form.setFieldValue("foreground", qrDefaults.foreground, {
+                        dontRunListeners: true,
+                      });
+                      form.setFieldValue("background", qrDefaults.background);
+                      const field =
+                        formRef.current?.elements.namedItem("foreground");
+
+                      if (field instanceof HTMLElement) {
+                        field.focus();
+                      }
+                    }}
+                  >
+                    Reset colors
+                  </button>
+                )}
+              </div>
+              <p role="status" className="text-sm text-danger empty:hidden">
+                {!hasQrColorContrast({ foreground, background }) &&
+                  "These colors may be hard to scan. Choose a darker foreground and a lighter background."}
+              </p>
+            </fieldset>
+
+            <hr className="border-line" />
+
+            <form.AppField name="errorCorrection">
               {(field) => (
-                <field.TextareaField
-                  label="Text"
-                  className="min-h-28 resize-y font-mono text-base"
-                  required
-                  placeholder="The quick brown fox jumps over the lazy dog"
-                  spellCheck={false}
-                  help="Up to 2,000 UTF-8 bytes. Spaces and line breaks are preserved."
+                <field.SelectField
+                  label="Error correction"
+                  options={errorCorrectionOptions}
+                  help="Higher levels tolerate more damage but can produce denser QR codes."
                 />
               )}
             </form.AppField>
-          )}
 
-          <hr className="border-line" />
+            <hr className="border-line" />
 
-          <fieldset className="grid min-w-0 gap-3">
-            <legend className="sr-only">Colors</legend>
-            <div className="flex flex-wrap gap-4">
-              <form.AppField name="foreground">
-                {(field) => <field.ColorField label="QR color" />}
-              </form.AppField>
-              <form.AppField name="background">
-                {(field) => <field.ColorField label="Background color" />}
-              </form.AppField>
-              {(foreground !== qrDefaults.foreground ||
-                background !== qrDefaults.background) && (
-                <button
-                  className={`${compactButtonClass} mb-2 self-end pointer-coarse:mb-0`}
-                  type="button"
-                  onClick={() => {
-                    form.setFieldValue("foreground", qrDefaults.foreground, {
-                      dontRunListeners: true,
-                    });
-                    form.setFieldValue("background", qrDefaults.background);
-                    const field =
-                      formRef.current?.elements.namedItem("foreground");
-
-                    if (field instanceof HTMLElement) {
-                      field.focus();
-                    }
-                  }}
-                >
-                  Reset colors
-                </button>
+            <form.AppField name="margin">
+              {(field) => (
+                <field.SelectField
+                  label="Margin"
+                  options={marginOptions}
+                  help="Empty space around the QR code, measured in modules."
+                />
               )}
-            </div>
-            <p role="status" className="text-sm text-danger empty:hidden">
-              {!hasQrColorContrast({ foreground, background }) &&
-                "These colors may be hard to scan. Choose a darker foreground and a lighter background."}
-            </p>
-          </fieldset>
-
-          <hr className="border-line" />
-
-          <form.AppField name="errorCorrection">
-            {(field) => (
-              <field.SelectField
-                label="Error correction"
-                options={errorCorrectionOptions}
-                help="Higher levels tolerate more damage but can produce denser QR codes."
-              />
-            )}
-          </form.AppField>
-
-          <hr className="border-line" />
-
-          <form.AppField name="margin">
-            {(field) => (
-              <field.SelectField
-                label="Margin"
-                options={marginOptions}
-                help="Empty space around the QR code, measured in modules."
-              />
-            )}
-          </form.AppField>
-
-          <hr className="border-line" />
+            </form.AppField>
+          </section>
 
           <div className="flex flex-wrap gap-3">
             <button
@@ -561,11 +578,11 @@ function QrCodeTool(): React.JSX.Element {
                   <>
                     <div className="grid w-full max-w-80 gap-2 text-left">
                       <div className="flex items-baseline justify-between gap-2">
-                        <label className="font-semibold" htmlFor="qr-png-size">
+                        <label className="font-semibold" htmlFor={pngSizeId}>
                           PNG size
                         </label>
                         <output
-                          htmlFor="qr-png-size"
+                          htmlFor={pngSizeId}
                           className="font-mono text-sm text-muted"
                         >
                           {exportSize
@@ -575,7 +592,7 @@ function QrCodeTool(): React.JSX.Element {
                       </div>
                       <input
                         ref={sizeSliderRef}
-                        id="qr-png-size"
+                        id={pngSizeId}
                         name={field.name}
                         className="min-h-9 w-full cursor-pointer accent-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-h-11"
                         type="range"
