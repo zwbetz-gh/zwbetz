@@ -436,33 +436,35 @@ function QrCodeTool(): React.JSX.Element {
 
         <section
           aria-label="Generated QR code"
-          className={`${panelClass} flex min-h-80 flex-col items-center justify-center gap-5 text-center`}
+          className={`${panelClass} flex min-h-80 flex-col gap-5`}
         >
           <h2 className="self-start text-lg font-bold">Preview</h2>
 
-          <p role="status" className="text-sm text-muted">
-            {image ? "QR code ready." : "Your QR code will appear here."}
-          </p>
+          <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
+            <p role="status" className="text-sm text-muted">
+              {image ? "QR code ready." : "Your QR code will appear here."}
+            </p>
 
-          {image ? (
-            <>
-              <img
-                className="h-auto w-full max-w-80 rounded-xl bg-white [image-rendering:pixelated]"
-                src={image}
-                alt={`${qrModes.find(({ value }) => value === mode)?.label} QR code`}
-              />
-              <a className={buttonClass} href={image} download="qr-code.png">
-                Download PNG
-              </a>
-            </>
-          ) : (
-            <div
-              aria-hidden="true"
-              className="grid size-40 place-items-center rounded-2xl border-2 border-dashed border-line font-mono text-4xl text-muted"
-            >
-              QR
-            </div>
-          )}
+            {image ? (
+              <>
+                <img
+                  className="h-auto w-full max-w-80 rounded-xl bg-white [image-rendering:pixelated]"
+                  src={image}
+                  alt={`${qrModes.find(({ value }) => value === mode)?.label} QR code`}
+                />
+                <a className={buttonClass} href={image} download="qr-code.png">
+                  Download PNG
+                </a>
+              </>
+            ) : (
+              <div
+                aria-hidden="true"
+                className="grid size-40 place-items-center rounded-2xl border-2 border-dashed border-line font-mono text-4xl text-muted"
+              >
+                QR
+              </div>
+            )}
+          </div>
         </section>
       </div>
     </Page>
