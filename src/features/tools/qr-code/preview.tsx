@@ -88,7 +88,7 @@ export function QrPreview({
 
             return (
               <>
-                <div className="grid w-full max-w-80 gap-2 text-left">
+                <div className="grid w-full gap-2 text-left">
                   <div className="flex items-baseline justify-between gap-2">
                     <label className="font-semibold" htmlFor={pngSizeId}>
                       PNG size
@@ -128,7 +128,7 @@ export function QrPreview({
                     }
                   />
                 </div>
-                <div className="flex w-full max-w-80 flex-wrap items-center gap-2">
+                <div className="flex w-full flex-wrap items-center gap-2">
                   {result.status === "success" ? (
                     <>
                       <a

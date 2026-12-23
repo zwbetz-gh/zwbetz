@@ -58,7 +58,7 @@ function QrCodeTool(): React.JSX.Element {
                   ?.focus();
               }}
             >
-              Clear
+              Reset
             </button>
           </div>
 
