@@ -319,12 +319,12 @@ function QrCodeTool(): React.JSX.Element {
 
           <fieldset className="grid min-w-0 gap-3">
             <legend className="sr-only">Colors</legend>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-wrap gap-4">
               <form.AppField name="foreground">
                 {(field) => <field.ColorField label="QR color" />}
               </form.AppField>
               <form.AppField name="background">
-                {(field) => <field.ColorField label="Background" />}
+                {(field) => <field.ColorField label="Background color" />}
               </form.AppField>
             </div>
             <p role="status" className="text-sm text-danger empty:hidden">
