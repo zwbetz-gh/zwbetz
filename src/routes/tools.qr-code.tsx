@@ -42,6 +42,14 @@ const qrModes = [
   { value: "email", label: "Email" },
 ] as const satisfies readonly { value: QrMode; label: string }[];
 
+const previewPrompts: Record<QrMode, string> = {
+  link: "Enter a URL to generate a QR code.",
+  text: "Enter some text to generate a QR code.",
+  wifi: "Enter your Wi-Fi details to generate a QR code.",
+  contact: "Enter contact details to generate a QR code.",
+  email: "Enter an email address to generate a QR code.",
+};
+
 const contactFields = [
   { name: "firstName", label: "First name", type: "text", placeholder: "Jane" },
   { name: "lastName", label: "Last name", type: "text", placeholder: "Doe" },
@@ -78,12 +86,15 @@ const errorCorrectionOptions = [
   { value: "H", label: "High (30%)" },
 ] as const satisfies readonly { value: QrErrorCorrection; label: string }[];
 
+type QrResult = ToolResult | { status: "updating"; output: string };
+
 function QrCodeTool(): React.JSX.Element {
-  const [result, setResult] = useState<ToolResult>({ status: "idle" });
+  const [result, setResult] = useState<QrResult>({ status: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
   const qrRef = useRef<ReturnType<typeof encode> | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const image = result.status === "success" ? result.output : "";
+  const isUpdating = result.status === "updating";
+  const image = result.status === "success" || isUpdating ? result.output : "";
   const error = result.status === "error" ? result.message : "";
 
   const form = useAppForm({
@@ -107,14 +118,25 @@ function QrCodeTool(): React.JSX.Element {
 
         clearTimeout(timerRef.current);
         qrRef.current = null;
-        setResult({ status: "idle" });
         void formApi.validate("blur");
+
+        if (prepareQrPayload(formApi.state.values).status === "error") {
+          setResult({ status: "idle" });
+          return;
+        }
 
         if (fieldApi.name === "errorCorrection") {
           generate(formApi.state.values);
           return;
         }
 
+        setResult((previous) => ({
+          status: "updating",
+          output:
+            previous.status === "success" || previous.status === "updating"
+              ? previous.output
+              : "",
+        }));
         timerRef.current = setTimeout(
           () => generate(formApi.state.values),
           250,
@@ -144,6 +166,7 @@ function QrCodeTool(): React.JSX.Element {
       const prepared = prepareQrPayload(values);
 
       if (prepared.status === "error") {
+        setResult({ status: "idle" });
         return;
       }
 
@@ -436,33 +459,51 @@ function QrCodeTool(): React.JSX.Element {
 
         <section
           aria-label="Generated QR code"
-          className={`${panelClass} flex min-h-80 flex-col gap-5`}
+          className={`${panelClass} flex flex-col gap-5 lg:sticky lg:top-4`}
         >
           <h2 className="self-start text-lg font-bold">Preview</h2>
 
-          <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
-            <p role="status" className="text-sm text-muted">
-              {image ? "QR code ready." : "Your QR code will appear here."}
-            </p>
-
-            {image ? (
-              <>
+          <div className="flex flex-col items-center gap-5 text-center">
+            <div
+              className={`relative grid aspect-square w-full max-w-80 place-items-center overflow-hidden rounded-xl ${image ? "" : "border-2 border-dashed border-line"}`}
+            >
+              {image && (
                 <img
-                  className="h-auto w-full max-w-80 rounded-xl bg-white [image-rendering:pixelated]"
+                  className={`size-full bg-white [image-rendering:pixelated] ${isUpdating ? "opacity-25 blur-[2px]" : ""}`}
                   src={image}
-                  alt={`${qrModes.find(({ value }) => value === mode)?.label} QR code`}
+                  alt={
+                    isUpdating
+                      ? ""
+                      : `${qrModes.find(({ value }) => value === mode)?.label} QR code`
+                  }
                 />
-                <a className={buttonClass} href={image} download="qr-code.png">
-                  Download PNG
-                </a>
-              </>
-            ) : (
-              <div
-                aria-hidden="true"
-                className="grid size-40 place-items-center rounded-2xl border-2 border-dashed border-line font-mono text-4xl text-muted"
+              )}
+              <p
+                role="status"
+                className={
+                  result.status === "success"
+                    ? "sr-only"
+                    : "absolute inset-0 grid place-content-center p-4 text-sm text-muted"
+                }
               >
-                QR
-              </div>
+                {result.status === "success"
+                  ? "QR code ready."
+                  : isUpdating
+                    ? "Updating QR code…"
+                    : error
+                      ? "Adjust your input to generate a QR code."
+                      : previewPrompts[mode]}
+              </p>
+            </div>
+
+            {result.status === "success" ? (
+              <a className={buttonClass} href={image} download="qr-code.png">
+                Download PNG
+              </a>
+            ) : (
+              <button className={buttonClass} type="button" disabled>
+                Download PNG
+              </button>
             )}
           </div>
         </section>
