@@ -21,6 +21,7 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsQrCodeRouteImport } from './routes/tools.qr-code'
+import { Route as ToolsSoundMachineRouteImport } from './routes/tools.sound-machine'
 import { Route as WikiIndexRouteImport } from './routes/wiki.index'
 import { Route as WikiIdRouteImport } from './routes/wiki.$id'
 
@@ -84,6 +85,11 @@ const ToolsQrCodeRoute = ToolsQrCodeRouteImport.update({
   path: '/tools/qr-code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsSoundMachineRoute = ToolsSoundMachineRouteImport.update({
+  id: '/tools/sound-machine',
+  path: '/tools/sound-machine',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WikiIndexRoute = WikiIndexRouteImport.update({
   id: '/wiki/',
   path: '/wiki/',
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/tools/qr-code': typeof ToolsQrCodeRoute
+  '/tools/sound-machine': typeof ToolsSoundMachineRoute
   '/wiki/$id': typeof WikiIdRoute
   '/tools/': typeof ToolsIndexRoute
   '/wiki/': typeof WikiIndexRoute
@@ -123,6 +130,7 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/tools/qr-code': typeof ToolsQrCodeRoute
+  '/tools/sound-machine': typeof ToolsSoundMachineRoute
   '/wiki/$id': typeof WikiIdRoute
   '/tools': typeof ToolsIndexRoute
   '/wiki': typeof WikiIndexRoute
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/tools/qr-code': typeof ToolsQrCodeRoute
+  '/tools/sound-machine': typeof ToolsSoundMachineRoute
   '/wiki/$id': typeof WikiIdRoute
   '/tools/': typeof ToolsIndexRoute
   '/wiki/': typeof WikiIndexRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/rss.xml'
     | '/tools/qr-code'
+    | '/tools/sound-machine'
     | '/wiki/$id'
     | '/tools/'
     | '/wiki/'
@@ -174,6 +184,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/rss.xml'
     | '/tools/qr-code'
+    | '/tools/sound-machine'
     | '/wiki/$id'
     | '/tools'
     | '/wiki'
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/rss.xml'
     | '/tools/qr-code'
+    | '/tools/sound-machine'
     | '/wiki/$id'
     | '/tools/'
     | '/wiki/'
@@ -207,6 +219,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   ToolsQrCodeRoute: typeof ToolsQrCodeRoute
+  ToolsSoundMachineRoute: typeof ToolsSoundMachineRoute
   WikiIdRoute: typeof WikiIdRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
   WikiIndexRoute: typeof WikiIndexRoute
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsQrCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/sound-machine': {
+      id: '/tools/sound-machine'
+      path: '/tools/sound-machine'
+      fullPath: '/tools/sound-machine'
+      preLoaderRoute: typeof ToolsSoundMachineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wiki/': {
       id: '/wiki/'
       path: '/wiki'
@@ -327,6 +347,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   ToolsQrCodeRoute: ToolsQrCodeRoute,
+  ToolsSoundMachineRoute: ToolsSoundMachineRoute,
   WikiIdRoute: WikiIdRoute,
   ToolsIndexRoute: ToolsIndexRoute,
   WikiIndexRoute: WikiIndexRoute,
