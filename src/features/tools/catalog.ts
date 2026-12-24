@@ -1,8 +1,16 @@
-import { Moon, QrCode, type LucideIcon } from "lucide-react";
+import { Moon, QrCode, Trophy, type LucideIcon } from "lucide-react";
 import type { FileRoutesByTo } from "#/routeTree.gen";
 import type { ToolMetadata } from "./metadata";
 
 export const tools = {
+  "playoff-bracket": {
+    to: "/tools/playoff-bracket",
+    title: "Playoff Bracket Maker",
+    description:
+      "Make a blank single-elimination bracket to print and fill in by hand.",
+    keywords: ["tournament", "seed", "bye", "printable", "template"],
+    Icon: Trophy,
+  },
   "qr-code": {
     to: "/tools/qr-code",
     title: "QR Code Generator",

@@ -20,6 +20,7 @@ import { Route as PhotoRouteImport } from './routes/photo'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
+import { Route as ToolsPlayoffBracketRouteImport } from './routes/tools.playoff-bracket'
 import { Route as ToolsQrCodeRouteImport } from './routes/tools.qr-code'
 import { Route as ToolsSoundMachineRouteImport } from './routes/tools.sound-machine'
 import { Route as WikiIndexRouteImport } from './routes/wiki.index'
@@ -80,6 +81,11 @@ const ToolsIndexRoute = ToolsIndexRouteImport.update({
   path: '/tools/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsPlayoffBracketRoute = ToolsPlayoffBracketRouteImport.update({
+  id: '/tools/playoff-bracket',
+  path: '/tools/playoff-bracket',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsQrCodeRoute = ToolsQrCodeRouteImport.update({
   id: '/tools/qr-code',
   path: '/tools/qr-code',
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/photo': typeof PhotoRoute
   '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/tools/playoff-bracket': typeof ToolsPlayoffBracketRoute
   '/tools/qr-code': typeof ToolsQrCodeRoute
   '/tools/sound-machine': typeof ToolsSoundMachineRoute
   '/wiki/$id': typeof WikiIdRoute
@@ -129,6 +136,7 @@ export interface FileRoutesByTo {
   '/photo': typeof PhotoRoute
   '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/tools/playoff-bracket': typeof ToolsPlayoffBracketRoute
   '/tools/qr-code': typeof ToolsQrCodeRoute
   '/tools/sound-machine': typeof ToolsSoundMachineRoute
   '/wiki/$id': typeof WikiIdRoute
@@ -147,6 +155,7 @@ export interface FileRoutesById {
   '/photo': typeof PhotoRoute
   '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/tools/playoff-bracket': typeof ToolsPlayoffBracketRoute
   '/tools/qr-code': typeof ToolsQrCodeRoute
   '/tools/sound-machine': typeof ToolsSoundMachineRoute
   '/wiki/$id': typeof WikiIdRoute
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
     | '/photo'
     | '/projects'
     | '/rss.xml'
+    | '/tools/playoff-bracket'
     | '/tools/qr-code'
     | '/tools/sound-machine'
     | '/wiki/$id'
@@ -183,6 +193,7 @@ export interface FileRouteTypes {
     | '/photo'
     | '/projects'
     | '/rss.xml'
+    | '/tools/playoff-bracket'
     | '/tools/qr-code'
     | '/tools/sound-machine'
     | '/wiki/$id'
@@ -200,6 +211,7 @@ export interface FileRouteTypes {
     | '/photo'
     | '/projects'
     | '/rss.xml'
+    | '/tools/playoff-bracket'
     | '/tools/qr-code'
     | '/tools/sound-machine'
     | '/wiki/$id'
@@ -218,6 +230,7 @@ export interface RootRouteChildren {
   PhotoRoute: typeof PhotoRoute
   ProjectsRoute: typeof ProjectsRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
+  ToolsPlayoffBracketRoute: typeof ToolsPlayoffBracketRoute
   ToolsQrCodeRoute: typeof ToolsQrCodeRoute
   ToolsSoundMachineRoute: typeof ToolsSoundMachineRoute
   WikiIdRoute: typeof WikiIdRoute
@@ -304,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/playoff-bracket': {
+      id: '/tools/playoff-bracket'
+      path: '/tools/playoff-bracket'
+      fullPath: '/tools/playoff-bracket'
+      preLoaderRoute: typeof ToolsPlayoffBracketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/qr-code': {
       id: '/tools/qr-code'
       path: '/tools/qr-code'
@@ -346,6 +366,7 @@ const rootRouteChildren: RootRouteChildren = {
   PhotoRoute: PhotoRoute,
   ProjectsRoute: ProjectsRoute,
   RssDotxmlRoute: RssDotxmlRoute,
+  ToolsPlayoffBracketRoute: ToolsPlayoffBracketRoute,
   ToolsQrCodeRoute: ToolsQrCodeRoute,
   ToolsSoundMachineRoute: ToolsSoundMachineRoute,
   WikiIdRoute: WikiIdRoute,

@@ -214,3 +214,26 @@
 .heading-anchor:focus-visible {
   opacity: 1;
 }
+
+@media print {
+  body:has([data-print-bracket]) {
+    display: block;
+    min-height: 0;
+    background: white;
+    color: black;
+    color-scheme: light;
+
+    > :not(#content) {
+      display: none;
+    }
+
+    #content > main {
+      padding: 1rem;
+    }
+
+    h1,
+    h2 {
+      color: inherit;
+    }
+  }
+}
