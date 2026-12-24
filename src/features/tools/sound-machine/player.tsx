@@ -1,6 +1,6 @@
 import { Play, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { buttonClass, panelClass } from "#/components/ui";
+import { buttonClass, panelClass, secondaryButtonClass } from "#/components/ui";
 
 const assets = import.meta.glob<string>("./audio/*.mp3", {
   eager: true,
@@ -135,7 +135,7 @@ export function SoundMachine(): React.JSX.Element {
         }}
       />
       <button
-        className={`${buttonClass} min-w-20 justify-self-start gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link`}
+        className={`${buttonClass} min-h-11 w-24 justify-self-start gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link`}
         type="button"
         onClick={() => {
           if (status === "idle") {
@@ -155,14 +155,14 @@ export function SoundMachine(): React.JSX.Element {
 
       <fieldset className="min-w-0">
         <legend className="mb-2 font-semibold">Sound</legend>
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {sounds.map(({ id, label, url }) => (
             <label
               key={id}
-              className="flex cursor-pointer items-center gap-2 pointer-coarse:min-h-11"
+              className={`${secondaryButtonClass} min-h-11 justify-start gap-2 has-checked:border-link has-checked:bg-link/10 has-checked:font-semibold`}
             >
               <input
-                className="form-radio text-link focus:ring-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
+                className="form-radio shrink-0 text-link focus:ring-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
                 type="radio"
                 name="sleep-sound"
                 value={id}
