@@ -30,16 +30,10 @@ function Tools(): React.JSX.Element {
               <Link to={tool.to} className={`h-full ${catalogCardClass}`}>
                 <span className="block min-w-0">
                   <span
-                    className={`${listingTitleClass} flex items-baseline justify-between gap-2 font-heading text-lg text-link`}
+                    className={`${listingTitleClass} flex items-center gap-2 font-heading text-lg text-link`}
                   >
-                    <span className="flex items-center gap-2">
-                      <tool.Icon
-                        aria-hidden="true"
-                        className="size-5 shrink-0"
-                      />
-                      {tool.title}
-                    </span>
-                    <span aria-hidden="true">→</span>
+                    <tool.Icon aria-hidden="true" className="size-5 shrink-0" />
+                    {tool.title}
                   </span>
                   <span className={listingDescriptionClass}>
                     {tool.description}
