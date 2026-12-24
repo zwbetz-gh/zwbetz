@@ -135,7 +135,7 @@ export function SoundMachine(): React.JSX.Element {
         }}
       />
       <button
-        className={`${buttonClass} min-h-11 w-24 justify-self-start gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link`}
+        className={`${buttonClass} w-22 justify-self-start gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link`}
         type="button"
         onClick={() => {
           if (status === "idle") {
@@ -146,9 +146,9 @@ export function SoundMachine(): React.JSX.Element {
         }}
       >
         {status === "idle" ? (
-          <Play size={16} aria-hidden />
+          <Play className="shrink-0" size={16} aria-hidden />
         ) : (
-          <Square size={16} aria-hidden />
+          <Square className="shrink-0" size={16} aria-hidden />
         )}
         {status === "idle" ? "Play" : "Stop"}
       </button>
