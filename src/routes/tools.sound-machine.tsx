@@ -15,7 +15,7 @@ export const Route = createFileRoute("/tools/sound-machine")({
 
 function SoundMachineTool(): React.JSX.Element {
   return (
-    <Page title={title} ancestors={[{ title: "Tools", to: "/tools" }]}>
+    <Page>
       <h1>{title}</h1>
       <SoundMachine />
     </Page>

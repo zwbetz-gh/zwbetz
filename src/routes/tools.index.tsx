@@ -21,7 +21,7 @@ function Tools(): React.JSX.Element {
   );
 
   return (
-    <Page title={title}>
+    <Page>
       <div>
         <h1>{title}</h1>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

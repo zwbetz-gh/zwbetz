@@ -28,7 +28,7 @@ function Post(): React.JSX.Element {
   );
 
   return (
-    <Page title={post.title} ancestors={[{ title: "Wiki", to: "/wiki" }]}>
+    <Page>
       <article className={readingColumnClass}>
         <h1>{post.title}</h1>
 

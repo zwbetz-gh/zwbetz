@@ -25,7 +25,7 @@ function QrCodeTool(): React.JSX.Element {
   const error = result.status === "error" ? result.message : "";
 
   return (
-    <Page title={title} ancestors={[{ title: "Tools", to: "/tools" }]}>
+    <Page>
       <h1>{title}</h1>
 
       <p>{description}</p>

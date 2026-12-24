@@ -1,5 +1,3 @@
-import type { FileRoutesByTo } from "#/routeTree.gen";
-
 export const siteTitle = "Zachary Betz";
 
 export function pageHead({
@@ -16,8 +14,3 @@ export function pageHead({
     ],
   };
 }
-
-export type BreadcrumbAncestor = {
-  title: string;
-  to: keyof FileRoutesByTo;
-};

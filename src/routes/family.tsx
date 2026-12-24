@@ -14,7 +14,7 @@ export const Route = createFileRoute("/family")({
 
 function Family(): React.JSX.Element {
   return (
-    <Page title={title}>
+    <Page>
       <div className={readingColumnClass}>
         <h1>{title}</h1>
         <div className="prose mt-4">
