@@ -44,14 +44,6 @@ export default function Header(): React.JSX.Element {
   return (
     <header className="relative z-10 border-b border-toolbar-line bg-toolbar">
       <div className="flex w-full items-start gap-2 px-4 py-3 sm:px-6 md:gap-4 lg:px-8">
-        <Link
-          to="/"
-          aria-label="Zach's Corner — Home"
-          className="inline-flex min-h-9 shrink-0 items-center rounded-md border border-ink bg-accent px-2.5 font-heading text-base font-extrabold whitespace-nowrap sm:text-xl leading-none tracking-tight text-ink no-underline shadow-[2px_2px_0_#111] hover:-translate-y-px pointer-coarse:min-h-11 focus-visible:outline-accent motion-safe:transition-transform motion-reduce:transform-none"
-          onClick={closeMenu}
-        >
-          Zach&apos;s Corner
-        </Link>
         <details
           ref={menuRef}
           className="header-menu group mx-auto min-w-0 max-w-none flex-1"
@@ -67,6 +59,14 @@ export default function Header(): React.JSX.Element {
               aria-label="Main navigation"
               className="flex flex-wrap gap-1 md:flex-1 md:flex-nowrap"
             >
+              <Link
+                to="/"
+                activeOptions={{ exact: true }}
+                className={navClass}
+                onClick={closeMenu}
+              >
+                Home
+              </Link>
               {sections.map(({ to, label }) => (
                 <Link key={to} to={to} className={navClass} onClick={closeMenu}>
                   {label}
